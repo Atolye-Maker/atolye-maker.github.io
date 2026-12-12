@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch 3 · Maker Atölye</title>
+<script>
+try { var MA_L = (localStorage.getItem("ma-lang") === "en") ? "en" : "tr"; } catch (e) { var MA_L = "tr"; }
+try { Object.defineProperty(navigator, "language", { value: MA_L, configurable: true }); Object.defineProperty(navigator, "languages", { value: [MA_L], configurable: true }); Object.defineProperty(navigator, "userLanguage", { value: MA_L, configurable: true }); } catch (e) {}
+try { localStorage.setItem("tw:language", MA_L); } catch (e) {}
+</script>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#e8edf1}#boot{position:fixed;inset:0;display:grid;place-content:center;gap:8px;text-align:center;color:#575e75;font:600 16px system-ui,sans-serif;z-index:0}#boot b{font-size:20px;color:#855cd6}</style>
+</head>
+<body class="no-sheep">
+<div id="boot"><b>Scratch açılıyor…</b><span>Lütfen bekle.</span></div>
+<script src="bridge.js"></script>
+<script src="lib.min.js"></script>
+<script src="chunks/gui.min.js"></script>
+</body>
+</html>
