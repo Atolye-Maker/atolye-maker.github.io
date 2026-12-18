@@ -1,0 +1,1210 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Küp Dünyası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Baloo 2 ve Nunito (SIL Open Font License 1.1) — Google Fonts'tan yerel kopya: okul ağı kapalıyken de çalışır, öğrenci tarayıcısı üçüncü tarafa istek atmaz. Yalnızca Türkçe için gereken latin ve latin-ext alt kümeleri. */
+/* latin-ext */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/baloo2-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/baloo2-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/baloo2-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/baloo2-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* VOICE occasion (çocuklar için oyun ama olgun: doğa tonları, piksel dokular)
+   IDEA bir blok oyununun penceresi: büyük 3B dünya, yanında kod tezgâhı
+   PICTURE üç boyutlu, dokulu blok dünyası; karakter kod çalıştıkça yürür
+   COLOUR gök mavisi, çimen yeşili, toprak; vurgu turuncu (çalıştır), blok kategorileri
+   TYPE Baloo 2 + Nunito
+   LAYOUT dizüstü: solda dünya %60, sağda kod; telefon: üstte dünya, altta kod */
+:root{color-scheme:light dark;--bg:light-dark(#e9eef2,#11161b);--panel:light-dark(#ffffff,#1b232b);--ink:light-dark(#1d2630,#e8eef3);--muted:light-dark(#56636f,#9fb0be);--line:light-dark(#d3dbe2,#2c3843);--go:#e8731b;--mot:#3d7be0;--act:#8f55d6;--ctl:#e09a1b;--ok:#2f9e57;--bad:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+/* ekrana tam sığar: üst çubuk ince, dünya ve kod alanı kalan yüksekliği paylaşır; Çalıştır her zaman görünür */
+.top{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 12px}
+.top h1{font:800 clamp(1.2rem,2vw,1.6rem)/1.05 "Baloo 2",system-ui;margin:0;letter-spacing:-.01em}
+.tabs,.lv,.heroes{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.lvb,.hb{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:4px 10px;font:800 .9rem Nunito;cursor:pointer}
+.tab[aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.lvb{width:34px;padding:4px 0}.lvb[aria-pressed=true]{border-color:var(--go);color:var(--go)}.lvb.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.hb{display:flex;align-items:center;gap:6px;padding:2px 8px 2px 3px}.hb i{width:22px;height:22px;border-radius:6px;display:block}.hb[aria-pressed=true]{border-color:var(--go)}
+.lvlab{font-weight:800;color:var(--muted);font-size:.85rem}
+.wrap{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:10px;padding:0 12px 10px}
+.world{position:relative;border-radius:14px;overflow:hidden;border:5px solid #5d636a;box-shadow:0 4px 0 #3c4146;background:#8fcdf2;min-height:0;touch-action:none}
+.world canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.world canvas:active{cursor:grabbing}
+.task{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.task p{margin:0;background:rgba(20,24,28,.72);color:#fff;padding:6px 10px;border-radius:10px;font-weight:800;max-width:72%;font-size:.95rem}
+.task small{display:block;font-weight:600;opacity:.9;font-size:.8rem}
+.need{background:rgba(20,24,28,.72);color:#fff;padding:6px 10px;border-radius:10px;font-weight:800;white-space:nowrap;align-self:flex-start}
+.cams{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center}
+.cam{border:0;border-radius:10px;padding:6px 10px;font:800 .85rem Nunito;cursor:pointer;background:rgba(20,24,28,.72);color:#fff}
+.cam[aria-pressed=true]{background:#fff;color:#1d2630;box-shadow:0 0 0 3px var(--go)}
+.camhint{color:#fff;background:rgba(20,24,28,.55);border-radius:8px;padding:3px 8px;font-size:.75rem;font-weight:700}
+.msg{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;max-width:90%}
+.msg[hidden]{display:none}
+.msg.has-next{flex-direction:column;gap:12px;padding:16px 22px;font-size:1.15rem}
+.btn.big-next{white-space:nowrap;display:flex;align-items:center;gap:12px;padding:14px 26px;font-size:1.35rem;min-height:64px;min-width:200px;justify-content:center;border-radius:16px;animation:nextPulse 1.2s ease-in-out infinite}
+.btn.big-next small{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.28);font-size:1rem}
+.noread .btn.big-next{font-size:2.2rem;min-width:150px}
+@keyframes nextPulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.btn.big-next{animation:none}}
+/* hedef ön gösterimi: bölüm açılınca neyin toplanacağı / nereye gidileceği sırayla canlandırılır */
+/* küçük şerit: dünyanın ortasını kapatmaz, alt kenarda kamera düğmelerinin üstünde durur */
+.peekbar{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:rgba(20,24,28,.78);color:#fff;border-radius:12px;padding:5px 14px;font:800 .95rem Nunito;box-shadow:0 6px 16px rgba(0,0,0,.3);text-align:center;pointer-events:none;border:2px solid #ffd23f;max-width:70%;white-space:nowrap}
+.peekbar[hidden]{display:none}.peekbar small{display:none}
+.peekbtn{background:#ffd23f!important;color:#3b2a00!important}
+.k3ic{width:1.2em;height:1.2em;vertical-align:-.25em;display:inline-block}
+.demobar{border-color:#7ee08a}.demobar .dmb{display:inline-flex;gap:4px;margin:0 6px;vertical-align:middle}.demobar .dmb b{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.5em;border-radius:6px;background:rgba(255,255,255,.16);font-size:.9em;padding:0 3px}.demobar .dmb b.on{background:#ffd23f;color:#2a1f00;transform:scale(1.18)}.demobar .dmb b.mot{background:var(--mot)}.demobar .dmb b.act{background:var(--act)}.demobar .dmb b.ctl{background:var(--ctl)}.demobar .dmb b.on{outline:3px solid #ffd23f;outline-offset:1px}
+.demobar .dmb b i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:1.3em;height:1.2em;margin-left:2px;border-radius:4px;background:rgba(255,255,255,.22)}.demobar .dmb b i.on{background:#ffd23f;color:#2a1f00}.demobar .dmb b em{font-style:normal;font-size:.75em;margin-left:4px;background:#2a1f00;color:#ffd23f;border-radius:6px;padding:0 4px}
+/* döngü anlatımı: düz bloklar tekrarla bloğunda toplanır */
+.loopx{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;background:rgba(20,24,28,.86);color:#fff;border:3px solid #ffd23f;border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;font:800 1rem Nunito;box-shadow:0 10px 26px rgba(0,0,0,.35);pointer-events:none}
+.loopx[hidden]{display:none}.loopx .lx-row{display:flex;gap:6px;align-items:flex-end}.loopx .lx-g{display:flex;flex-direction:column;align-items:center;gap:3px}.loopx .lx-g>span{display:flex;gap:3px}
+.loopx b{display:inline-flex;align-items:center;justify-content:center;min-width:2em;height:1.8em;border-radius:8px;padding:0 4px;font-size:1.1em;animation:lxIn .35s calc(var(--i) * .32s) both}
+.loopx .lx-n{font-size:.8em;color:#ffd23f;animation:lxIn .3s calc(var(--i) * .32s + .1s) both}
+.loopx .lx-flat.merge .lx-g{animation:lxMerge .7s ease-in forwards}
+.loopx .lx-rep{opacity:0}.loopx .lx-rep.show{opacity:1;animation:lxPop .5s cubic-bezier(.3,1.6,.5,1) both}
+.loopx .lx-rep b{animation:none}.loopx .lx-rep .ctl{padding:0 8px;gap:6px}.loopx .lx-rep .ctl i{font-style:normal;background:rgba(255,255,255,.25);border-radius:6px;padding:0 4px;display:inline-flex;gap:3px}
+.loopx small{font-size:.8em;opacity:.9}.noread .loopx small{display:none}
+@keyframes lxIn{from{opacity:0;transform:translateY(-10px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes lxMerge{to{opacity:0;transform:translateY(46px) scale(.4)}}
+@keyframes lxPop{from{transform:scale(.4)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.loopx *{animation:none!important}}
+/* 1. sınıf okuma bilmeden: yazılar gizli, bloklar büyük simge */
+.noread .bt{display:none!important}
+.noread .pal .blk,.noread .item>.blk{font-size:1.85rem;padding:7px 14px;justify-content:center;min-width:64px}
+.noread .pal{max-width:96px}
+.noread .cblk .hd{font-size:1.5rem}
+.noread .task p{font-size:1.6rem;max-width:none}
+.pk-ic{font-size:1.7rem;letter-spacing:.08em}
+.noread .peekbar{font-size:1.6rem}
+.noread .msg{font-size:1.6rem}
+/* el: ilk bölümlerde hangi bloğun nereye konacağını gösterir */
+.ghand{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:0;height:0}
+.ghand b{position:absolute;left:-6px;top:0;width:40px;height:40px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20 22V7a3.5 3.5 0 0 1 7 0v15l2-1a3 3 0 0 1 4 2l1-.5a3 3 0 0 1 4 2.5v1a3 3 0 0 1 3 3v6c0 7-5 11-12 11h-1c-5 0-8-2-11-7l-5-8a3 3 0 0 1 5-4z' fill='%23f3b88c' stroke='%23a8693a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.ghand i{position:absolute;left:30px;top:-20px;white-space:nowrap;font:800 .8rem Nunito;font-style:normal;color:#fff;border-radius:8px;padding:3px 8px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.ghand .blk{position:absolute;left:-14px;top:-14px;opacity:.9;white-space:nowrap;width:max-content;font-size:.82rem;padding:6px 8px;pointer-events:none;transform:rotate(-3deg)}
+.pal .blk.gwant{outline:3px solid #ffd23f;outline-offset:2px;animation:gw 1s ease-in-out infinite}
+#run.gwant{animation:gw 1s ease-in-out infinite;outline:3px solid #ffd23f;outline-offset:2px}
+@keyframes gw{50%{outline-color:transparent}}.msg.win{border:3px solid var(--ok)}.msg.lose{border:3px solid var(--bad)}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h" "pal prog" "run run";gap:6px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:0;overflow:hidden}
+.code h2{grid-area:h;margin:0;font:800 .95rem "Baloo 2";color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.code h2 small{font:700 .75rem Nunito;color:var(--muted)}
+/* bloklar solda dikey sütun: kod alanı panelin bütün yüksekliğini alır (çok kod sığsın) */
+.pal{grid-area:pal;display:flex;flex-direction:column;gap:5px;overflow:auto;max-width:150px;padding:2px 4px 2px 0;min-height:0}
+.pal .blk{font-size:.95rem;padding:8px 10px;line-height:1.15;text-align:left;white-space:normal}
+.blk{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;padding:8px 12px;color:#fff;font:800 1.02rem Nunito;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25);touch-action:none;user-select:none}
+.pal .blk{cursor:grab}
+.pal .blk.fresh{outline:4px solid #ffd400;outline-offset:2px;animation:fresh 1s ease-in-out infinite}@keyframes fresh{50%{outline-color:#fff3a0}}
+.blk:active{transform:translateY(2px);box-shadow:none}
+.mot{background:var(--mot)}.act{background:var(--act)}.ctl{background:var(--ctl)}
+.prog{grid-area:prog;overflow:auto;background:light-dark(#f2f5f8,#141b21);border:2px dashed var(--line);border-radius:12px;padding:8px;min-height:0}
+.start{display:inline-block;background:#ffbf1f;color:#3b2a00;font-weight:800;border-radius:10px 10px 10px 0;padding:4px 10px;font-size:.9rem}
+.list{list-style:none;margin:0;padding:2px 0 2px 10px;border-left:4px solid #ffbf1f;min-height:26px}
+.list.sel{outline:3px solid var(--go);outline-offset:2px;border-radius:4px}
+.item{margin:3px 0;touch-action:none}
+.item>.blk{cursor:grab}
+.item .x{margin-left:2px;border:0;background:rgba(0,0,0,.22);color:#fff;border-radius:6px;width:20px;height:20px;cursor:pointer;font-weight:800;font-size:.75rem;line-height:1}
+.cblk{display:inline-block;border-radius:10px;padding:4px 6px 6px;color:#fff;font-weight:800;max-width:100%}
+.cblk .hd{display:flex;align-items:center;gap:5px;padding:2px 4px 4px;cursor:grab;font-size:.9rem;flex-wrap:wrap}
+.cblk .list{background:rgba(255,255,255,.16);border-left-color:rgba(0,0,0,.25);min-height:28px;border-radius:0 8px 8px 0;padding:3px 6px}
+.cblk .n{min-width:22px;height:20px;border-radius:6px;background:#fff;color:#333;font-weight:800;text-align:center;display:inline-block;line-height:20px}
+.cblk .nb{border:0;background:rgba(0,0,0,.22);color:#fff;border-radius:6px;width:20px;height:20px;cursor:pointer;font-weight:800}
+.empty{color:var(--muted);font-size:.85rem;font-weight:700;padding:6px 2px}
+/* uzun kodda bloklar küçülür (sonra kod alanı kendi içinde kayar) */
+.prog.d1 .blk,.prog.d1 .cblk .hd{font-size:.92rem;padding-top:4px;padding-bottom:4px}.prog.d1 .item{margin:2px 0}
+.prog.d2 .blk,.prog.d2 .cblk .hd{font-size:.84rem;padding:3px 7px}.prog.d2 .item{margin:1px 0}.prog.d2 .cblk{padding:2px 4px 4px}
+.run{grid-area:run;display:grid;grid-template-columns:1fr auto auto;gap:6px}
+/* kodu sil: kırmızı, belirgin çöp kutusu; sürüklerken bloklar sütunu da kırmızı çöp alanı olur */
+.btn.trash{background:var(--bad);color:#fff;box-shadow:0 4px 0 #8f1f1f;padding:8px 14px;font-size:1.1rem}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:800 1rem Nunito;cursor:pointer}
+.btn.go{background:var(--go);color:#fff;box-shadow:0 4px 0 #a64f0f}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);padding:8px 12px}
+.btn:disabled{opacity:.5;cursor:default}
+.on{outline:3px solid #fff;outline-offset:-3px}
+/* sürükle-bırak */
+.ghost-blk{position:fixed;z-index:50;pointer-events:none;opacity:.9;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.drop-mark{height:6px;margin:2px 0;border-radius:4px;background:var(--go);box-shadow:0 0 0 2px rgba(232,115,27,.3)}
+.list.drop-on{background:rgba(232,115,27,.08)}
+.pal.trash{outline:3px dashed var(--bad);outline-offset:2px;border-radius:8px;background:rgba(214,48,49,.12)}
+@media(max-width:860px){body{overflow:auto}.wrap{grid-template-columns:1fr;flex:none}.world{height:55vh}.code{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button, input { font-family: inherit; }
+/* platformun içinde: başlık ve sınıf sekmeleri gizli */
+.emb .top h1, .emb #tabs { display: none; }
+.k3conf { position: fixed; inset: 0; z-index: 99; pointer-events: none; overflow: hidden; }
+.k3conf i { position: absolute; top: -6%; width: 10px; height: 16px; border-radius: 3px; transform: rotate(var(--r)); animation: k3conf 2.4s ease-in forwards; }
+@keyframes k3conf { to { top: 108%; transform: rotate(calc(var(--r) + 540deg)); } }
+@media (prefers-reduced-motion: reduce) { .k3conf { display: none; } }
+.msg .fbk{display:block;text-align:left;font-weight:600;line-height:1.3}.msg.lose{background:light-dark(#ffe9ea,#3d1517);color:light-dark(#7a1418,#ffd6d8)}.msg.lose .fbk b{color:light-dark(#c0262c,#ff9a9e)}
+.blk.loopcue{animation:loopcue 1s ease-in-out 6;outline:4px solid #ffc83d;outline-offset:2px;z-index:2;position:relative}
+@keyframes loopcue{0%,100%{transform:scale(1)}50%{transform:scale(1.14);box-shadow:0 0 0 6px rgba(255,200,61,.45)}}
+</style>
+
+<header class="top">
+  <h1>Küp Dünyası</h1>
+  <nav class="tabs" id="tabs" aria-label="Sınıf"></nav>
+  <span class="lvlab bt">Bölüm</span><div class="lv" id="lv" aria-label="Bölüm"></div>
+  <div class="heroes" id="heroes" aria-label="Karakter"></div>
+</header>
+<main class="wrap">
+  <section class="world" id="world" aria-label="Oyun dünyası">
+    <div class="task"><p id="task"></p><span class="need" id="need"></span></div>
+    <div class="cams" role="group" aria-label="Kamera"><button class="cam" type="button" data-cam="top" title="Dünyaya yukarıdan bak">🦅 <span class="bt">Kuş Bakışı</span></button><button class="cam" type="button" data-cam="behind" title="Karakterin arkasından, onun gördüğü gibi bak">👀 <span class="bt">Karakter Gözü</span></button><button class="cam peekbtn" type="button" id="peek" title="Nereye gideceğini ve neyi toplayacağını yeniden izle">🎯 <span class="bt">Hedefi göster</span></button><button class="cam peekbtn" type="button" id="demo" title="Karakter görevi nasıl yapıyor? Yeniden izle">🎬 <span class="bt">Nasıl yapılır?</span></button><span class="camhint bt">Fareyle sürükle: çevir · Tekerlek: yakınlaş</span></div>
+    <div class="msg" id="msg" hidden></div>
+    <div class="peekbar" id="peekbar" hidden aria-live="polite"></div><div class="loopx" id="loopx" hidden aria-hidden="true"></div>
+  </section>
+  <section class="code" aria-label="Kod">
+    <h2><span class="bt">Bloklar · Kodun</span> <small class="bt">Sürükle ya da dokun · silmek için bloklara geri sürükle</small></h2>
+    <div class="pal" id="pal"></div>
+    <div class="prog" id="prog"></div>
+    <div class="run"><button class="btn go" id="run" type="button">▶ Çalıştır</button><button class="btn ghost" id="reset" type="button" title="Karakteri başa al">↺</button><button class="btn trash" id="clear" type="button" title="Bütün kodu sil" aria-label="Bütün kodu sil">🗑</button></div>
+  </section>
+</main>
+
+<script src="three.min.js"></script>
+<script>document.write('<script src="kup3d-dersler.js' + location.search + '"><\/script>');</script>
+<script>
+{
+/* ── piksel dokular (16×16, gürültü) ── */
+const rnd = (s) => () => (s = s * 16807 % 2147483647) / 2147483647;
+function tex(pal, seed, fn) {
+  const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"), r = rnd(seed);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = pal[Math.floor(r() * pal.length)]; g.fillRect(x, y, 1, 1); }
+  if (fn) fn(g, r);
+  const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; return t;
+}
+const GRASS = ["#5d9a3c", "#67a643", "#538c35", "#70b04a", "#4f8433"], DIRT = ["#8a6240", "#7c5638", "#96704a", "#6e4b30"];
+const T = {
+  grassTop: tex(GRASS, 3),
+  grassSide: tex(DIRT, 5, (g, r) => { for (let x = 0; x < 16; x++) { const h = 3 + Math.floor(r() * 3); for (let y = 0; y < h; y++) { g.fillStyle = GRASS[Math.floor(r() * 5)]; g.fillRect(x, y, 1, 1); } } }),
+  dirt: tex(DIRT, 7), path: tex(["#b58c5a", "#a88050", "#c09866", "#9c7547"], 9),
+  stone: tex(["#8a8a8a", "#7c7c7c", "#969696", "#6f6f6f"], 11),
+  leaves: tex(["#3c7a2a", "#2f6621", "#478a32", "#285a1c", "#55993a"], 13),
+  log: tex(["#6b4c2c", "#5c4026", "#7a5834"], 15, (g) => { g.fillStyle = "#4a321c"; for (let x = 2; x < 16; x += 4) g.fillRect(x, 0, 1, 16); }),
+  plank: tex(["#b08a54", "#a37f4c", "#bb945d"], 17, (g) => { g.fillStyle = "#7d5f35"; for (let y = 3; y < 16; y += 4) g.fillRect(0, y, 16, 1); }),
+  water: tex(["#3d6fd0", "#3563c2", "#4a7ddb", "#2f5ab4"], 19),
+  ore: tex(["#8a8a8a", "#7c7c7c", "#969696"], 21, (g, r) => { for (let i = 0; i < 7; i++) { const x = Math.floor(r() * 14), y = Math.floor(r() * 14); g.fillStyle = "#4fd8e6"; g.fillRect(x, y, 2, 2); g.fillStyle = "#2aa6b6"; g.fillRect(x + 1, y + 1, 1, 1); } }),
+  sand: tex(["#dccf9c", "#d3c48d", "#e3d8aa"], 23),
+};
+const SNOW = ["#f4f8fb", "#eaf1f6", "#ffffff", "#dde8f0"], SAND = ["#e3d39f", "#d8c68d", "#ead9ab", "#cfbb80"];
+Object.assign(T, {
+  snowTop: tex(SNOW, 31), snowSide: tex(DIRT, 32, (g, r) => { for (let x = 0; x < 16; x++) { const h = 3 + Math.floor(r() * 2); for (let y = 0; y < h; y++) { g.fillStyle = SNOW[Math.floor(r() * 4)]; g.fillRect(x, y, 1, 1); } } }),
+  snowPath: tex(["#d9e4ec", "#cfdbe5", "#e3ecf2"], 33), pine: tex(["#2d5a3a", "#24492f", "#356b45", "#1f3f29"], 34), ice: tex(["#a9d8f0", "#bfe3f5", "#97cbe8", "#d4eefa"], 35),
+  gravel: tex(["#7d7a76", "#6d6a66", "#8a8784", "#5f5c59"], 36), dark: tex(["#5b5f66", "#50545a", "#666a71", "#474b51"], 37),
+  coal: tex(["#5b5f66", "#50545a", "#666a71"], 38, (g, r) => { for (let i = 0; i < 6; i++) { const x = Math.floor(r() * 14), y = Math.floor(r() * 14); g.fillStyle = "#1b1b1d"; g.fillRect(x, y, 2, 2); } }),
+  rail: tex(["#8a6a42", "#7c5e3a"], 39, (g) => { g.fillStyle = "#9aa0a6"; g.fillRect(3, 0, 2, 16); g.fillRect(11, 0, 2, 16); g.fillStyle = "#5c4026"; for (let y = 1; y < 16; y += 4) g.fillRect(0, y, 16, 2); }),
+  sand2: tex(SAND, 40), sstTop: tex(["#e6d2a0", "#dcc791", "#efdcae"], 41), sstSide: tex(["#d9c28a", "#cfb67c", "#e2cc97"], 42, (g) => { g.fillStyle = "#b89c62"; g.fillRect(0, 5, 16, 1); g.fillRect(0, 11, 16, 1); }),
+  cactus: tex(["#4f8f3a", "#447f32", "#5aa044"], 43, (g) => { g.fillStyle = "#2f6324"; for (let x = 2; x < 16; x += 5) g.fillRect(x, 0, 1, 16); }),
+  gold: tex(["#e6d2a0", "#dcc791", "#efdcae"], 44, (g, r) => { for (let i = 0; i < 7; i++) { const x = Math.floor(r() * 14), y = Math.floor(r() * 14); g.fillStyle = "#f5c518"; g.fillRect(x, y, 2, 2); g.fillStyle = "#c79100"; g.fillRect(x + 1, y + 1, 1, 1); } }),
+  diamond: tex(["#5b5f66", "#50545a", "#666a71"], 45, (g, r) => { for (let i = 0; i < 7; i++) { const x = Math.floor(r() * 14), y = Math.floor(r() * 14); g.fillStyle = "#4fd8e6"; g.fillRect(x, y, 2, 2); g.fillStyle = "#2aa6b6"; g.fillRect(x + 1, y + 1, 1, 1); } }),
+});
+T.water.wrapS = T.water.wrapT = THREE.RepeatWrapping;
+const M = (t, o = {}) => new THREE.MeshLambertMaterial({ map: t, ...o });
+const MAT = {
+  grass: [M(T.grassSide), M(T.grassSide), M(T.grassTop), M(T.dirt), M(T.grassSide), M(T.grassSide)],
+  path: [M(T.grassSide), M(T.grassSide), M(T.path), M(T.dirt), M(T.grassSide), M(T.grassSide)],
+  stone: M(T.stone), leaves: M(T.leaves), log: M(T.log), plank: M(T.plank), ore: M(T.ore), sand: M(T.sand),
+  water: M(T.water, { transparent: true, opacity: .85 }),
+};
+const cube6 = (top, side, bottom = side) => [M(side), M(side), M(top), M(bottom), M(side), M(side)];
+Object.assign(MAT, {
+  snow: cube6(T.snowTop, T.snowSide, T.dirt), snowPath: cube6(T.snowPath, T.snowSide, T.dirt), pine: M(T.pine), ice: M(T.ice, { transparent: true, opacity: .9 }),
+  gravel: M(T.gravel), dark: M(T.dark), coal: M(T.coal), rail: cube6(T.rail, T.dark), sand2: M(T.sand2), sst: cube6(T.sstTop, T.sstSide), cactus: M(T.cactus),
+  gold: M(T.gold), diamond: M(T.diamond), torch: new THREE.MeshLambertMaterial({ color: "#ffb02e", emissive: "#ff8a00", emissiveIntensity: .9 }),
+  stick: new THREE.MeshLambertMaterial({ color: "#6b4c2c" }), snowCap: M(T.snowTop),
+});
+const BOX = new THREE.BoxGeometry(1, 1, 1);
+/* ── ortam temaları: her sınıfın kendi biyomu (gök, ışık, zemin, yol, engeller, kenar süsleri, maden) ── */
+const THEMES = {
+  1: { name: "Çayır", sky: "#8fcdf2", fog: [18, 42], hemi: ["#dff2ff", "#5a6b3a", .75], sun: ["#fff6e0", .85], ground: () => MAT.grass, path: () => MAT.path, ore: () => MAT.ore, water: () => MAT.water },
+  2: { name: "Maden Ocağı", sky: "#2b3038", fog: [12, 30], hemi: ["#d7dde6", "#3b3530", .7], sun: ["#ffe2b0", .55], ground: () => MAT.gravel, path: () => MAT.rail, ore: () => MAT.diamond, water: () => MAT.water },
+  3: { name: "Karlı Vadi", sky: "#cfe2ef", fog: [16, 38], hemi: ["#f2f9ff", "#8aa0b0", .85], sun: ["#ffffff", .7], ground: () => MAT.snow, path: () => MAT.snowPath, ore: () => MAT.ore, water: () => MAT.ice },
+  4: { name: "Çöl Kanyonu", sky: "#f3dcae", fog: [18, 44], hemi: ["#fff1d6", "#b08a52", .8], sun: ["#fff0d0", .95], ground: () => MAT.sand2, path: () => MAT.sst, ore: () => MAT.gold, water: () => MAT.water },
+};
+
+/* ── dersler: kup3d-dersler.js (platformla ortak). Her ders 10 bölüm; bölüm = {r: rota, sol: örnek çözüm, pre: hazır kod} ── */
+const LESSONS = K3_ALL.map((L) => ({ ...L, name: L.t, hero: K3_GRADES[L.g].hero === "abs" ? "abs" : "rel", mode: K3_GRADES[L.g].hero, cam: K3_GRADES[L.g].cam, goal: K3_GRADES[L.g].goal, intro: L.s, frame: L.f }));
+const CAT = (op) => (["col", "plant", "mine", "bridge", "net", "water"].includes(op) ? "act" : K3_C_OPS.includes(op) ? "ctl" : "mot");
+/* topla simgesi: keseye düşen eşya (açık el ✋ "DUR" gibi algılanıyordu; öğretmen isteği) — platformdaki icons.js grab ile aynı */
+const GRAB = `<svg class="k3ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 21h20l3 4c4 4 6 9 5 13-1 5-6 7-18 7S7 43 6 38c-1-4 1-9 5-13z" fill="#c9883f" stroke="#7a4a1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 19h24c1.5 0 2 2.5 0 3H12c-2-.5-1.5-3 0-3z" fill="#a86a2c" stroke="#7a4a1c" stroke-width="1.6"/><g transform="translate(9.6 -3.2) scale(.6)"><path d="M15 6h18l6 8.5-15 17.5L9 14.5z" fill="#4cc3f0" stroke="#1e8bbf" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 14.5h30M15 6l4.5 8.5L24 6l4.5 8.5L33 6M19.5 14.5 24 32l4.5-17.5" stroke="#1e8bbf" stroke-width="1.1" fill="none" stroke-linejoin="round"/></g><path d="M24 15.5v11.5M19 22.5l5 5 5-5" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15.5v11.5M19 22.5l5 5 5-5" stroke="#2f9e57" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const JUMP = `<svg class="k3ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="32" width="16" height="10" rx="2" fill="#8a5a2b"/><rect x="16" y="32" width="16" height="3" fill="#6b4423"/><path d="M6 40C8 18 40 14 42 38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M34 34l8 6 3-9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const NET = `<svg class="k3ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44 22 28" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><ellipse cx="31" cy="18" rx="13" ry="12" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="4"/><path d="M22 10l18 16M20 18l20 8M26 7l10 22" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M28 15c-4-4-8-1-6 3 2 3 6 1 6-3zm0 0c4-4 8-1 6 3-2 3-6 1-6-3z" fill="#ff8ad8"/></svg>`;
+const WATER = `<svg class="k3ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 22h20l-2 18H12z" fill="#3d8bd6"/><path d="M30 26l10-8" stroke="#3d8bd6" stroke-width="5" stroke-linecap="round"/><path d="M14 22c0-6 12-6 12 0" fill="none" stroke="#2a6aa8" stroke-width="4"/><path d="M42 24c-2 4-4 6-4 8a4 4 0 0 0 8 0c0-2-2-4-4-8z" fill="#6cc4ff"/></svg>`;
+/* topla bloğu her sınıfta toplanan nesneyi gösterir: elma, altın külçe, kristal, yakut */
+const grabG = (g) => K3_GRAB_IT[g] ? GRAB.replace(/<g transform="translate\(9\.6 -3\.2\) scale\(\.6\)">.*?<\/g>/, `<g transform="translate(6.5 -4) scale(.73)">${K3_GRAB_IT[g]}</g>`).replace(/<path d="M24 15\.5v11\.5M19 22\.5l5 5 5-5" stroke="#ffffff" stroke-width="4"/, '<path d="M24 29v8M20.5 33.5l3.5 3.5 3.5-3.5" stroke="#ffffff" stroke-width="3.6"').replace(/<path d="M24 15\.5v11\.5M19 22\.5l5 5 5-5" stroke="#2f9e57" stroke-width="2\.2"/, '<path d="M24 29v8M20.5 33.5l3.5 3.5 3.5-3.5" stroke="#2f9e57" stroke-width="2"') : GRAB;
+let CUR_G = 1;
+const icx = (s) => String(s).replace(/✋/g, grabG(CUR_G)).replace(/🦘/g, JUMP).replace(/🥅/g, NET).replace(/💧/g, WATER);
+let BL = {}; const setBL = (g) => { CUR_G = g; const b = K3_BL(g); BL = Object.fromEntries(Object.entries(b).map(([k, v]) => [k, [icx(v[0]), v[1], CAT(k)]])); };
+const C_OPS = new Set(K3_C_OPS);
+const NOREAD = () => LESSONS[st.lesson].g === 1; /* 1. sınıf okuma bilmeden: yazı yok, yalnızca simgeler */
+const DIRS = { E: [1, 0], S: [0, 1], W: [-1, 0], N: [0, -1] }, TRN = { E: "S", S: "W", W: "N", N: "E" }, TLN = { E: "N", N: "W", W: "S", S: "E" };
+
+function build(route, abs, alt) {
+  let x = 0, y = 0, d = abs ? "N" : "E"; const cells = new Map([["0,0", "S"]]);
+  const put = (k, v) => cells.set(k, v);
+  for (const tk of route.split(" ")) {
+    const m = /^([RLUDF])(\d*)$/.exec(tk), n = Number(m?.[2] || 1);
+    if (!abs && (tk === "R" || tk === "L" || tk === "T")) { d = tk === "R" ? TRN[d] : tk === "L" ? TLN[d] : TRN[TRN[d]]; continue; }
+    if (tk === "J") { put(`${x + DIRS[d][0]},${y + DIRS[d][1]}`, "J"); x += 2 * DIRS[d][0]; y += 2 * DIRS[d][1]; if (!cells.has(`${x},${y}`)) put(`${x},${y}`, "."); continue; }
+    if (tk === "C") { put(`${x},${y}`, "C"); continue; }
+    if (tk === "Q") { put(`${x},${y}`, "Q"); continue; }
+    if (m) { for (let i = 0; i < n; i++) { const dd = abs ? { R: "E", L: "W", U: "N", D: "S" }[m[1]] : d; if (abs) d = dd; x += DIRS[dd][0]; y += DIRS[dd][1]; if (!cells.has(`${x},${y}`)) put(`${x},${y}`, "."); } continue; }
+    if (tk === "*") put(`${x},${y}`, "A");
+    if (tk === "P") put(`${x},${y}`, "P");
+    if (tk === "M" || tk === "B") { const k = `${x + DIRS[d][0]},${y + DIRS[d][1]}`; put(k, tk === "M" ? "O" : "W"); }
+  }
+  put(`${x},${y}`, "H");
+  /* ikinci yol (alt): başlangıçtan hedefe başka bir yol; üstünde engel (J) ya da kelebek (C) olabilir; var olan karelere dokunmaz */
+  if (alt) { let ax = 0, ay = 0, ad = abs ? "N" : "E"; for (const tk of alt.split(" ")) { const m = /^([RLUDF])(\d*)$/.exec(tk), n = Number(m?.[2] || 1);
+    if (!abs && (tk === "R" || tk === "L" || tk === "T")) { ad = tk === "R" ? TRN[ad] : tk === "L" ? TLN[ad] : TRN[TRN[ad]]; continue; }
+    if (tk === "J") { const k = `${ax + DIRS[ad][0]},${ay + DIRS[ad][1]}`; if (!cells.has(k)) put(k, "J"); ax += 2 * DIRS[ad][0]; ay += 2 * DIRS[ad][1]; if (!cells.has(`${ax},${ay}`)) put(`${ax},${ay}`, "."); continue; }
+    if (m) for (let i = 0; i < n; i++) { const dd = abs ? { R: "E", L: "W", U: "N", D: "S" }[m[1]] : ad; if (abs) ad = dd; ax += DIRS[dd][0]; ay += DIRS[dd][1]; if (!cells.has(`${ax},${ay}`)) put(`${ax},${ay}`, "."); } } }
+  const xs = [...cells.keys()].map((k) => +k.split(",")[0]), ys = [...cells.keys()].map((k) => +k.split(",")[1]);
+  const x0 = Math.min(...xs) - 2, y0 = Math.min(...ys) - 2, W = Math.max(...xs) - x0 + 3, H = Math.max(...ys) - y0 + 3;
+  const grid = Array.from({ length: H }, (_, yy) => Array.from({ length: W }, (_, xx) => cells.get(`${xx + x0},${yy + y0}`) ?? "#"));
+  return { grid, W, H, sx: -x0, sy: -y0 };
+}
+
+/* ── sahne ── */
+const host = document.getElementById("world");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#8fcdf2"); scene.fog = new THREE.Fog("#8fcdf2", 18, 40);
+const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+const hemi = new THREE.HemisphereLight("#dff2ff", "#5a6b3a", .75); scene.add(hemi);
+const sun = new THREE.DirectionalLight("#fff6e0", .85); sun.position.set(-6, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 }); scene.add(sun);
+let world = new THREE.Group(); scene.add(world);
+const block = (mat, x, y, z, s = 1) => { const m = new THREE.Mesh(BOX, mat); m.position.set(x, y, z); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; world.add(m); return m; };
+
+function bush(x, z, r) { block(MAT.leaves, x, .4, z, .82); if (r() < .4) block(MAT.leaves, x + .15, .85, z - .1, .5); }
+function tree(x, z, r) {
+  const h = 1 + Math.floor(r() * 2);
+  for (let i = 0; i < h; i++) block(MAT.log, x, .5 + i, z);
+  for (const [dx, dy, dz] of [[0, h, 0], [1, h - .5, 0], [-1, h - .5, 0], [0, h - .5, 1], [0, h - .5, -1], [0, h + 1, 0]]) block(MAT.leaves, x + dx * .9, dy + .5, z + dz * .9, .95);
+}
+function pine(x, z, r) { const h = 1 + Math.floor(r() * 2); for (let i = 0; i < h; i++) block(MAT.log, x, .5 + i, z); block(MAT.pine, x, h + .4, z, 1.6); block(MAT.pine, x, h + 1.3, z, 1.05); block(MAT.snowCap, x, h + 1.95, z, .6); }
+function cactus(x, z, r) { const h = 1 + Math.floor(r() * 2); for (let i = 0; i < h; i++) block(MAT.cactus, x, .45 + i * .9, z, .6); if (r() < .5) { block(MAT.cactus, x + .4, .9, z, .35); } }
+function torch(x, z) { const s = new THREE.Mesh(new THREE.BoxGeometry(.1, .5, .1), MAT.stick); s.position.set(x, .25, z); world.add(s); const f = new THREE.Mesh(new THREE.BoxGeometry(.16, .16, .16), MAT.torch); f.position.set(x, .56, z); world.add(f); }
+/* temaya göre süs (öğretmen isteği: sade, bilişsel yükü artırmayan): oyun alanındaki yol dışı kareler her sınıfta TEK tip, alçak
+   blok (yol hemen ayırt edilir); dış kenarda yolun hemen çevresi boş kalır, uzakta yalnızca seyrek ve tek katlı süs. */
+function decor(g, inside, px, pz, r, dist = 3) {
+  if (inside) { const m = block(g === 2 ? MAT.dark : g === 3 ? MAT.snow : g === 4 ? MAT.sst : MAT.leaves, px, .16, pz, 1); m.scale.set(.98, .32, .98); return; }
+  if (dist < 3 || r() > .14) return;
+  if (g === 1) return r() < .5 ? appleTree(px, pz, () => .1) : bush(px, pz, () => .9);
+  if (g === 2) return block(MAT.dark, px, .5, pz);
+  if (g === 3) return pine(px, pz, () => .1);
+  return cactus(px, pz, () => .1);
+}
+/* bölümün hedefi: her sınıfta farklı (1 sepet, 2 maden vagonu, 3 kar kulübesi, 4 hazine sandığı) */
+function goalModel(kind, px, pz) {
+  const L = (c) => new THREE.MeshLambertMaterial({ color: c }), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(px + x, y, pz + z); m.castShadow = true; world.add(m); return m; };
+  if (kind === "sepet") {
+    add(new THREE.CylinderGeometry(.42, .32, .42, 10), L("#b07a3c"), 0, .21, 0); add(new THREE.TorusGeometry(.34, .04, 6, 16, Math.PI), L("#8a5a2a"), 0, .42, 0);
+    for (const [x, z] of [[-.12, -.08], [.12, .05], [0, .14]]) add(new THREE.BoxGeometry(.18, .18, .18), L("#d83a2a"), x, .5, z);
+  } else if (kind === "vagon") {
+    for (const z of [-.18, .18]) add(new THREE.BoxGeometry(1, .06, .06), L("#6b6b6b"), 0, .03, z);
+    add(new THREE.BoxGeometry(.7, .4, .5), L("#7c8790"), 0, .42, 0); add(new THREE.BoxGeometry(.62, .06, .42), L("#3a3f44"), 0, .63, 0);
+    for (const [x, z] of [[-.25, -.27], [.25, -.27], [-.25, .27], [.25, .27]]) add(new THREE.CylinderGeometry(.12, .12, .06, 10), L("#2b2b2b"), x, .14, z).rotation.x = Math.PI / 2;
+    for (const [x, z] of [[-.15, 0], [.12, .08]]) add(new THREE.BoxGeometry(.2, .16, .2), MAT.diamond, x, .7, z);
+  } else if (kind === "kulube") {
+    add(new THREE.SphereGeometry(.55, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), L("#f4f8fb"), 0, 0, 0);
+    add(new THREE.BoxGeometry(.34, .34, .3), L("#cfdbe6"), 0, .17, .45); add(new THREE.BoxGeometry(.22, .26, .04), L("#33414d"), 0, .15, .61);
+  } else if (kind === "sandik") {
+    add(new THREE.BoxGeometry(.7, .4, .48), L("#8a5a2a"), 0, .2, 0); add(new THREE.CylinderGeometry(.24, .24, .7, 10, 1, false, 0, Math.PI), L("#a36a32"), 0, .4, 0).rotation.z = Math.PI / 2;
+    for (const x of [-.25, .25]) add(new THREE.BoxGeometry(.06, .66, .5), L("#e2b23a"), x, .3, 0);
+    add(new THREE.BoxGeometry(.12, .14, .04), L("#f2cc4a"), 0, .36, .25);
+  } else { block(MAT.plank, px, .45, pz - .1, .8); const roof = new THREE.Mesh(new THREE.ConeGeometry(.72, .55, 4), L("#a8442c")); roof.position.set(px, 1.12, pz - .1); roof.rotation.y = Math.PI / 4; world.add(roof); }
+}
+/* toplanacak eşya (sınıfa göre): elma, altın külçe, buz kristali, mücevher */
+/* toplanan malzemeler bölüm içinde değişir (öğretmen isteği: farklı malzemeler): v = 0, 1, 2 */
+function itemModel(g, v = 0) {
+  const grp = new THREE.Group(), L = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o }), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; grp.add(m); return m; };
+  if (g === 2 && v === 1) { add(new THREE.OctahedronGeometry(.2), L("#3ad17a", { emissive: "#0d6b35", emissiveIntensity: .45 }), 0, .05, 0).scale.y = 1.4; }
+  else if (g === 2 && v === 2) { add(new THREE.BoxGeometry(.26, .26, .26), L("#9aa3ad"), 0, 0, 0); add(new THREE.BoxGeometry(.1, .1, .28), L("#d8722c", { emissive: "#7a2a00", emissiveIntensity: .3 }), .06, .04, 0); }
+  else if (g === 2) { add(new THREE.BoxGeometry(.34, .16, .22), L("#f2c230", { emissive: "#7a5a00", emissiveIntensity: .35 }), 0, 0, 0); add(new THREE.BoxGeometry(.24, .1, .14), L("#ffd95a"), 0, .12, 0); }
+  else if (g === 3 && v) { const c = add(new THREE.OctahedronGeometry(.22), L(v === 1 ? "#d9a6ff" : "#b8fff0", { emissive: v === 1 ? "#6a2a9a" : "#1f8a72", emissiveIntensity: .45, transparent: true, opacity: .9 }), 0, .06, 0); c.scale.y = 1.5; }
+  else if (g === 4 && v) { add(new THREE.OctahedronGeometry(.2), L(v === 1 ? "#2f7be0" : "#2fbf6a", { emissive: v === 1 ? "#0a2f7a" : "#0a5a2a", emissiveIntensity: .4 }), 0, .04, 0); }
+  else if (g === 1 && v === 1) { add(new THREE.BoxGeometry(.28, .36, .28), L("#a8c83a"), 0, 0, 0); add(new THREE.BoxGeometry(.06, .14, .06), L("#6b4423"), 0, .24, 0); }
+  else if (g === 1 && v === 2) { add(new THREE.BoxGeometry(.32, .3, .32), L("#f28c1c"), 0, 0, 0); add(new THREE.BoxGeometry(.12, .06, .08), L("#3f7a2a"), .06, .18, 0); }
+  else if (g === 3) { const c = add(new THREE.OctahedronGeometry(.22), L("#9fdcff", { emissive: "#2a7fb8", emissiveIntensity: .45, transparent: true, opacity: .9 }), 0, .06, 0); c.scale.y = 1.5; }
+  else if (g === 4) { add(new THREE.OctahedronGeometry(.2), L("#e8344a", { emissive: "#7a0a18", emissiveIntensity: .4 }), 0, .04, 0); }
+  else { add(new THREE.BoxGeometry(.32, .32, .32), L("#d83a2a"), 0, 0, 0); add(new THREE.BoxGeometry(.08, .14, .08), L("#3f7a2a"), 0, .22, 0); }
+  return grp;
+}
+/* zıplanacak engel: 1. sınıf kütük, 2. ve 4. sınıf kaya, 3. sınıf kar yığını */
+function hopModel(g, px, pz) {
+  if (g === 1) { const m = block(MAT.log, px, .22, pz); m.scale.set(.8, .44, .5); return m; }
+  if (g === 3) { const m = block(MAT.snowCap, px, .2, pz, .7); m.scale.y = .4; block(MAT.snowCap, px + .1, .45, pz - .05, .35); return m; }
+  const m = block(g === 4 ? MAT.sst : MAT.stone, px, .25, pz, .62); m.scale.y = .5; block(g === 4 ? MAT.sst : MAT.stone, px - .12, .52, pz + .08, .3); return m;
+}
+/* yakalanacak kelebek / ateş böceği: kanat çırpar, havada salınır */
+function flyModel(g) {
+  const grp = new THREE.Group(), col = { 1: "#ff7ad9", 2: "#ffe14a", 3: "#9fe6ff", 4: "#ffb03a" }[g] ?? "#ff7ad9";
+  const wm = new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: g === 2 ? .9 : .3, side: THREE.DoubleSide });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .26), new THREE.MeshLambertMaterial({ color: "#3a2a1c" })); grp.add(body);
+  const wings = [-1, 1].map((sd) => { const w = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(.26, .02, .3), wm); m.position.x = sd * .14; w.add(m); grp.add(w); return w; });
+  grp.userData.wings = wings; return grp;
+}
+/* dikme / koyma yeri: yerde işaret (1. sınıf toprak, öteki sınıflar sarı çerçeve) */
+function spotModel(g) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(.7, .06, .7), new THREE.MeshLambertMaterial({ color: g === 1 ? "#6b4423" : g === 3 ? "#cfe6f5" : "#e0b030" }));
+  if (g !== 1) { m.material.transparent = true; m.material.opacity = .75; } return m;
+}
+/* dikilen / konan şey: fidan, meşale, kardan adam, bayrak */
+function plantModel(g) {
+  const grp = new THREE.Group(), L = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o }), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; grp.add(m); return m; };
+  if (g === 2) { add(new THREE.BoxGeometry(.1, .6, .1), MAT.stick, 0, .3, 0); add(new THREE.BoxGeometry(.18, .18, .18), MAT.torch, 0, .68, 0); }
+  else if (g === 3) { add(new THREE.SphereGeometry(.26, 12, 10), L("#ffffff"), 0, .26, 0); add(new THREE.SphereGeometry(.18, 12, 10), L("#ffffff"), 0, .64, 0); add(new THREE.ConeGeometry(.04, .16, 6), L("#ff8a1c"), 0, .64, .2).rotation.x = Math.PI / 2; }
+  else if (g === 4) { add(new THREE.BoxGeometry(.06, .9, .06), L("#8a8a8a"), 0, .45, 0); add(new THREE.BoxGeometry(.36, .22, .03), L("#e03a2e"), .2, .78, 0); }
+  else { add(new THREE.BoxGeometry(.1, .4, .1), MAT.log, 0, .2, 0); add(new THREE.BoxGeometry(.42, .36, .42), MAT.leaves, 0, .55, 0); }
+  return grp;
+}
+/* sulanacak çiçek (1. sınıf "sula"): solgun (gri, boynu bükük) ya da sulanınca açan renkli çiçek */
+function flowerModel(open, v = 0) {
+  const grp = new THREE.Group(), L = (c) => new THREE.MeshLambertMaterial({ color: c }), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; grp.add(m); return m; };
+  add(new THREE.BoxGeometry(.5, .16, .5), L("#7a4a26"), 0, .08, 0);
+  if (!open) { add(new THREE.BoxGeometry(.06, .34, .06), L("#8c8f5a"), 0, .33, 0); const h = add(new THREE.BoxGeometry(.24, .1, .24), L("#9a8f80"), .1, .46, 0); h.rotation.z = -.7; return grp; }
+  const pc = ["#ff5fa2", "#ffd23f", "#b07cff"][v % 3];
+  add(new THREE.BoxGeometry(.07, .5, .07), L("#3fa34d"), 0, .4, 0); add(new THREE.BoxGeometry(.2, .05, .08), L("#3fa34d"), .1, .32, 0);
+  for (const [dx, dz] of [[.13, 0], [-.13, 0], [0, .13], [0, -.13]]) add(new THREE.BoxGeometry(.16, .07, .16), L(pc), dx, .68, dz);
+  add(new THREE.BoxGeometry(.13, .1, .13), L("#ffb000"), 0, .7, 0);
+  return grp;
+}
+/* 1. sınıf: elma bahçesi, kenarda elmalı ağaçlar ve çit */
+function appleTree(x, z, r) { tree(x, z, r); for (let i = 0; i < 3; i++) { const a = new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), new THREE.MeshLambertMaterial({ color: "#d83a2a" })); a.position.set(x + (r() - .5) * 1.6, 1.4 + r() * 1.2, z + (r() - .5) * 1.6); world.add(a); } }
+function hero(colors) { // sade blok insan: baş (yüzü önde), gövde, kollar, bacaklar
+  const g = new THREE.Group(), L = (c) => new THREE.MeshLambertMaterial({ color: c });
+  const face = document.createElement("canvas"); face.width = face.height = 8; const f = face.getContext("2d");
+  f.fillStyle = colors.skin; f.fillRect(0, 0, 8, 8); f.fillStyle = colors.hair; f.fillRect(0, 0, 8, 2); f.fillStyle = "#fff"; f.fillRect(1, 3, 2, 1); f.fillRect(5, 3, 2, 1); f.fillStyle = "#2b2b2b"; f.fillRect(2, 3, 1, 1); f.fillRect(5, 3, 1, 1); f.fillStyle = "#9c6a4a"; f.fillRect(3, 5, 2, 1);
+  const ft = new THREE.CanvasTexture(face); ft.magFilter = THREE.NearestFilter;
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.42, .42, .42), [L(colors.hair), L(colors.hair), L(colors.hair), L(colors.skin), new THREE.MeshLambertMaterial({ map: ft }), L(colors.hair)]);
+  head.position.y = 1.18; g.add(head);
+  if (colors.hat) { const h = new THREE.Mesh(new THREE.BoxGeometry(.44, .07, .3), L(colors.hat)); h.position.set(0, 1.42, -.06); g.add(h); }
+  /* her karakterin kendine özgü parçası: geniş şapka, madenci kaskı + lamba, sırt çantası, at kuyruğu, anten */
+  const part = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), L(c)); m.position.set(x, y, z); g.add(m); return m; };
+  if (colors.brim) { part(.62, .04, .62, colors.brim, 0, 1.4, 0); part(.4, .14, .4, colors.brim, 0, 1.48, 0); }
+  if (colors.helmet) { part(.46, .12, .46, colors.helmet, 0, 1.44, 0); const lamp = part(.12, .1, .06, "#fff4b0", 0, 1.42, .24); lamp.material.emissive = new THREE.Color("#ffe066"); lamp.material.emissiveIntensity = .9; }
+  if (colors.pack) { part(.34, .4, .16, colors.pack, 0, .78, -.2); part(.3, .08, .18, "#5b3a1e", 0, .98, -.2); }
+  if (colors.tail) part(.12, .3, .1, colors.hair, 0, 1.1, -.26);
+  if (colors.antenna) { part(.04, .22, .04, "#9aa3ab", 0, 1.5, 0); const ball = part(.1, .1, .1, "#ff4d4d", 0, 1.64, 0); ball.material.emissive = new THREE.Color("#a01010"); ball.material.emissiveIntensity = .7; }
+  const glow = (m, c, k = .8) => { m.material.emissive = new THREE.Color(c); m.material.emissiveIntensity = k; return m; };
+  /* kostümler (özgün): şövalye zırhı, astronot, kâşif kaskı, büyücü pelerini, siber vizör */
+  if (colors.knight) { part(.48, .16, .48, colors.knight, 0, 1.36, 0); part(.46, .05, .02, "#2a2f36", 0, 1.2, .22); part(.06, .2, .26, "#c0392b", 0, 1.52, -.02); part(.5, .14, .3, colors.knight, 0, .92, 0); const sh = part(.06, .4, .32, "#2f5fb3", -.38, .7, 0); part(.07, .12, .12, "#f2c94c", -.42, .72, 0); sh.userData.k = 1; }
+  if (colors.astro) { const hl = part(.56, .54, .56, "#f4f6f8", 0, 1.18, -.02); hl.material.transparent = true; hl.material.opacity = .45; glow(part(.36, .2, .02, "#7fd3ff", 0, 1.2, .27), "#3aa0d8", .5); part(.3, .42, .16, "#cfd6dd", 0, .76, -.22); glow(part(.08, .08, .02, "#ff5a5a", .1, .84, .13), "#ff2020"); }
+  if (colors.pith) { part(.5, .2, .5, colors.pith, 0, 1.44, 0); part(.66, .04, .66, colors.pith, 0, 1.36, 0); part(.44, .06, .26, "#c0392b", 0, .98, .02); part(.18, .08, .08, "#2b2b2b", -.08, .84, .16); part(.18, .08, .08, "#2b2b2b", .08, .84, .16); }
+  if (colors.wizard) { part(.5, .06, .5, colors.wizard, 0, 1.4, 0); part(.36, .14, .36, colors.wizard, 0, 1.5, 0); part(.24, .14, .24, colors.wizard, 0, 1.63, 0); glow(part(.12, .14, .12, "#ffd43b", .02, 1.76, 0), "#ffb000", .7); part(.5, .62, .1, colors.wizard, 0, .62, -.16); part(.05, 1.1, .05, "#7a5230", .4, .6, .12); glow(part(.12, .12, .12, "#8be9ff", .4, 1.2, .12), "#4cc9f0", 1); }
+  if (colors.cyber) { glow(part(.46, .1, .04, "#2ef2ff", 0, 1.22, .22), "#00c8ff", 1.1); part(.46, .06, .46, "#1c1f26", 0, 1.42, 0); glow(part(.44, .04, .26, "#2ef2ff", 0, .86, 0), "#00c8ff", .9); glow(part(.04, .3, .04, "#ff3df0", -.2, 1.36, 0), "#ff00d4", .9); }
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.42, .5, .24), L(colors.shirt)); body.position.y = .72; g.add(body);
+  const limb = (c, x, y, w = .14, hgt = .46) => { const p = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, hgt, .16), L(c)); m.position.y = -hgt / 2; p.add(m); p.position.set(x, y, 0); g.add(p); return p; };
+  g.userData.limbs = [limb(colors.shirt, -.28, .95), limb(colors.shirt, .28, .95), limb(colors.pants, -.1, .48, .18), limb(colors.pants, .1, .48, .18)];
+  /* baş ve başa takılı parçalar (şapka, kask, anten …) boyun ekseninde dönen bir grupta: dönerken baş önce bakar */
+  const neck = new THREE.Group(); neck.position.y = .97; g.add(neck);
+  for (const o of [...g.children]) if (o.isMesh && o.position.y >= 1.08 && Math.abs(o.position.x) < .3) { g.remove(o); o.position.y -= .97; neck.add(o); }
+  g.userData.head = neck;
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+/* beden duruşu: kollar ve bacaklar çapraz sallanır (sol kol sağ bacakla), baş hafif döner/eğilir */
+function pose(a, o = {}) {
+  const [aL, aR, lL, lR] = a.userData.limbs, h = a.userData.head, sw = o.swing ?? 0, arm = o.arm ?? 0;
+  aL.rotation.x = sw * .75 + arm; aR.rotation.x = -sw * .75 + arm; lL.rotation.x = -sw * .65 + (o.leg ?? 0); lR.rotation.x = sw * .65 + (o.leg ?? 0);
+  aL.rotation.z = -(o.spread ?? 0); aR.rotation.z = o.spread ?? 0;
+  if (h) { h.rotation.y = o.look ?? 0; h.rotation.x = o.nod ?? 0; }
+}
+/* özgün karakterler: her birinin yapısı farklı (başka bir oyunun karakteri değildir) */
+const HEROES = [
+  { id: "kasif", name: "Scout", skin: "#c99a74", hair: "#4a3221", shirt: "#3f8a86", pants: "#2f3f6e", brim: "#c9932a", pack: "#8a5a2a" },
+  { id: "ece", name: "Sunny", skin: "#e0b48e", hair: "#a8461e", shirt: "#4f8a3a", pants: "#4d3a6e", tail: true },
+  { id: "can", name: "Max", skin: "#b98563", hair: "#2e2016", shirt: "#b8862c", pants: "#2f3f6e", helmet: "#e8b400" },
+  { id: "robi", name: "Robo", skin: "#b7c2cc", hair: "#7d8a96", shirt: "#4a6fa5", pants: "#3c4a5a", antenna: true },
+  { id: "kai", name: "Kai", skin: "#d8a982", hair: "#3a2a1c", shirt: "#9aa5b1", pants: "#6b7580", knight: "#b9c2cc" },
+  { id: "noor", name: "Noor", skin: "#9c6b4a", hair: "#1e1611", shirt: "#eef1f4", pants: "#d6dce2", astro: true },
+  { id: "zuri", name: "Zuri", skin: "#7a4e33", hair: "#20150e", shirt: "#8a7a4a", pants: "#5a4a2e", pith: "#e8d7a8" },
+  { id: "ari", name: "Ari", skin: "#e3b893", hair: "#d9d2c2", shirt: "#4b2a7a", pants: "#3a2160", wizard: "#5b34a0" },
+  { id: "leo", name: "Leo", skin: "#c48d66", hair: "#121418", shirt: "#23262e", pants: "#16181d", cyber: true },
+];
+
+/* ── durum ── */
+let st = { lesson: 0, level: 0, heroId: "kasif", prog: [], target: null, done: {} };
+try { Object.assign(st, JSON.parse(localStorage.getItem("bd3c") || "{}"), { prog: [], target: null }); } catch {}
+if (!LESSONS[st.lesson]) st.lesson = 0;
+const NLV = () => LESSONS[st.lesson].levels.length, LVS = () => [...Array(NLV()).keys()];
+/* Platformun içinde (Tematik Kodlama): kup3d.html#g=2&l=5&d=0,1 → yalnızca o sınıfın o dersi, biten bölümler platformdan gelir */
+const EMB = (() => { const h = new URLSearchParams(location.hash.slice(1)), g = +h.get("g"), l = +h.get("l") || 1; return g >= 1 && g <= 4 ? { g, l, d: (h.get("d") || "").split(",").filter(Boolean).map(Number), hero: h.get("h") } : null; })();
+if (EMB) { st.lesson = Math.max(0, LESSONS.findIndex((x) => x.g === EMB.g && x.no === EMB.l)); st.done = {}; for (const v of EMB.d) st.done[`${st.lesson}-${v}`] = 1; st.level = LVS().find((v) => !st.done[`${st.lesson}-${v}`]) ?? 0; document.documentElement.classList.add("emb"); }
+const tellParent = () => { if (EMB && parent !== window) parent.postMessage({ type: "k3:done", g: EMB.g, l: EMB.l, n: NLV(), done: LVS().filter((v) => st.done[`${st.lesson}-${v}`]) }, location.origin); };
+const save = () => { try { localStorage.setItem("bd3c", JSON.stringify({ lesson: st.lesson, level: st.level, heroId: st.heroId, done: st.done })); } catch {} };
+let map, actor, sim, anim = null, objs = {};
+
+function tilePos(x, y) { return [x - map.W / 2 + .5, y - map.H / 2 + .5]; }
+function makeWorld() {
+  demo = null; anim = null; $("peekbar").classList.remove("demobar"); $("loopx").hidden = true;
+  scene.remove(world); world = new THREE.Group(); scene.add(world); objs = {};
+  const Ls = LESSONS[st.lesson]; setBL(Ls.g); map = build(Ls.levels[st.level].r, Ls.hero === "abs", Ls.levels[st.level].alt);
+  document.documentElement.classList.toggle("noread", Ls.g === 1);
+  const r = rnd(97 + st.lesson * 31 + st.level * 7), pad = 4, gth = LESSONS[st.lesson].g, TH = THEMES[gth] ?? THEMES[1];
+  scene.background = new THREE.Color(TH.sky); scene.fog = new THREE.Fog(TH.sky, TH.fog[0], TH.fog[1]); host.style.background = TH.sky;
+  hemi.color.set(TH.hemi[0]); hemi.groundColor.set(TH.hemi[1]); hemi.intensity = TH.hemi[2]; sun.color.set(TH.sun[0]); sun.intensity = TH.sun[1];
+  for (let y = -pad; y < map.H + pad; y++) for (let x = -pad; x < map.W + pad; x++) {
+    const inside = x >= 0 && y >= 0 && x < map.W && y < map.H, c = inside ? map.grid[y][x] : "#", [px, pz] = tilePos(x, y);
+    if (c === "W") { const w = block(TH.water(), px, -.65, pz); w.scale.y = .7; w.userData = { y0: -.65, sy: .7, water: true, mat: TH.water() }; objs[`${x},${y}`] = w; block(new THREE.MeshLambertMaterial({ map: T.dirt }), px, -1.2, pz); continue; }
+    const g = block(".SAHOPJCQ".includes(c) ? TH.path() : TH.ground(), px, -.5, pz);
+    if (c === "#") decor(gth, inside, px, pz, r, Math.max(-x, x - map.W + 1, -y, y - map.H + 1));
+    if (c === "O") { const o = block(TH.ore(), px, .5, pz); o.userData = { y0: .5, sy: 1 }; objs[`${x},${y}`] = o; }
+    if (c === "A") { const v = (x * 7 + y * 3) % 3, a = itemModel(gth, v); a.position.set(px, .45, pz); a.userData = { y0: .45, sy: 1, v }; world.add(a); objs[`${x},${y}`] = a; }
+    if (c === "J") hopModel(gth, px, pz);
+    if (c === "C") { const b = flyModel(gth); b.position.set(px, .95, pz); Object.assign(b.userData, { y0: .95, sy: 1, fly: true }); world.add(b); objs[`${x},${y}`] = b; }
+    if (c === "P") { const sp = spotModel(gth); sp.position.set(px, .02, pz); sp.userData = { y0: .02, sy: 1 }; world.add(sp); const pm = plantModel(gth); pm.position.set(px, 0, pz); pm.visible = false; pm.userData = { y0: 0, sy: 1, plant: true }; world.add(pm); objs[`${x},${y}`] = pm; objs[`spot:${x},${y}`] = sp; }
+    if (c === "Q") { const sp = flowerModel(false); sp.position.set(px, 0, pz); sp.userData = { y0: 0, sy: 1 }; world.add(sp); const fm = flowerModel(true, (x + y) % 3); fm.position.set(px, 0, pz); fm.visible = false; fm.userData = { y0: 0, sy: 1, plant: true }; world.add(fm); objs[`${x},${y}`] = fm; objs[`spot:${x},${y}`] = sp; }
+    if (c === "H") goalModel(Ls.goal, px, pz);
+  }
+  actor = hero(HEROES.find((h) => h.id === st.heroId) ?? HEROES[0]); actor.scale.setScalar(1.15); world.add(actor);
+  if (Ls.hero === "rel") { const tri = new THREE.Shape(); tri.moveTo(-.22, 0); tri.lineTo(.22, 0); tri.lineTo(0, .3); tri.lineTo(-.22, 0); const ar = new THREE.Mesh(new THREE.ShapeGeometry(tri), new THREE.MeshBasicMaterial({ color: "#ffd23f", side: THREE.DoubleSide })); ar.rotation.x = -Math.PI / 2; ar.rotation.z = Math.PI; ar.position.set(0, .03, .45); actor.add(ar); }
+  dirs = makeDirs(Ls.hero === "rel");
+  st.cam = st.camUser ?? Ls.cam; if (Ls.g === 1) { OR.az = AZ1; OR.el = EL1; }
+  peek = null; pv = null; $("peekbar").hidden = true; makeMarks();
+  resetSim(); fitCamera(); guideStop();
+  setTimeout(() => (demoOn() ? demoStart() : peekStart()), 700);
+}
+/* kamera: "Kuş Bakışı" dünyaya yukarıdan bakar, "Karakter Gözü" karakterin arkasından bakar (ekranın sağı = karakterin sağı).
+   Fareyle (ya da parmakla) sürükleyince 360° çevrilir, tekerlekle yakınlaşır; çift tıklayınca başa döner. */
+const OR = { az: 0, el: 1.054, zoom: 1, yaw: 0, pitch: 0, base: 10, drag: null };
+function fitCamera() {
+  const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h;
+  if (st.cam === "behind") { camera.fov = 70; camera.updateProjectionMatrix(); camera.userData.look = null; return followCam(true); }
+  camera.fov = 38;
+  const span = Math.max(map.W / Math.min(1.6, camera.aspect), map.H * 1.15) + 1.5, dist = span / (2 * Math.tan((camera.fov * Math.PI / 180) / 2)) * .74;
+  OR.base = dist * 1.173; camera.updateProjectionMatrix(); placeTop();
+}
+function placeTop() { const R = OR.base * OR.zoom, hz = R * Math.cos(OR.el); camera.position.set(hz * Math.sin(OR.az), R * Math.sin(OR.el), .3 + hz * Math.cos(OR.az)); camera.lookAt(0, 0, .3); }
+/* 1. sınıf (ekrana göre yön): kuş bakışı, yukarıdan ve hafif sağ yandan çapraz 3/4 açıyla bakar (öğretmen isteği; AZ1 ≈ 34°,
+   EL1 ≈ 56°), yana az döndürülür; ⬆ = ileri, uzağa; ⬇ = geri, sana doğru; ⬅ ➡ = sol, sağ */
+const EL1 = .98, AZ1 = .6, elDef = () => (NOREAD() ? EL1 : 1.054);
+const camReset = () => { OR.az = NOREAD() ? AZ1 : 0; OR.el = elDef(); OR.zoom = 1; OR.yaw = 0; OR.pitch = 0; };
+const ANG = { E: Math.PI / 2, S: 0, W: -Math.PI / 2, N: Math.PI };
+/* ── yön etiketleri: karakterin çevresinde İLERİ / GERİ / SOL / SAĞ ──
+   2.–4. sınıf (karaktere göre): etiketler karakterle döner (İLERİ hep yüzünün baktığı yön).
+   1. sınıf (ekrana göre): etiketler dünyaya sabit (İLERİ = ekranın içine, GERİ = sana doğru). */
+let dirs = null;
+function lblSprite(text, bg) {
+  const c = document.createElement("canvas"); c.width = 200; c.height = 68; const g = c.getContext("2d");
+  g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(4, 4, 192, 60, 18) : g.rect(4, 4, 192, 60); g.fill(); g.lineWidth = 5; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke();
+  g.fillStyle = "#fff"; let fs = 34; do { g.font = `800 ${fs}px Nunito, system-ui, sans-serif`; } while (g.measureText(text).width > 176 && --fs > 18); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 100, 37); /* uzun yazı (FORWARD) kutuya sığsın */
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); sp.scale.set(.82, .28, 1); sp.renderOrder = 20; return sp;
+}
+/* dil: ana sayfanın tr() çevirisi (İngilizce kipte); tuvale çizilen yazılar MutationObserver ile çevrilemez */
+const TRX = (x) => { try { return (parent.i18nT ? parent.i18nT(x) : null) ?? x; } catch { return x; } };
+/* 1. sınıf yön okları: bloklarla aynı görünüm (mavi kare + beyaz ok); çalışan ya da üzerine gelinen blokta ilgili ok parlar */
+function arrowSprite(rot) {
+  const c = document.createElement("canvas"); c.width = c.height = 96; const g = c.getContext("2d");
+  g.fillStyle = "#3d7be0"; g.beginPath(); g.roundRect ? g.roundRect(6, 6, 84, 84, 18) : g.rect(6, 6, 84, 84); g.fill(); g.lineWidth = 6; g.strokeStyle = "rgba(255,255,255,.95)"; g.stroke();
+  g.translate(48, 48); g.rotate(rot); g.strokeStyle = "#fff"; g.lineWidth = 11; g.lineCap = g.lineJoin = "round";
+  g.beginPath(); g.moveTo(0, 24); g.lineTo(0, -22); g.moveTo(-18, -4); g.lineTo(0, -24); g.lineTo(18, -4); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); sp.scale.set(.5, .5, 1); sp.renderOrder = 20; return sp;
+}
+function flashDir(op) { const sp = dirs?.lab?.[op]; if (sp) sp.userData.t0 = performance.now(); }
+function makeDirs(rel) {
+  const g = new THREE.Group(), k = rel ? 1 / 1.15 : 1;
+  const list = rel ? [["▲ İLERİ", "#2f9e57", 0, 1.15], ["GERİ ▼", "#5b6470", 0, -1.15], ["◀ SOL", "#3d7be0", 1.15, 0], ["SAĞ ▶", "#3d7be0", -1.15, 0]]
+    : NOREAD() ? [["▲", "#2f9e57", 0, -1.15], ["▼", "#5b6470", 0, 1.15], ["◀", "#3d7be0", -1.15, 0], ["▶", "#3d7be0", 1.15, 0]]
+    : [["▲ İLERİ", "#2f9e57", 0, -1.15], ["GERİ ▼", "#5b6470", 0, 1.15], ["◀ SOL", "#3d7be0", -1.15, 0], ["SAĞ ▶", "#3d7be0", 1.15, 0]];
+  if (!rel && NOREAD()) { /* 1. sınıf: yerde bloklarla aynı oklar */
+    const lab = {};
+    for (const [op, x, z, rot] of [["U", 0, -1, 0], ["D", 0, 1, Math.PI], ["L", -1, 0, -Math.PI / 2], ["R", 1, 0, Math.PI / 2]]) { const sp = arrowSprite(rot); sp.position.set(x, .2, z); sp.userData.base = .5; g.add(sp); lab[op] = sp; }
+    world.add(g); return { g, rel, lab };
+  }
+  for (const [t, c, x, z] of list) { const sp = lblSprite(TRX(t), c); sp.position.set(x * k, .18 * k, z * k); if (rel) sp.scale.multiplyScalar(k); g.add(sp); }
+  if (rel) actor.add(g); else world.add(g);
+  return { g, rel };
+}
+/* ── taşıma ve teslim (öğretmen isteği: sepete bir şey mi bırakacağım, sepeti mi alacağım belli olsun) ──
+   Toplanan eşya karakterin başının üstünde taşınır; hedefe varınca hepsi hedefe (sepet, vagon, kulübe, sandık) uçup bırakılır. */
+function bagClear() { if (!actor) return; for (const b of actor.userData.bag ?? []) actor.remove(b); actor.userData.bag = []; }
+function bagAdd(v = 0) {
+  const m = itemModel(LESSONS[st.lesson].g, v), n = actor.userData.bag.length; m.scale.setScalar(.5); m.position.set(0, 1.85 + n * .3, 0); actor.add(m); actor.userData.bag.push(m);
+}
+function goalPos() { for (let y = 0; y < map.H; y++) for (let x = 0; x < map.W; x++) if (map.grid[y][x] === "H") { const [px, pz] = tilePos(x, y); return new THREE.Vector3(px, .55, pz); } return null; }
+function deliver(done) {
+  const bag = actor.userData.bag ?? [], to = goalPos(); if (!bag.length || !to) return done?.();
+  const flies = bag.map((b, i) => { const p = new THREE.Vector3(); b.getWorldPosition(p); actor.remove(b); b.position.copy(p); b.scale.setScalar(.55); world.add(b); return { b, p, t0: performance.now() + i * 220 }; });
+  actor.userData.bag = [];
+  const tick = () => {
+    const now = performance.now(); let left = 0;
+    for (const f of flies) {
+      const k = Math.max(0, Math.min(1, (now - f.t0) / 650)); if (k < 1) left++;
+      f.b.position.lerpVectors(f.p, to, k); f.b.position.y += Math.sin(k * Math.PI) * 1.1; f.b.rotation.y = k * 6;
+      if (k >= 1 && f.b.visible) { f.b.visible = false; beep(990, .07); beep(1480, .1, "triangle", .07, .05); }
+    }
+    if (left) requestAnimationFrame(tick); else { flies.forEach((f) => world.remove(f.b)); done?.(); }
+  };
+  requestAnimationFrame(tick);
+}
+function resetSim() {
+  /* başlangıç: 1. sınıf ileriye (ekranın içine), öbürleri doğuya bakar; hareketlerde önce gideceği yöne döner */
+  const abs = LESSONS[st.lesson].hero === "abs";
+  sim = { x: map.sx, y: map.sy, d: abs ? "N" : "E", got: 0, caught: 0, mined: 0, planted: new Set(), built: new Set(), gone: new Set(), over: false };
+  const [px, pz] = tilePos(sim.x, sim.y); actor.position.set(px, 0, pz); actor.rotation.set(0, ANG[sim.d], 0); pose(actor);
+  for (const o of Object.values(objs)) { o.visible = !o.userData.plant; o.scale.set(1, o.userData.sy, 1); o.position.y = o.userData.y0; if (o.userData.water) o.material = o.userData.mat ?? MAT.water; }
+  bagClear(); showMsg(null); drawNeed();
+}
+const need = () => { const f = map.grid.flat(); return { A: f.filter((c) => c === "A").length, C: f.filter((c) => c === "C").length, O: f.filter((c) => c === "O").length, P: f.filter((c) => c === "P").length, Q: f.filter((c) => c === "Q").length }; };
+function drawNeed() { const n = need(), G = K3_GRADES[LESSONS[st.lesson].g], gi = (GOAL_TO[LESSONS[st.lesson].goal] ?? ["", "🏁"])[1]; document.getElementById("need").textContent = [n.A ? `${G.item[0]} ${sim.got}/${n.A}` : "", n.C ? `${(G.catch ?? ["🦋"])[0]} ${sim.caught}/${n.C}` : "", n.P ? `${G.plant[0]} ${[...sim.planted].filter((k) => map.grid[+k.split(",")[1]][+k.split(",")[0]] === "P").length}/${n.P}` : "", n.Q ? `💧 ${[...sim.planted].filter((k) => map.grid[+k.split(",")[1]][+k.split(",")[0]] === "Q").length}/${n.Q}` : "", n.O ? `⛏ ${sim.mined}/${n.O}` : "", `➜ ${gi}`].filter(Boolean).join("  "); }
+
+/* ── program ── */
+let idn = 0;
+const newNode = (op) => ({ id: ++idn, op, ...(op === "rep" ? { n: 3 } : {}), ...(C_OPS.has(op) ? { kids: [] } : {}) });
+function parse(src) { // "rep3(mine F) F" → düğümler (sınama için)
+  const out = [], stack = [out]; for (const t of src.match(/\w+\(|\)|\w+/g)) {
+    if (t === ")") { stack.pop(); continue; }
+    if (t.endsWith("(")) { const m = /^(rep)(\d+)\($/.exec(t), op = m ? "rep" : t.slice(0, -1), nd = newNode(op); if (m) nd.n = +m[2]; stack.at(-1).push(nd); stack.push(nd.kids); continue; }
+    stack.at(-1).push(newNode(t));
+  } return out;
+}
+function* exec(list) {
+  for (const nd of list) {
+    if (sim.over) return;
+    if (nd.op === "rep") { for (let i = 0; i < nd.n; i++) yield* exec(nd.kids); continue; }
+    if (nd.op === "until") { let guard = 0; while (!atGoal() && !sim.over && guard++ < 60) yield* exec(nd.kids); continue; }
+    if (nd.op === "ifwater") { if (front() === "W" && !sim.built.has(fk())) yield* exec(nd.kids); continue; }
+    if (nd.op === "ifore") { if (front() === "O" && !sim.gone.has(fk())) yield* exec(nd.kids); continue; }
+    if (nd.op === "ifitem") { if (map.grid[sim.y][sim.x] === "A" && !sim.gone.has(`${sim.x},${sim.y}`)) yield* exec(nd.kids); continue; }
+    if (nd.op === "ifwall") { if (front() === "#") yield* exec(nd.kids); continue; }
+    yield nd;
+  }
+}
+const fk = () => `${sim.x + DIRS[sim.d][0]},${sim.y + DIRS[sim.d][1]}`;
+const front = () => { const [x, y] = fk().split(",").map(Number); return map.grid[y]?.[x] ?? "#"; };
+const atGoal = () => map.grid[sim.y][sim.x] === "H";
+function step(nd) { // bir bloğu uygular; canlandırma bilgisini döndürür
+  const op = nd.op, absd = { U: "N", D: "S", L: "W", R: "E" }[op];
+  if (op === "TL" || op === "TR") { sim.d = (op === "TL" ? TLN : TRN)[sim.d]; return { turn: true }; }
+  if (op === "BK") sim.d = TRN[TRN[sim.d]]; else if (op === "LG") sim.d = TLN[sim.d]; else if (op === "RG") sim.d = TRN[sim.d];
+  if (op === "jump") {
+    const k = fk(), c = front(), [nx, ny] = [sim.x + 2 * DIRS[sim.d][0], sim.y + 2 * DIRS[sim.d][1]], land = map.grid[ny]?.[nx] ?? "#", lk = `${nx},${ny}`;
+    const hop = K3_GRADES[LESSONS[st.lesson].g].hop ?? "engel";
+    if (c !== "J") { sim.over = true; return { bump: true, why: NOREAD() ? "🦘 ✖" : FB(`Önünde ${hop} yoktu.`, `Zıpla bloğu yalnızca önünde ${hop} varken çalışır.`, `Zıpla bloğunu, karakterin ${hop} önüne geldiği yere taşı.`) }; }
+    if (land === "#" || (land === "O" && !sim.gone.has(lk)) || (land === "W" && !sim.built.has(lk)) || land === "J") { sim.over = true; return { bump: true, why: FB("Zıplayınca inecek yer yoktu.", "Engelin ötesindeki kare yol değil.", "Önce yolu izleyen yöne dön, sonra zıpla.") }; }
+    sim.x = nx; sim.y = ny; return { move: true, jump: true };
+  }
+  if (op === "net") { const k = `${sim.x},${sim.y}`, nm = (K3_GRADES[LESSONS[st.lesson].g].catch ?? ["", "kelebek"])[1]; if (map.grid[sim.y][sim.x] === "C" && !sim.gone.has(k)) { sim.gone.add(k); sim.caught++; return { take: k, item: false }; } sim.over = true; return { bump: true, why: NOREAD() ? "🦋 ✖" : FB(`Burada ${nm} yoktu.`, "Yakala bloğu yalnızca kelebeğin olduğu karede çalışır.", "Yakala bloğunu, karakterin kelebeğe geldiği yere taşı.") }; }
+  if (absd || op === "F" || op === "FW" || op === "BK" || op === "LG" || op === "RG") {
+    if (absd) sim.d = absd;
+    const k = fk(), c = front(), [nx, ny] = k.split(",").map(Number);
+    const blocked = c === "#" || c === "J" || (c === "O" && !sim.gone.has(k)) || (c === "W" && !sim.built.has(k));
+    if (blocked) { sim.over = true; return { bump: true, why: NOREAD() ? (c === "J" ? "🦘 ?" : "🧱 ✖") : c === "J" ? FB(`Karakter ${K3_GRADES[LESSONS[st.lesson].g].hop ?? "engel"} önünde durdu.`, "Önündeki engelin üstünden yürünmez.", "Bu yürüme bloğunun yerine zıpla bloğunu koy.") : c === "W" ? FB("Karakter suyun kenarında durdu.", "Önündeki karede su var; köprü olmadan geçilmez.", "Bu yürüme bloğundan önce köprü kur bloğunu ekle.") : c === "O" ? FB("Karakter maden bloğuna çarptı.", "Önündeki karede maden var; kazmadan geçilmez.", "Bu yürüme bloğundan önce kaz bloğunu ekle.") : FB("Karakter engele çarptı.", "Önündeki karede yol yok.", "Yolu izleyen yönü seç: dönme ya da yön bloğunu değiştir.") }; }
+    sim.x = nx; sim.y = ny; return { move: true };
+  }
+  if (op === "col") { const k = `${sim.x},${sim.y}`; if (map.grid[sim.y][sim.x] === "A" && !sim.gone.has(k)) { sim.gone.add(k); sim.got++; return { take: k, item: true }; } sim.over = true; return { bump: true, why: NOREAD() ? `${K3_GRADES[1].item[0]} ✖` : map.grid[sim.y][sim.x] === "C" && !sim.gone.has(k) ? FB(`Burada ${K3_GRADES[LESSONS[st.lesson].g].catch[1]} var.`, "Topla bloğu eşya içindir; uçan canlıyı yakala bloğu tutar.", "Topla yerine yakala bloğunu koy.") : FB(`Burada ${K3_GRADES[LESSONS[st.lesson].g].item[1]} yoktu.`, "Topla bloğu, eşyanın olmadığı bir karede çalıştı.", "Topla bloğunu, karakterin eşyanın üstüne geldiği yere taşı.") }; }
+  if (op === "water") { const k = `${sim.x},${sim.y}`; if (map.grid[sim.y][sim.x] === "Q" && !sim.planted.has(k)) { sim.planted.add(k); return { plant: k }; } sim.over = true; return { bump: true, why: NOREAD() ? "💧 ✖" : FB("Burada solgun çiçek yoktu.", "Sula bloğu yalnızca solgun çiçeğin olduğu karede çalışır.", "Sula bloğunu, karakterin çiçeğe geldiği yere taşı.") }; }
+  if (op === "plant") { const k = `${sim.x},${sim.y}`; if (map.grid[sim.y][sim.x] === "P" && !sim.planted.has(k)) { sim.planted.add(k); return { plant: k }; } sim.over = true; return { bump: true, why: NOREAD() ? "🌱 ✖" : FB("Burada işaretli yer yoktu.", "Bu blok yalnızca işaretli karede çalışır.", "Bloğu, karakterin işaretli kareye geldiği yere taşı.") }; }
+  if (op === "mine") { const k = fk(); if (front() === "O" && !sim.gone.has(k)) { sim.gone.add(k); sim.mined++; return { take: k }; } sim.over = true; return { bump: true, why: FB("Önünde kazılacak maden yoktu.", "Kaz bloğu yalnızca karakterin önünde maden varken çalışır.", "Kaz bloğunu, karakterin madenin önüne geldiği yere taşı.") }; }
+  if (op === "bridge") { const k = fk(); if (front() === "W" && !sim.built.has(k)) { sim.built.add(k); return { build: k }; } sim.over = true; return { bump: true, why: FB("Önünde su yoktu.", "Köprü kur bloğu yalnızca karakterin önünde su varken çalışır.", "Köprü bloğunu, karakterin suyun önüne geldiği yere taşı.") }; }
+  return {};
+}
+function result() { const n = need(); return atGoal() && sim.got >= n.A && sim.caught >= n.C && sim.mined >= n.O && sim.planted.size >= n.P + n.Q; }
+
+/* ── hedef işaretleri ve ön gösterim (öğretmen isteği: öğrenci önce neyi toplayacağını, nereye gideceğini izlesin) ──
+   Bölüm açılınca parlayan bir ışık sırayla toplanacak elmalara / kazılacak madenlere / köprü kurulacak suya ve sonunda
+   hedefe uçar; ortada "1. Elmayı topla … Sonra sepete git!" yazar. Yol (kod) gösterilmez, yalnızca neler yapılacağı.
+   Sonra yerde halkalar kalır (toplananınki söner), hedefin üstünde yeşil ok zıplar. "🎯 Hedefi göster" yeniden oynatır. */
+let marks = [], peek = null, star = null;
+const GOAL_TO = { sepet: ["sepete", "🧺"], vagon: ["maden vagonuna", "🛒"], kulube: ["kar kulübesine", "🛖"], sandik: ["hazine sandığına", "🧰"] };
+const PEEK_TXT = () => { const G = K3_GRADES[LESSONS[st.lesson].g], acc = { 1: "Elmayı", 2: "Altını", 3: "Kristali", 4: "Mücevheri" }[LESSONS[st.lesson].g]; return { A: [G.item[0], `${acc} topla`], C: [(G.catch ?? ["🦋"])[0], `${(G.catch ?? ["", "", "Kelebeği"])[2].replace(/^./, (x) => x.toLocaleUpperCase("tr"))} yakala`], O: ["⛏", "Madeni kaz"], W: ["🌉", "Suya köprü kur"], Q: ["💧", "Çiçeği sula"], P: [G.plant[0], `${G.plant[1][0].toLocaleUpperCase("tr")}${G.plant[1].slice(1)}`] }; };
+function makeMarks() {
+  marks = [];
+  for (let y = 0; y < map.H; y++) for (let x = 0; x < map.W; x++) {
+    const c = map.grid[y][x]; if (!"AOWHPCQ".includes(c)) continue;
+    const [px, pz] = tilePos(x, y), col = c === "H" ? "#2fd06a" : c === "W" ? "#4fb3ff" : "#ffd23f";
+    const g = new THREE.Group(); g.position.set(px, c === "W" ? -.27 : .03, pz);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(.42, .6, 32), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .85, side: THREE.DoubleSide, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2; ring.renderOrder = 5; g.add(ring);
+    let cone = null;
+    if (c === "H") { cone = new THREE.Mesh(new THREE.ConeGeometry(.2, .42, 4), new THREE.MeshLambertMaterial({ color: "#2fd06a", emissive: "#1a8a40", emissiveIntensity: .7 })); cone.rotation.x = Math.PI; cone.position.y = 1.9; g.add(cone); }
+    g.userData = { k: `${x},${y}`, c, ring, cone }; world.add(g); marks.push(g);
+  }
+  star = new THREE.Mesh(new THREE.OctahedronGeometry(.26), new THREE.MeshLambertMaterial({ color: "#ffd23f", emissive: "#ffb000", emissiveIntensity: .9 })); star.visible = false; world.add(star);
+}
+function peekOrder() { /* örnek çözüm sessizce yürütülür: hangi eşyanın hangi sırayla alındığı (yol değil) */
+  const keep = sim, out = [];
+  sim = { x: map.sx, y: map.sy, d: LESSONS[st.lesson].hero === "abs" ? "N" : "E", got: 0, caught: 0, mined: 0, planted: new Set(), built: new Set(), gone: new Set(), over: false };
+  try { const g = exec(parse(LESSONS[st.lesson].levels[st.level].sol ?? "")); let r, guard = 0; while (!(r = g.next()).done && !sim.over && guard++ < 400) { const ev = step(r.value); const k = ev.take ?? ev.build ?? ev.plant; if (k) out.push(k); } } catch {}
+  sim = keep;
+  for (let y = 0; y < map.H; y++) for (let x = 0; x < map.W; x++) { const k = `${x},${y}`, c = map.grid[y][x]; if ("AOWPCQ".includes(c) && !out.includes(k)) out.push(k); if (c === "H") var hk = k; }
+  return [...out, hk].map((k) => ({ k, c: map.grid[+k.split(",")[1]][+k.split(",")[0]] }));
+}
+function peekStart() {
+  if (running || !marks.length) return;
+  peekStop(); pvClear(); const list = peekOrder(); if (!list.length) return;
+  peek = { list, i: 0, t0: performance.now(), from: actor.position.clone().setY(1.8), cam: st.cam };
+  if (st.cam === "behind") { st.cam = "top"; fitCamera(); }
+  star.visible = true; star.position.copy(peek.from); peekText(); beep(660, .08, "sine", .05);
+}
+function peekText() {
+  const it = peek.list[peek.i], bar = $("peekbar"), last = peek.i === peek.list.length - 1;
+  const [to, ic] = GOAL_TO[LESSONS[st.lesson].goal] ?? ["hedefe", "🏠"];
+  const carry = need().A ? `${K3_GRADES[LESSONS[st.lesson].g].item[0]} ` : "";
+  const [i2, t2] = last ? [`${carry}➜ ${ic}`, TRX(`${to[0].toLocaleUpperCase("tr")}${to.slice(1)} git!`)] : PEEK_TXT()[it.c];
+  bar.hidden = false;
+  bar.innerHTML = NOREAD() ? `<span class="pk-ic">${last ? i2 : `${peek.i + 1} · ${i2}`}</span>` : `${peek.list.length > 1 ? `${last ? TRX("Sonra") : `${peek.i + 1}.`} ` : ""}${i2} ${esc(t2)}<small>👀 İzle: bu bölümde ne yapacaksın?</small>`;
+}
+function peekStop() {
+  if (!peek) return; const cam = peek.cam; peek = null; if (star) star.visible = false; $("peekbar").hidden = true; setTimeout(pvUpdate, 0);
+  if (cam !== st.cam) { st.cam = cam; fitCamera(); }
+}
+const FLY = 750, HOLD = 1150;
+function peekTick(now) {
+  const it = peek.list[peek.i], [x, y] = it.k.split(",").map(Number), [px, pz] = tilePos(x, y), t = now - peek.t0;
+  const to = new THREE.Vector3(px, it.c === "W" ? .5 : it.c === "O" ? 1.5 : 1.1, pz), k = Math.min(1, t / FLY), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+  star.position.lerpVectors(peek.from, to, e); star.position.y += Math.sin(k * Math.PI) * 1.4; star.rotation.y = now / 300;
+  const m = marks.find((g) => g.userData.k === it.k); if (m && k >= 1) m.userData.ring.scale.setScalar(1.2 + .35 * Math.sin((t - FLY) / 110));
+  if (t >= FLY + HOLD) {
+    if (m) m.userData.ring.scale.setScalar(1);
+    if (peek.i >= peek.list.length - 1) { peekStop(); guideSoon(); return; }
+    peek.i++; peek.from = star.position.clone(); peek.t0 = now; peekText(); beep(660 + peek.i * 80, .08, "sine", .05);
+  }
+}
+function marksTick(now) {
+  for (const g of marks) {
+    const { k, c, ring, cone } = g.userData, off = (c === "W" ? sim.built.has(k) : c === "P" || c === "Q" ? sim.planted.has(k) : c !== "H" && sim.gone.has(k));
+    g.visible = !off; ring.material.opacity = .55 + .35 * Math.sin(now / 260);
+    if (cone) cone.position.y = 1.9 + Math.abs(Math.sin(now / 320)) * .35;
+  }
+}
+
+/* ── el (öğretmen isteği: yeni konuda ilk adımlarda animasyonla yönlendir, sonra bırak) ──
+   Her sınıfın 1. ve 2. bölümünde el, sıradaki bloğu bloklar sütunundan kodda konacağı yere sürükler; kod tamamsa
+   Çalıştır'a dokunur. 3. bölümde el yok (öğrenci kendisi kurar). Kod örnek çözümden ayrılırsa el susar. */
+const guideOn = () => st.level < 2 && !EMB?.noGuide;
+function guideNext() { /* kod örnek çözümün başı mı? → {op, tgt} sıradaki blok, {run} tamam, null ayrıldı */
+  if (LESSONS[st.lesson].levels[st.level].pre) return null; /* böcek ayıklama: el çözümü göstermez */
+  const want = parse(LESSONS[st.lesson].levels[st.level].sol ?? "");
+  const walk = (A, B, tgt) => {
+    for (let i = 0; i < A.length; i++) {
+      if (i >= B.length) return { op: A[i].op, tgt };
+      if (A[i].op !== B[i].op) return null;
+      if (A[i].kids) { const r = walk(A[i].kids, B[i].kids, B[i].id); if (!r || !r.run) return r; }
+    }
+    return B.length > A.length ? null : { run: true };
+  };
+  return walk(want, st.prog, null);
+}
+let gT = null, gN = 0;
+function guideStop() { clearTimeout(gT); gT = null; document.querySelectorAll(".ghand").forEach((h) => h.remove()); document.querySelectorAll(".gwant").forEach((b) => b.classList.remove("gwant")); }
+function guideSoon(ms = 700) { guideStop(); gN = 0; if (guideOn() && !running && !peek && !demo && !st.done[`${st.lesson}-${st.level}`]) gT = setTimeout(guideShow, ms); }
+function guideShow() {
+  guideStop(); if (!guideOn() || running || peek || demo || DND.s) return;
+  const n = guideNext(); if (!n) return;
+  if (n.run) { $("run").classList.add("gwant"); handAt($("run"), $("run"), NOREAD() ? "" : "Çalıştır'a bas"); }
+  else {
+    const src = document.querySelector(`#pal .blk[data-op="${n.op}"]`), ul = document.querySelector(`#prog ul.list[data-tgt="${n.tgt ?? ""}"]`);
+    if (!src || !ul) return; src.classList.add("gwant"); handAt(src, ul, NOREAD() ? "" : BL[n.op][1]);
+  }
+  if (++gN < 6) gT = setTimeout(guideShow, 5200);
+}
+function handAt(from, to, label) {
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), tap = from === to;
+  const x0 = a.left + Math.min(40, a.width / 2), y0 = a.top + a.height / 2;
+  const kids = [...to.children].filter((c) => c.classList.contains("item")), lastK = kids.at(-1)?.getBoundingClientRect();
+  const x1 = tap ? x0 : b.left + 34, y1 = tap ? y0 : Math.min(b.bottom - 8, (lastK ? lastK.bottom : b.top) + 14);
+  const h = document.createElement("div"); h.className = "ghand";
+  h.innerHTML = `${tap ? "" : from.outerHTML.replace("gwant", "")}<b></b>${label ? `<i style="background:${tap ? "#e8731b" : getComputedStyle(from).backgroundColor}">${esc(label)}</i>` : ""}`;
+  document.body.appendChild(h);
+  const T = (x, y, s = 1) => `translate(${x}px, ${y}px) scale(${s})`;
+  h.animate(tap ? [{ transform: T(x0, y0 + 30), opacity: 0 }, { transform: T(x0, y0 + 6), opacity: 1, offset: .25 }, { transform: T(x0, y0, .85), offset: .45 }, { transform: T(x0, y0 + 6), offset: .65 }, { transform: T(x0, y0, .85), offset: .8 }, { transform: T(x0, y0 + 6), opacity: 0 }]
+    : [{ transform: T(x0, y0 + 24), opacity: 0 }, { transform: T(x0, y0), opacity: 1, offset: .15 }, { transform: T(x0, y0, .88), offset: .25 }, { transform: T(x1, y1, .88), offset: .75 }, { transform: T(x1, y1), offset: .85 }, { transform: T(x1, y1), opacity: 0 }], { duration: 2600, easing: "ease-in-out", fill: "forwards" });
+  if (tap) h.querySelector(".blk")?.remove();
+  setTimeout(() => h.remove(), 2700);
+}
+
+/* ── görev filmi (öğretmen isteği: ilk bölümlerde ne yapacağını ve nasıl yapacağını animasyonla göster) ──
+   Her dersin 1. ve 2. bölümünde, öğrenci başlamadan karakter örnek çözümü kendisi oynar: üstte çözümün blokları dizilir,
+   çalışan blok parlar, yerdeki ok yanar; toplanan eşyalar başının üstünde taşınır ve hedefe bırakılır. Sonra her şey başa
+   döner ve "Sıra sende!" der; ardından el blokları göstermeye başlar. "🎬" düğmesi filmi yeniden oynatır. */
+let demo = null;
+/* döngü dersi (öğretmen isteği): tekrarla bloğunun sınıfta ilk geldiği derste film önce canlandırmayla anlatır: aynı bloklar art arda
+   dizilir, sayılır ve tek bir tekrarla bloğunda toplanır; filmde tekrarla çipinde tur sayacı (1/3, 2/3 …) ve içte çalışan blok parlar.
+   Bu derste öğrenci bir bölümde ilk kez yanlış yaparsa film (anlatımla) kendiliğinden yeniden oynar. */
+const loopLesson = () => { const Lv = LESSONS[st.lesson]; return Lv.pal.includes("rep") && !LESSONS.some((x) => x.g === Lv.g && x.no < Lv.no && x.pal.includes("rep")); };
+const solHasRep = () => /rep\d/.test(LESSONS[st.lesson].levels[st.level].sol ?? "");
+let loopReplayed = {};
+function loopExplain(nodes, then) {
+  const rn = nodes.find((n) => n.op === "rep"), el = $("loopx"); if (!rn || !el) return then();
+  const ic = (op) => `<b class="${BL[op][2]}" style="--i:VAR">${icx(BL[op][0])}</b>`;
+  let k = 0; const groups = Array.from({ length: rn.n }, (_, g) => `<div class="lx-g"><span>${rn.kids.map((c) => ic(c.op).replace("VAR", k++)).join("")}</span><span class="lx-n" style="--i:${k - 1}">${g + 1}</span></div>`).join("");
+  el.innerHTML = `<div class="lx-row lx-flat">${groups}</div><div class="lx-row lx-rep"><b class="ctl">${icx(BL.rep[0])} ×${rn.n} <i>${rn.kids.map((c) => icx(BL[c.op][0])).join("")}</i></b></div><small>${esc(TRX(`Aynı bloklar ${rn.n} kez art arda: tekrarla ile bir kez yaz, ${rn.n} kez yapsın.`))}</small>`;
+  el.hidden = false; beep(520, .06);
+  const tIn = k * 320 + 700, tok = el.dataset.t = String(Math.random()), live = () => el.dataset.t === tok && !el.hidden;
+  setTimeout(() => { if (live()) { el.querySelector(".lx-flat")?.classList.add("merge"); beep(440, .1, "sine", .05); } }, tIn);
+  setTimeout(() => { if (live()) { el.querySelector(".lx-rep")?.classList.add("show"); beep(784, .14, "triangle", .08); } }, tIn + 650);
+  setTimeout(() => { if (live()) { el.hidden = true; then(); } }, tIn + 2600);
+}
+const demoOn = () => (st.level < 2 || (loopLesson() && st.level < 3)) && !LESSONS[st.lesson].levels[st.level].pre && !st.done[`${st.lesson}-${st.level}`] && !EMB?.noDemo;
+function demoStart(force) {
+  if (running || (!force && !demoOn())) return peekStart();
+  peekStop(); guideStop(); demoStop(); pvClear(); resetSim();
+  const nodes = parse(LESSONS[st.lesson].levels[st.level].sol ?? ""), top = {};
+  const mark = (list, i) => list.forEach((n) => { top[n.id] = i; if (n.kids) mark(n.kids, i); });
+  nodes.forEach((n, i) => { top[n.id] = i; if (n.kids) mark(n.kids, i); });
+  const chip = (n) => n.kids ? `<b class="${BL[n.op][2]}">${BL[n.op][0]}${n.op === "rep" ? `×${n.n}` : ""} ${n.kids.map((k) => `<i>${BL[k.op][0]}</i>`).join("")}${n.op === "rep" ? "<em></em>" : ""}</b>` : `<b class="${BL[n.op][2]}">${BL[n.op][0]}</b>`;
+  const kidAt = {}; nodes.forEach((n) => (n.kids ?? []).forEach((c, j) => { kidAt[c.id] = j; }));
+  demo = { it: exec(nodes), top, cam: st.cam, nodes, kidAt, cnt: {} };
+  if (st.cam === "behind") { st.cam = "top"; fitCamera(); }
+  const bar = $("peekbar"); bar.hidden = false; bar.classList.add("demobar");
+  bar.innerHTML = `🎬<span class="dmb">${nodes.map(chip).join("")}</span>${NOREAD() ? "" : `<small>${esc(TRX("İzle: karakter görevi nasıl yapıyor?"))}</small>`}`;
+  $("demo")?.classList.remove("gwant");
+  const next = () => {
+    if (!demo) return; const r = demo.it.next();
+    if (r.done || sim.over) return deliver(() => setTimeout(() => demoStop(true), 600));
+    const ti = demo.top[r.value.id], kj = demo.kidAt[r.value.id], tn = demo.nodes[ti];
+    if (tn?.op === "rep" && kj === 0) demo.cnt[ti] = (demo.cnt[ti] ?? 0) + 1;
+    bar.querySelectorAll(".dmb > b").forEach((b, i) => { b.classList.toggle("on", i === ti); b.querySelectorAll("i").forEach((x, j) => x.classList.toggle("on", i === ti && j === kj)); const em = b.querySelector("em"); if (em && demo.cnt[i]) em.textContent = `${demo.cnt[i]}/${demo.nodes[i].n}`; });
+    flashDir(r.value.op); const ev = step(r.value); animate(ev, 620, next);
+  };
+  if (loopLesson() && nodes.some((n) => n.op === "rep")) { bar.hidden = true; const me = demo; loopExplain(nodes, () => { if (demo !== me) return; bar.hidden = false; setTimeout(next, 400); }); }
+  else setTimeout(next, 600);
+}
+function demoStop(turn) {
+  $("loopx").hidden = true;
+  if (!demo) return; const cam = demo.cam; demo = null; anim = null; if (actor) pose(actor);
+  const bar = $("peekbar"); bar.classList.remove("demobar"); bar.hidden = true;
+  if (cam !== st.cam) { st.cam = cam; fitCamera(); }
+  resetSim(); setTimeout(pvUpdate, 0);
+  if (turn) { bar.hidden = false; bar.innerHTML = NOREAD() ? `<span class="pk-ic">👉 🧩 ➜ ▶</span>` : esc(TRX("Sıra sende! Blokları diz ve Çalıştır'a bas.")); setTimeout(() => { if (!demo && !peek) bar.hidden = true; }, 2600); guideSoon(1800); }
+}
+
+/* ── sesler (Web Audio) ── */
+const WARN = () => [0, .32, .64, .96].forEach((t, i) => beep(i % 2 ? 392 : 494, .26, "square", .05, t)); /* yanlış sonuç: ~1,2 sn uyarı (platformla aynı) */
+let AC; const beep = (f, d = .08, type = "triangle", v = .08, t0 = 0) => { try { AC ??= new AudioContext(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch {} };
+
+/* ── çalıştırma ve canlandırma ── */
+let it = null, running = false;
+function run(fast = false) {
+  if (running) return; clearTimeout(failT); demoStop(); peekStop(); guideStop(); pvClear(); resetSim(); it = exec(st.prog); running = true; document.getElementById("run").disabled = true;
+  const next = () => {
+    const r = it.next(); if (r.done || sim.over) return finish();
+    flashDir(r.value.op); const ev = step(r.value); animate(ev, fast ? 0 : 420, next);
+  };
+  next();
+}
+/* döngü zorunlu (öğretmen isteği): örnek çözüm tekrarla / hedefe kadar tekrarla kullanıyorsa öğrenci de döngü kullanmalı;
+   aynı blokları art arda dizip hedefe varmak bölümü geçirmez. İki yollu bölümlerde ikinci yol düz koddur, orada aranmaz. */
+const LOOP_OPS = new Set(["rep", "until"]);
+const hasLoop = (list) => (list ?? []).some((n) => LOOP_OPS.has(n.op) || hasLoop(n.kids));
+const loopMiss = () => { const lv = LESSONS[st.lesson].levels[st.level]; if (lv.alt) return false; try { return hasLoop(parse(lv.sol ?? "")) && !hasLoop(st.prog); } catch { return false; } };
+function loopNudge() {
+  const lv = LESSONS[st.lesson].levels[st.level], nodes = parse(lv.sol ?? ""), firstLoop = (l) => { for (const n of l ?? []) { if (LOOP_OPS.has(n.op)) return n.op; const k = firstLoop(n.kids); if (k) return k; } return null; }, op = firstLoop(nodes) ?? "rep";
+  const pb = document.querySelector(`#pal [data-op="${op}"]`); if (pb) { pb.classList.remove("loopcue"); void pb.offsetWidth; pb.classList.add("loopcue"); }
+  if (op === "rep" && nodes.some((n) => n.op === "rep")) setTimeout(() => { if (!running && !demo) loopExplain(nodes, () => {}); }, 1400);
+}
+function finish() { running = false; document.getElementById("run").disabled = false; const reached = !sim.over && result(), noLoop = reached && loopMiss(), ok = reached && !noLoop;
+  if (noLoop) { WARN(); showMsg(NOREAD() ? "🏁 ✔ · 🔁 ?" : FB("Hedefe vardın. Şimdi kodu tekrarla bloğuyla yaz.", "Bu bölümde aynı bloklar art arda geliyor; tekrarla onları bir kez yazıp istediğin kadar yaptırır.", "Art arda gelen aynı blokları tekrarla bloğunun içine koy, sayısını ayarla ve yeniden çalıştır."), false); failReset(); loopNudge(); return; }
+  if (ok) { deliver(); st.done[`${st.lesson}-${st.level}`] = 1; save(); tellParent(); [523, 659, 784, 1047].forEach((f, i) => beep(f, .2, "triangle", .1, i * .1)); confetti(); showMsg(NOREAD() ? "🎉" : st.level < NLV() - 1 ? "Tebrikler! Bölüm tamam." : "Tebrikler! Dersin bütün bölümleri tamam.", true); renderTop(); }
+  else if (!sim.over) { WARN(); showMsg(NOREAD() ? (atGoal() ? `🏁 ✔ · ${K3_GRADES[1].item[0]} ?` : "🏁 ?") : atGoal() ? FB("Hedefe vardın, ama yapılacaklar kaldı.", "Bölüm, sayaçtaki bütün işler bitince tamamlanır.", "Yukarıdaki sayaca bak; eksik işi yapan bloğu yolda doğru yere ekle.") : FB("Kod bitti, karakter hedefe varmadı.", "Kodda, karakteri hedefe götürecek kadar blok yok ya da bir yön farklı.", "Karakterin durduğu yerden hedefe giden blokları ekle ya da değiştir."), false); }
+  if (!ok) { guideSoon(1500); failReset();
+    const key = `${st.lesson}-${st.level}`;
+    if (loopLesson() && solHasRep() && !loopReplayed[key] && !EMB?.noDemo) { loopReplayed[key] = 1; setTimeout(() => { if (running || demo) return; showMsg(null); demoStart(true); }, 2600); } } }
+/* yanlış sonuçta (öğretmen isteği): kamera kuş bakışına geçer, kısa bir süre sonra karakter başlangıç yerine ve yönüne döner;
+   ileti ekranda kalır, yerdeki yol önizlemesi yeniden görünür */
+let failT = null;
+function failReset() {
+  clearTimeout(failT); if (st.cam === "behind") { st.cam = "top"; fitCamera(); }
+  failT = setTimeout(() => { if (running || demo || peek) return; const m = $("msg"), keep = [m.hidden, m.className, m.innerHTML]; resetSim(); [m.hidden, m.className, m.innerHTML] = keep; pvUpdate(); }, 1800);
+}
+/* dön ve ileri git farkı (öğretmen isteği): paletteki bloğun üstüne gelince ya da dokununca karakter kısaca gösterir:
+   dön = yerinde döner (yürümez), ileri git = bir adım öne çıkar; sonra yerine döner */
+let hintT = 0;
+function moveHint(op) {
+  if (running || demo || peek || anim || !actor || !sim || LESSONS[st.lesson].hero !== "rel" || !["F", "TL", "TR"].includes(op)) return;
+  const t0 = performance.now(); if (t0 - hintT < 1300) return; hintT = t0;
+  const r0 = actor.rotation.y, p0 = actor.position.clone(), a = ANG[sim.d], dx = Math.sin(a), dz = Math.cos(a);
+  anim = (t) => {
+    const k = Math.min(1, (t - t0) / 1100), w = Math.sin(k * Math.PI);
+    if (op === "F") { actor.position.set(p0.x + dx * .35 * w, Math.abs(Math.sin(k * Math.PI * 2)) * .08, p0.z + dz * .35 * w); pose(actor, { swing: Math.sin(k * Math.PI * 2) * .7 }); }
+    else { actor.rotation.y = r0 + (op === "TL" ? 1 : -1) * Math.PI / 2 * w; pose(actor, { swing: Math.sin(k * Math.PI * 4) * .3, look: (op === "TL" ? 1 : -1) * .4 * Math.sin(k * Math.PI * 2) }); }
+    if (k >= 1) { actor.position.copy(p0); actor.rotation.y = r0; pose(actor); anim = null; }
+  };
+}
+function animate(ev, ms, done) {
+  const [tx, tz] = tilePos(sim.x, sim.y), from = actor.position.clone(), r0 = actor.rotation.y, r1 = ANG[sim.d]; /* bütün sınıflarda: önce durduğu yerde gideceği yöne döner, sonra yürür (öğretmen isteği; 1. sınıf dahil) */
+  let dr = r1 - r0; while (dr > Math.PI) dr -= 2 * Math.PI; while (dr < -Math.PI) dr += 2 * Math.PI;
+  if (ev.bump) { beep(140, .2, "square", .06); WARN(); showMsg(ev.why, false); }
+  else if (ev.take) { beep(880, .08); beep(1320, .12, "triangle", .08, .07); }
+  else if (ev.jump) { beep(330, .08, "sine", .06); beep(660, .14, "sine", .06, .08); } else if (ev.build) beep(520, .12, "square", .05); else if (ev.plant) { beep(700, .08); beep(990, .1, "triangle", .07, .06); } else beep(420, .05, "sine", .04);
+  /* dönüş yerinde ve görünür olur (öğretmen isteği): "dön" blokları yalnızca yerinde döner; "sağa/sola git" önce yerinde
+     döner, kısa bir duraktan sonra yürür */
+  const turnFirst = ev.move && Math.abs(dr) > .1, T = ms ? (turnFirst ? ms * 1.8 : ev.turn ? ms * 1.5 : ev.jump ? ms * 1.6 : ms) : 0, cut = turnFirst ? .45 : 0;
+  ms = T;
+  const t0 = performance.now();
+  anim = (now) => {
+    const kk = ms ? Math.min(1, (now - t0) / ms) : 1, k = cut ? Math.max(0, (kk - cut) / (1 - cut)) : kk, e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const kr = cut ? Math.min(1, kk / (cut * .8)) : ev.turn ? kk : Math.min(1, kk * 2), er = kr < .5 ? 2 * kr * kr : 1 - (-2 * kr + 2) ** 2 / 2;
+    actor.rotation.y = r0 + dr * er;
+    /* dönüşte baş gideceği yöne önden bakar, ayaklar yerinde adım atar; yürürken kol–bacak çapraz sallanır */
+    const turning = Math.abs(dr) > .1 && kr < 1, look = turning ? Math.max(-.6, Math.min(.6, dr * (1 - er) * .55)) : 0, stepIn = turning ? Math.sin(kr * Math.PI * 2) * .35 : 0;
+    if (ev.move && cut && kk < cut) { actor.position.set(from.x, Math.abs(stepIn) * .05, from.z); pose(actor, { swing: stepIn, look }); }
+    else if (ev.move && ev.jump) { actor.position.set(from.x + (tx - from.x) * e, Math.sin(k * Math.PI) * 1.1, from.z + (tz - from.z) * e); const up = Math.sin(k * Math.PI); pose(actor, { arm: -2.4 * up, spread: .25 * up, leg: -.5 * up, nod: -.15 * up }); }
+    else if (ev.move) { actor.position.set(from.x + (tx - from.x) * e, Math.abs(Math.sin(k * Math.PI * 2)) * .09, from.z + (tz - from.z) * e); pose(actor, { swing: Math.sin(k * Math.PI * 2), look }); }
+    else if (ev.turn) { actor.position.y = Math.abs(stepIn) * .05; pose(actor, { swing: stepIn, look }); }
+    else if (ev.take || ev.build || ev.plant) { const r = Math.sin(Math.min(1, kk * 1.25) * Math.PI); pose(actor, { arm: -1.35 * r, nod: .35 * r }); }
+    if (ev.bump) { actor.position.x = from.x + Math.sin(k * Math.PI * 4) * .06; pose(actor, { arm: -.9 * Math.sin(k * Math.PI), nod: -.2 * Math.sin(k * Math.PI) }); }
+    if (ev.take) { const o = objs[ev.take]; o.scale.setScalar(Math.max(.01, 1 - e)); o.position.y += .02; if (k >= 1 && o.visible) { o.visible = false; if (ev.item) bagAdd(o.userData.v); } }
+    if (ev.build) { const o = objs[ev.build]; o.material = MAT.plank; o.position.y = -.15 + (1 - e) * .4; o.scale.y = .3; }
+    if (ev.plant) { const o = objs[ev.plant]; o.visible = true; o.scale.setScalar(Math.max(.05, e)); const sp = objs[`spot:${ev.plant}`]; if (sp && k >= 1) sp.visible = false; }
+    if (kk >= 1) { anim = null; pose(actor); actor.position.y = 0; drawNeed(); setTimeout(done, ms ? 60 : 0); }
+  };
+  if (!ms) anim(performance.now() + 1);
+}
+const camT = new THREE.Vector3(), camL = new THREE.Vector3();
+function followCam(snap) { // karakter gözü: gerçekten göz hizasında, yüzün hemen önünden ileri bakar (öğretmen isteği); ekranın sağı = karakterin sağı
+  const ry = actor.rotation.y + OR.yaw, fx = Math.sin(ry), fz = Math.cos(ry), p = actor.position, s = actor.scale.y, ey = p.y + 1.2 * s, f = .4 * s;
+  /* baş ve kask kameranın arkasında kalır (görüşü kapatmaz); bakış hafif aşağı: önündeki kareler görünür, sürükleyince yukarı–aşağı bakar */
+  camT.set(p.x + fx * f, ey, p.z + fz * f); camL.set(p.x + fx * 4.2, Math.max(p.y - .6, ey - 1.1 + OR.pitch * .3), p.z + fz * 4.2);
+  if (snap) camera.position.copy(camT); else camera.position.lerp(camT, .25);
+  camera.userData.look = camera.userData.look ? camera.userData.look.lerp(camL, .25) : camL.clone(); camera.lookAt(camera.userData.look);
+}
+function loop(now) { for (const o of Object.values(objs)) if (o.userData.fly && o.visible) { const f = Math.sin(now / 70) * .9; o.userData.wings[0].rotation.z = f; o.userData.wings[1].rotation.z = -f; o.position.y = o.userData.y0 + Math.sin(now / 400 + o.position.x) * .12; o.rotation.y = now / 1500; } if (pv?.ring) pv.ring.scale.setScalar(1 + .12 * Math.sin(now / 220)); if (anim) anim(now); if (peek) peekTick(now); if (marks.length && sim) marksTick(now); if (actor) { if (st.cam === "behind") followCam(false); else placeTop(); if (dirs && !dirs.rel) dirs.g.position.set(actor.position.x, 0, actor.position.z); if (dirs?.lab) for (const sp of Object.values(dirs.lab)) { const a = sp.userData.t0 ? (now - sp.userData.t0) / 650 : 1; sp.scale.setScalar(sp.userData.base * (a < 1 ? 1 + .45 * Math.sin(a * Math.PI) : 1)); } } T.water.offset.x = (now / 9000) % 1; renderer.render(scene, camera); requestAnimationFrame(loop); }
+
+/* ── arayüz ── */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* bölüm bitince ekranın üstünden konfeti yağar (ilkokul: yıldız yerine) */
+function confetti() {
+  document.querySelector(".k3conf")?.remove(); const el = document.createElement("div"); el.className = "k3conf"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = Array.from({ length: 60 }, (_, i) => `<i style="left:${(i * 37 + (i % 3) * 11) % 94}%;animation-delay:${((i * 7) % 12) * 0.07}s;--r:${(i * 53) % 360}deg;background:${["#ffc83d", "#4c97ff", "#e5484d", "#45b36b", "#9b5de5", "#ff7ab6"][i % 6]}"></i>`).join("");
+  document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
+}
+/* sonuç mesajı; bölüm bitince büyük "Sıradaki" düğmesi ve 12 sn geri sayım: öğrenci dokunmazsa kendiliğinden sıradaki bölüme geçer */
+let msgT = null; const NEXT_MS = 5000; /* bölüm bitince sıradaki bölüme kendiliğinden geçiş (öğretmen isteği: otomatik) */
+/* geri bildirim kalıbı (platformdaki fb3Html ile aynı): Ne oldu? → Neden? → Şimdi dene */
+const FB = (what, why, next) => ({ what, why, next });
+function showMsg(t, ok) {
+  clearInterval(msgT); msgT = null;
+  const m = $("msg"); if (!t) { m.hidden = true; return; }
+  const nx = ok && st.level < NLV() - 1;
+  m.hidden = false; m.className = `msg ${ok ? "win" : "lose"} ${nx ? "has-next" : ""}`;
+  const body = typeof t === "object" ? `<span class="fbk"><b>${esc(t.what)}</b> <span>${esc(t.next)}</span></span>` : `<span>${esc(t)}</span>`;
+  m.innerHTML = `${body}${nx ? `<button class="btn go big-next" type="button" id="nextLv" aria-label="Sıradaki bölüm"><span>${NOREAD() ? "➜" : "Sıradaki bölüm ➜"}</span><small id="nextCd">${NEXT_MS / 1000}</small></button>` : ""}`;
+  if (!nx) return;
+  const pb = $("peekbar"); if (pb) pb.hidden = true;
+  const go = () => { clearInterval(msgT); msgT = null; setLevel(st.level + 1); };
+  $("nextLv").addEventListener("click", go);
+  const end = Date.now() + NEXT_MS;
+  msgT = setInterval(() => { const left = Math.ceil((end - Date.now()) / 1000), cd = $("nextCd"); if (!cd) { clearInterval(msgT); msgT = null; return; } cd.textContent = Math.max(0, left); if (left <= 0) go(); }, 250);
+}
+function renderTop() {
+  const Lc = LESSONS[st.lesson]; setBL(Lc.g); document.documentElement.classList.toggle("noread", Lc.g === 1);
+  $("tabs").innerHTML = [1, 2, 3, 4].map((g) => `<button class="tab" type="button" data-l="${LESSONS.findIndex((x) => x.g === g)}" aria-pressed="${g === Lc.g}">${g}01</button>`).join("") +
+    `<select class="tab" id="lsel" aria-label="Ders">${LESSONS.map((l, i) => (l.g === Lc.g ? `<option value="${i}" ${i === st.lesson ? "selected" : ""}>${l.no}. ${esc(l.name)}</option>` : "")).join("")}</select>`;
+  $("lv").innerHTML = LVS().map((i) => `<button class="lvb ${st.done[`${st.lesson}-${i}`] ? "done" : ""}" type="button" data-v="${i}" aria-pressed="${i === st.level}" aria-label="${i + 1}. bölüm">${i + 1}</button>`).join("");
+  $("heroes").innerHTML = HEROES.map((h) => `<button class="hb" type="button" data-h="${h.id}" aria-pressed="${h.id === st.heroId}"><i style="background:linear-gradient(${h.knight ?? h.pith ?? h.wizard ?? (h.astro ? "#f4f6f8" : h.cyber ? "#2ef2ff" : h.hat ?? h.hair)} 30%,${h.skin} 30% 62%,${h.shirt} 62%)"></i><span class="bt">${esc(h.name)}</span></button>`).join("");
+  $("task").innerHTML = NOREAD() ? `<span class="pk-ic">${icx(esc(Lc.intro))}</span>` : `${icx(esc(Lc.intro))}<small>${esc(Lc.frame)}</small>`;
+  document.querySelectorAll("[data-cam]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cam === st.cam)));
+  { const dm = $("demo"); if (dm) dm.hidden = st.level >= 2 || !!LESSONS[st.lesson].levels[st.level].pre; }
+  $("pal").innerHTML = palOps().map((op) => `<button class="blk ${BL[op][2]} ${freshOps().has(op) ? "fresh" : ""}" type="button" data-op="${op}" title="${esc(BL[op][1])}" aria-label="${esc(BL[op][1])}">${BL[op][0]} <span class="bt">${BL[op][1]}</span></button>`).join("");
+}
+/* bölümün blokları (öğretmen isteği): çözümde ya da hazır kodda geçmeyen döngü, koşul ve eylem blokları gizlenir; yön blokları kalır */
+function palOps() {
+  const Lv = LESSONS[st.lesson], lv = Lv.levels[st.level], need = new Set();
+  /* öğretmen isteği (bütün blok tabanlı içerikler için kural): palette yalnızca bu bölümde kullanılacak bloklar; iki yollu bölümde
+     ikinci yolun blokları da */
+  try { const walk = (l) => l.forEach((n) => { need.add(n.op); walk(n.kids ?? []); }); walk(parse(lv.sol ?? "")); if (lv.pre) walk(parse(lv.pre)); if (lv.alt) k3LinSol(lv.alt, Lv.hero === "abs" ? "abs" : Lv.mode).forEach((o) => need.add(o)); } catch { need.clear(); }
+  return Lv.pal.filter((op) => !need.size || need.has(op));
+}
+/* bu derste yeni olan bloklar (aynı sınıfın önceki derslerinde yok): sarı çerçeveyle yanıp söner */
+function freshOps() {
+  const Lv = LESSONS[st.lesson], before = new Set(LESSONS.filter((x) => x.g === Lv.g && x.no < Lv.no).flatMap((x) => x.pal));
+  return before.size ? new Set(Lv.pal.filter((o) => !before.has(o))) : new Set();
+}
+function nodeHtml(nd) {
+  const [ic, lab, cat] = BL[nd.op];
+  if (!nd.kids) return `<li class="item" data-id="${nd.id}"><span class="blk ${cat}">${ic} <span class="bt">${lab}</span><button class="x" type="button" data-del="${nd.id}" aria-label="Sil">✕</button></span></li>`;
+  return `<li class="item" data-id="${nd.id}"><div class="cblk ${cat}" style="background:var(--${cat})"><div class="hd" data-tgt="${nd.id}" title="Dokun: blokları bunun içine ekle">${ic} <span class="bt">${lab}</span>${nd.op === "rep" ? ` <button class="nb" type="button" data-n="${nd.id}" data-d="-1" aria-label="Azalt">−</button><span class="n">${nd.n}</span><button class="nb" type="button" data-n="${nd.id}" data-d="1" aria-label="Artır">+</button><span class="bt"> kez</span>` : ""}<button class="x" type="button" data-del="${nd.id}" aria-label="Sil">✕</button></div><ul class="list ${st.target === nd.id ? "sel" : ""}" data-tgt="${nd.id}">${nd.kids.map(nodeHtml).join("")}</ul></div></li>`;
+}
+const countNodes = (list = st.prog) => list.reduce((n, x) => n + 1 + (x.kids ? countNodes(x.kids) : 0), 0);
+/* ── canlı yol önizlemesi (öğretmen isteği): her dersin ilk 3 bölümünde öğrenci blok ekledikçe kod sessizce yürütülür;
+   yerde mavi yol çizgisi ve kare işaretleri, kodun bittiği yerde karakterin yarı saydam hayaleti (baktığı yöne döner) görünür.
+   Engele çarpacaksa çarpacağı karede kırmızı halka. Çalışırken, filmde ve ön gösterimde gizli. Yazı yok: 1. sınıf da kullanır. */
+const PV_LEVELS = Infinity; /* öğretmen isteği: her bölümde */
+let pv = null;
+const pvOn = () => st.level < PV_LEVELS && !running && !demo && !peek && !!actor;
+function pvClear() { if (pv) { world.remove(pv.g); pv = null; } }
+function pvUpdate() {
+  pvClear(); if (!pvOn() || !st.prog.length) return;
+  if (sim && (sim.x !== map.sx || sim.y !== map.sy || sim.got || sim.over)) resetSim();
+  const keep = sim, path = [{ x: map.sx, y: map.sy }], acts = []; let bump = null;
+  sim = { x: map.sx, y: map.sy, d: LESSONS[st.lesson].hero === "abs" ? "N" : "E", got: 0, caught: 0, mined: 0, planted: new Set(), built: new Set(), gone: new Set(), over: false };
+  try {
+    const g = exec(st.prog); let r, guard = 0;
+    while (!(r = g.next()).done && guard++ < 300) {
+      const before = { x: sim.x, y: sim.y }, ev = step(r.value);
+      if (ev.bump) { const [fx, fy] = fk().split(",").map(Number); bump = ["col", "plant", "net", "water"].includes(r.value.op) ? before : { x: fx, y: fy }; break; }
+      if (ev.move) path.push({ x: sim.x, y: sim.y });
+      if (ev.take || ev.build || ev.plant) acts.push({ x: sim.x, y: sim.y });
+      if (sim.over) break;
+    }
+  } catch { /* yok */ }
+  const end = { x: sim.x, y: sim.y, d: sim.d }; sim = keep;
+  const grp = new THREE.Group(), Y = .07;
+  const pts = path.map(({ x, y }) => { const [px, pz] = tilePos(x, y); return new THREE.Vector3(px, Y, pz); });
+  if (pts.length > 1) {
+    for (let i = 1; i < pts.length; i++) { /* kalın şerit: iki kare arası ince kutu */
+      const a = pts[i - 1], b = pts[i], len = a.distanceTo(b);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(.16, .02, len), new THREE.MeshBasicMaterial({ color: i === pts.length - 1 ? "#1e6fff" : "#4c97ff", transparent: true, opacity: .8, depthWrite: false }));
+      seg.position.copy(a).lerp(b, .5); seg.lookAt(b.x, Y, b.z); seg.renderOrder = 6; grp.add(seg);
+    }
+    pts.slice(1, -1).forEach((v) => { const dot = new THREE.Mesh(new THREE.CircleGeometry(.13, 20), new THREE.MeshBasicMaterial({ color: "#4c97ff", transparent: true, opacity: .9, depthWrite: false })); dot.rotation.x = -Math.PI / 2; dot.position.copy(v).setY(Y + .01); dot.renderOrder = 6; grp.add(dot); });
+  }
+  for (const a of acts) { const [px, pz] = tilePos(a.x, a.y); const r2 = new THREE.Mesh(new THREE.RingGeometry(.28, .38, 24), new THREE.MeshBasicMaterial({ color: "#ffd23f", transparent: true, opacity: .95, side: THREE.DoubleSide, depthWrite: false })); r2.rotation.x = -Math.PI / 2; r2.position.set(px, Y + .02, pz); r2.renderOrder = 6; grp.add(r2); }
+  if (bump) { const [px, pz] = tilePos(bump.x, bump.y); const rb = new THREE.Mesh(new THREE.RingGeometry(.3, .46, 28), new THREE.MeshBasicMaterial({ color: "#e5484d", transparent: true, opacity: .95, side: THREE.DoubleSide, depthWrite: false })); rb.rotation.x = -Math.PI / 2; rb.position.set(px, .5, pz); rb.renderOrder = 7; grp.add(rb); }
+  /* karakterin hayaleti: kodun bittiği karede, baktığı yöne dönük */
+  if (end.x !== map.sx || end.y !== map.sy || path.length > 1 || end.d !== keep?.d) {
+    const ghost = actor.clone(true); const gm = (m) => { const c = m.clone(); c.transparent = true; c.opacity = .5; c.depthWrite = true; c.side = THREE.FrontSide; return c; };
+    ghost.traverse((o) => { if (o.isSprite) o.visible = false; else if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(gm) : gm(o.material); });
+    const [gx, gz] = tilePos(end.x, end.y); ghost.position.set(gx, 0, gz); ghost.rotation.set(0, ANG[end.d], 0); grp.add(ghost);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(.4, .52, 32), new THREE.MeshBasicMaterial({ color: "#1e6fff", transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(gx, Y + .02, gz); ring.renderOrder = 7; grp.add(ring);
+    pv = { g: grp, ring };
+  } else pv = { g: grp };
+  world.add(grp);
+}
+function renderProg() {
+  const el = $("prog");
+  el.innerHTML = `<span class="start">▶ <span class="bt">başlayınca</span></span><ul class="list ${st.target == null ? "sel" : ""}" data-tgt="">${st.prog.map(nodeHtml).join("")}</ul>${st.prog.length ? "" : `<p class="empty">${NOREAD() ? "👆 ➜ 🧩" : "Blokları buraya sürükle ya da bloğa dokun."}</p>`}`;
+  /* uzun kod: önce bloklar küçülür, sonra kod alanı kendi içinde kayar (Çalıştır hep görünür) */
+  el.classList.remove("d1", "d2");
+  if (el.scrollHeight > el.clientHeight + 2) el.classList.add("d1");
+  if (el.scrollHeight > el.clientHeight + 2) { el.classList.remove("d1"); el.classList.add("d2"); }
+  if (!running) guideSoon();
+  pvUpdate();
+}
+const findList = (id, list = st.prog) => { if (id == null) return list; for (const n of list) { if (n.id === id) return n.kids; if (n.kids) { const f = findList(id, n.kids); if (f) return f; } } return null; };
+const delNode = (id, list = st.prog) => { const i = list.findIndex((n) => n.id === id); if (i >= 0) { list.splice(i, 1); return true; } return list.some((n) => n.kids && delNode(id, n.kids)); };
+const findNode = (id, list = st.prog) => { for (const n of list) { if (n.id === id) return n; if (n.kids) { const f = findNode(id, n.kids); if (f) return f; } } return null; };
+function setLevel(i) { st.level = Math.max(0, Math.min(NLV() - 1, i)); const pre = LESSONS[st.lesson].levels[st.level].pre; st.prog = pre ? parse(pre) : []; st.target = null; save(); st.cam = st.camUser ?? LESSONS[st.lesson].cam; renderTop(); renderProg(); makeWorld(); }
+document.addEventListener("click", (e) => {
+  const cb = e.target.closest("[data-cam]"); if (cb) { st.camUser = cb.dataset.cam; st.cam = st.camUser; OR.yaw = 0; OR.pitch = 0; renderTop(); return fitCamera(); }
+  if (DND.justDropped) { DND.justDropped = false; return; }
+  const b = e.target.closest("button, [data-tgt]"); if (!b || running) return;
+  if (b.dataset.l != null && !EMB) { st.lesson = +b.dataset.l; st.camUser = null; return setLevel(0); }
+  if (b.id === "lsel") return;
+  if (b.dataset.v != null) return setLevel(+b.dataset.v);
+  if (b.dataset.h) { st.heroId = b.dataset.h; save(); renderTop(); return makeWorld(); }
+  if (b.dataset.op) { const nd = newNode(b.dataset.op); (findList(st.target) ?? st.prog).push(nd); if (nd.kids) st.target = nd.id; beep(660, .06); renderProg(); return; }
+  if (b.dataset.del) { delNode(+b.dataset.del); if (!findNode(st.target)) st.target = null; renderProg(); return; }
+  if (b.dataset.n) { const nd = findNode(+b.dataset.n); nd.n = Math.max(1, Math.min(9, nd.n + +b.dataset.d)); renderProg(); return; }
+  if (b.dataset.tgt != null && b.classList.contains("hd")) { st.target = st.target === +b.dataset.tgt ? null : +b.dataset.tgt; renderProg(); return; }
+  if (b.dataset.tgt != null) { st.target = b.dataset.tgt === "" ? null : +b.dataset.tgt; renderProg(); return; }
+  if (b.id === "run") return run();
+  if (b.id === "peek") { demoStop(); return peekStart(); }
+  if (b.id === "demo") return demoStart(true);
+  if (b.id === "reset") { demoStop(); return resetSim(); }
+  if (b.id === "clear") { st.prog = []; st.target = null; renderProg(); resetSim(); }
+});
+new ResizeObserver(() => { if (map) fitCamera(); renderProg(); }).observe(host);
+/* ── sürükle-bırak: paletten koda, kodun içinde taşıma, palete geri bırakınca silme (dokunmak da ekler) ── */
+const DND = { s: null, justDropped: false };
+const isInside = (id, list) => list.some((n) => n.id === id || (n.kids && isInside(id, n.kids)));
+function dropSpot(x, y) {
+  const el = document.elementFromPoint(x, y); if (!el) return null;
+  if (el.closest("#pal")) return { trash: true };
+  const prog = el.closest("#prog"); if (!prog) return null;
+  let ul = el.closest("ul.list"); if (!ul) ul = prog.querySelector(":scope > ul.list");
+  const items = [...ul.children].filter((c) => c.classList.contains("item") && !c.classList.contains("drag-src"));
+  /* bırakma yeri: satırın üstündeyse o bloğun önü; aynı satırdaysa (bloklar yan yana dizilebilir) bloğun sol yarısında önü */
+  let idx = items.length; for (let i = 0; i < items.length; i++) { const r = items[i].getBoundingClientRect(); if (y < r.top || (y <= r.bottom && (x < r.left + r.width / 2 || y < r.top + r.height / 2 && r.width > ul.clientWidth * .6))) { idx = i; break; } }
+  return { ul, tgt: ul.dataset.tgt === "" ? null : +ul.dataset.tgt, idx, items };
+}
+document.addEventListener("pointerdown", (e) => {
+  if (running || e.button > 0 || e.target.closest("button.x, button.nb")) return;
+  const pal = e.target.closest("#pal .blk[data-op]"), item = pal ? null : e.target.closest("#prog li.item");
+  if (!pal && !item) return;
+  DND.s = { x: e.clientX, y: e.clientY, op: pal?.dataset.op, id: item ? +item.dataset.id : null, src: pal ?? item.querySelector(":scope > .blk, :scope > .cblk"), li: item, on: false };
+});
+document.addEventListener("pointermove", (e) => {
+  const d = DND.s; if (!d) return;
+  if (!d.on) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7) return; d.on = true; d.g = d.src.cloneNode(true); d.g.classList.add("ghost-blk"); d.g.querySelectorAll("button").forEach((b) => b.remove()); document.body.appendChild(d.g); d.li?.classList.add("drag-src"); if (d.li) d.li.style.opacity = ".35"; if (d.id) $("pal").classList.add("trash"); }
+  e.preventDefault(); d.g.style.left = `${e.clientX - 18}px`; d.g.style.top = `${e.clientY - 14}px`;
+  document.querySelectorAll(".drop-mark").forEach((m) => m.remove()); document.querySelectorAll(".drop-on").forEach((m) => m.classList.remove("drop-on"));
+  const sp = dropSpot(e.clientX, e.clientY); d.sp = sp; if (!sp || sp.trash) return;
+  sp.ul.classList.add("drop-on"); const mk = document.createElement("li"); mk.className = "drop-mark"; sp.items[sp.idx] ? sp.ul.insertBefore(mk, sp.items[sp.idx]) : sp.ul.appendChild(mk);
+});
+document.addEventListener("pointerup", (e) => {
+  const d = DND.s; DND.s = null; if (!d) return;
+  $("pal").classList.remove("trash"); document.querySelectorAll(".drop-mark").forEach((m) => m.remove()); d.g?.remove(); if (d.li) d.li.style.opacity = "";
+  if (!d.on) return; /* kısa dokunuş: tıklama gibi davranır */
+  DND.justDropped = true; setTimeout(() => { DND.justDropped = false; }, 50);
+  /* bırakma yeri, sürüklerken çizgiyle gösterilen yerdir (çizgi kalkınca liste kaydığı için yeniden ölçülmez) */
+  const sp = d.sp !== undefined ? d.sp : dropSpot(e.clientX, e.clientY);
+  if (d.id != null) {
+    const nd = findNode(d.id); if (!nd) return renderProg();
+    if (sp?.trash) { delNode(d.id); if (!findNode(st.target)) st.target = null; beep(300, .08); return renderProg(); }
+    if (!sp || (sp.tgt != null && (sp.tgt === d.id || (nd.kids && isInside(sp.tgt, nd.kids))))) return renderProg();
+    delNode(d.id); (findList(sp.tgt) ?? st.prog).splice(sp.idx, 0, nd); beep(620, .05); return renderProg();
+  }
+  if (!sp || sp.trash) return;
+  const nd = newNode(d.op); (findList(sp.tgt) ?? st.prog).splice(sp.idx, 0, nd); beep(660, .06); renderProg();
+});
+document.addEventListener("pointercancel", () => { const d = DND.s; DND.s = null; d?.g?.remove(); if (d?.li) d.li.style.opacity = ""; $("pal").classList.remove("trash"); document.querySelectorAll(".drop-mark").forEach((m) => m.remove()); });
+/* ── fareyle (parmakla) dünyayı çevir: sürükle = 360° dön, tekerlek = yakınlaş, çift tık = başa dön ── */
+renderer.domElement.addEventListener("pointerdown", (e) => { OR.drag = { x: e.clientX, y: e.clientY, az: OR.az, el: OR.el, yaw: OR.yaw, pitch: OR.pitch }; renderer.domElement.setPointerCapture(e.pointerId); });
+renderer.domElement.addEventListener("pointermove", (e) => {
+  const d = OR.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (st.cam === "behind") { OR.yaw = d.yaw - dx * .01; OR.pitch = Math.max(-3, Math.min(4, d.pitch + dy * .02)); }
+  else if (NOREAD()) { OR.az = Math.max(AZ1 - .5, Math.min(AZ1 + .5, d.az - dx * .006)); OR.el = Math.max(.7, Math.min(1.3, d.el + dy * .006)); }
+  else { OR.az = d.az - dx * .008; OR.el = Math.max(.22, Math.min(1.5, d.el + dy * .006)); }
+});
+renderer.domElement.addEventListener("pointerup", () => { OR.drag = null; });
+renderer.domElement.addEventListener("wheel", (e) => { e.preventDefault(); OR.zoom = Math.max(.5, Math.min(1.8, OR.zoom * (1 + Math.sign(e.deltaY) * .1))); }, { passive: false });
+renderer.domElement.addEventListener("dblclick", () => camReset());
+document.addEventListener("change", (e) => { if (e.target.id === "lsel" && !EMB) { st.lesson = +e.target.value; st.camUser = null; setLevel(0); } });
+/* 1. sınıf: yön bloğunun üstüne gelince yerdeki aynı ok parlar */
+document.addEventListener("pointerover", (e) => { const b = e.target.closest?.("#pal .blk, #prog .blk"); if (b) { flashDir(b.dataset.op ?? findNode(+b.closest("[data-id]")?.dataset.id)?.op); if (b.closest("#pal")) moveHint(b.dataset.op); } });
+window.K3 = { get st() { return st; }, get pv() { return pv; }, get actor() { return actor; }, camera, OR, newNode, renderProg, parse, setLevel, demoStop, peekStop, sol: () => LESSONS[st.lesson].levels[st.level].sol, LESSONS, loopLesson, demoStart, run, get demo() { return demo; } }; /* sınama için */
+window.k3State = () => ({ EMB, done: st.done, over: sim.over, lesson: st.lesson, level: st.level });
+/* sınama: döngülü bölümü bul, düz (döngüsüz) kodu koy; "loop" → örnek çözüm */
+window.k3LoopTest = (what) => { if (what === "running") return running; if (what === "sol") { st.prog = parse(LESSONS[st.lesson].levels[st.level].sol); return true; }
+  for (let l = 0; l < LESSONS.length; l++) for (let v = 0; v < LESSONS[l].levels.length; v++) { const lv = LESSONS[l].levels[v]; if (lv.alt || lv.pre) continue;
+    const sol = parse(lv.sol ?? ""); if (!sol.some((n) => n.op === "rep")) continue;
+    const flat = (nodes) => nodes.flatMap((n) => n.op === "rep" ? Array.from({ length: n.n }, () => flat(n.kids)).flat() : n.kids ? [null] : [JSON.parse(JSON.stringify(n))]);
+    const f = flat(sol); if (f.includes(null)) continue; st.lesson = l; setLevel(v); demoStop(); peekStop(); st.prog = f; return { key: `${l}-${v}`, n: f.length }; } return null; };
+window.k3Solve = (v) => { setLevel(v); st.prog = parse(LESSONS[st.lesson].levels[v].sol); run(true); }; /* sınama: bölümü örnek çözümle bitirir */
+/* sınama: iki yollu bölümlerde ikinci yol da çözer mi (yolda eşya/kelebek/çiçek/toprak varsa gereken blok eklenir) */
+window.altTest = () => { const out = {}, keep = [st.lesson, st.level], ACT = { A: "col", C: "net", Q: "water", P: "plant" };
+  for (let l = 0; l < LESSONS.length; l++) for (let v = 0; v < LESSONS[l].levels.length; v++) { const lv = LESSONS[l].levels[v]; if (!lv.alt) continue;
+    st.lesson = l; st.level = v; makeWorld(); resetSim(); const ops = [], done = new Set(); let ok = false;
+    try { const doOp = (op) => { ops.push(op); const ev = step({ op, id: 0 }); if (sim.over) throw new Error(`${op} ✖`); return ev; };
+      const look = () => { const c = map.grid[sim.y][sim.x], k = `${sim.x},${sim.y}`; if (ACT[c] && !done.has(k)) { done.add(k); doOp(ACT[c]); } };
+      look(); for (const op of k3LinSol(lv.alt, "abs")) { doOp(op); look(); } ok = !sim.over && result(); } catch (e) { ok = String(e); }
+    out[`${LESSONS[l].g}.${LESSONS[l].no}-${v + 1}`] = ok || ops.join(" "); }
+  [st.lesson, st.level] = keep; setLevel(st.level); return out; };
+window.bdTest = () => { const out = {}, keep = [st.lesson, st.level]; for (let l = 0; l < LESSONS.length; l++) for (let v = 0; v < LESSONS[l].levels.length; v++) { st.lesson = l; st.level = v; makeWorld(); resetSim(); let ok = false; try { const g = exec(parse(LESSONS[l].levels[v].sol)); let r, n = 0; while (!(r = g.next()).done && !sim.over && n++ < 2000) step(r.value); ok = !sim.over && result(); } catch (e) { ok = String(e); } out[`${LESSONS[l].g}.${LESSONS[l].no}-${v + 1}`] = ok; } [st.lesson, st.level] = keep; setLevel(st.level); return out; };
+st.cam = LESSONS[st.lesson].cam; renderTop(); renderProg(); makeWorld(); requestAnimationFrame(loop);
+}
+</script>

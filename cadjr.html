@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD JR</title>
+<style>
+/* Nunito (SIL Open Font License 1.1): yerel kopya, dış istek yok */
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/nunito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/nunito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* koyu lacivert mühendislik teması (öğretmen isteği): komut şeridi, unsur ağacı, özellik yöneticisi, görünüm çubuğu, durum çubuğu */
+:root {
+  --bg: #0a1322; --deep: #070e1a; --panel: #101c33; --panel2: #172846; --panel3: #1f3459; --line: #263b62; --line2: #34507f;
+  --ink: #e9f0fc; --muted: #93a6c8; --dim: #6c80a5; --blue: #4c9bff; --blue2: #2f7ae6; --cyan: #5fd3ff;
+  --acc: #ff8a2a; --acc-ink: #1d0e00; --ok: #2fc274; --gold: #ffc53d; --bad: #ff6b6b; --hole: #8f9bb0;
+  --cmd-h: 98px; --side-w: 258px; --stat-h: 28px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: 'Nunito', system-ui, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select { font: inherit; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hidden { display: none !important; }
+
+/* ── kendi başına açılınca üst şerit ── */
+#top { position: absolute; inset: 0 0 auto 0; height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--deep); border-bottom: 1px solid var(--line); z-index: 20; }
+.tb { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-weight: 800; font-size: .9rem; white-space: nowrap; }
+.tb:hover { border-color: var(--line2); background: var(--panel2); }
+.tb.icon { width: 32px; padding: 0; justify-content: center; }
+.tb.orange { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.logo { display: inline-flex; align-items: center; gap: 7px; font-weight: 900; font-size: 1.05rem; letter-spacing: .02em; margin: 0 4px; }
+.logo b { color: var(--acc); }
+#title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+#title .tt { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); max-width: 46vw; }
+#title input { font-weight: 800; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; width: min(320px, 40vw); }
+#saved { color: var(--muted); font-size: .8rem; font-weight: 700; }
+#app { position: absolute; inset: 46px 0 0 0; display: grid; grid-template-columns: var(--side-w) 1fr; grid-template-rows: var(--cmd-h) 1fr var(--stat-h); }
+html.embed #app { inset: 0; }
+html.embed #top, html.embed #card, html.embed #home { display: none !important; }
+
+/* ── komut şeridi ── */
+#cmd { grid-column: 1 / -1; background: linear-gradient(180deg, #13213b, #0e1a30); border-bottom: 1px solid var(--line); display: grid; grid-template-rows: 34px 1fr; min-width: 0; }
+.crow { display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #1b2d4f; min-width: 0; }
+.qa { display: flex; gap: 2px; padding-right: 8px; margin-right: 4px; border-right: 1px solid var(--line); }
+.qa .tl { width: 28px; height: 26px; }
+.ctab { height: 26px; padding: 0 14px; border-radius: 7px 7px 0 0; border: 1px solid transparent; border-bottom: 0; background: transparent; font-weight: 800; font-size: .86rem; color: var(--muted); align-self: flex-end; }
+.ctab:hover { color: var(--ink); }
+.ctab.on { background: #182b4c; border-color: var(--line2); color: #fff; box-shadow: inset 0 2px 0 var(--blue); }
+.crow .sp { flex: 1; }
+.crow .doc { color: var(--muted); font-weight: 800; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32%; }
+.rib { display: flex; align-items: stretch; gap: 2px; padding: 4px 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; background: #182b4c; }
+.rb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 56px; padding: 3px 6px; border-radius: 8px; border: 1px solid transparent; background: transparent; font-size: .72rem; font-weight: 800; line-height: 1.05; white-space: nowrap; touch-action: none; color: #dbe6fa; }
+.rb:hover:not(:disabled) { background: #22396a; border-color: var(--line2); }
+.rb.on { background: #234a86; border-color: var(--blue); color: #fff; }
+.rb:disabled { opacity: .38; cursor: default; }
+.rb svg.i { width: 24px; height: 24px; }
+.rb .sha { width: 34px; height: 28px; }
+.rgrp { display: flex; align-items: stretch; gap: 2px; padding: 0 6px 11px; border-right: 1px solid #2b4372; position: relative; }
+.rgrp:last-child { border-right: 0; }
+.rgrp > small { position: absolute; left: 0; right: 0; bottom: -3px; text-align: center; font-size: .58rem; font-weight: 900; letter-spacing: .1em; color: var(--dim); pointer-events: none; }
+.tl { width: 34px; height: 32px; border-radius: 7px; border: 1px solid transparent; background: transparent; display: inline-flex; align-items: center; justify-content: center; padding: 0; position: relative; color: #dbe6fa; }
+.tl:hover:not(:disabled) { background: var(--panel2); }
+.tl.on { background: #234a86; color: #fff; }
+.tl:disabled { opacity: .35; cursor: default; }
+.stlb { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-radius: 7px; border: 0; background: var(--acc); color: var(--acc-ink); font-weight: 900; font-size: .82rem; }
+.stlb:hover { background: #ff9d4a; }
+.hlpb { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line2); background: var(--panel); font-weight: 900; padding: 0; }
+
+/* ── sol: unsur ağacı / özellik yöneticisi ── */
+#side { grid-row: 2 / 3; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.stabs { display: flex; gap: 2px; padding: 6px 6px 0; background: #0d182c; border-bottom: 1px solid var(--line); }
+.stab { white-space: nowrap; font-size: .82rem; flex: 1; height: 32px; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; background: transparent; color: var(--muted); font-weight: 800; font-size: .82rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.stab.on { background: var(--panel); border-color: var(--line); color: #fff; box-shadow: inset 0 2px 0 var(--blue); }
+.badge { min-width: 19px; height: 19px; border-radius: 10px; background: #2a426f; color: var(--ink); font-size: .72rem; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
+#pane { overflow: auto; padding: 8px 10px 12px; flex: 1; min-height: 0; scrollbar-width: thin; }
+.pmh { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.pmh b { flex: 1; font-size: 1rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.okx { width: 30px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel2); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.okx.ok { color: #4be08f; } .okx.no { color: #ff7d7d; }
+.okx:hover { border-color: var(--line2); background: var(--panel3); }
+.ph { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.ph .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.ph b { flex: 1; font-size: .98rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot.hole, .ldot.hole { background: repeating-linear-gradient(45deg, #9aa7b8 0 2px, #4a5468 2px 4px) !important; }
+.sect { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 8px; background: #0e1a30; }
+.sect > p { margin: 0; padding: 6px 10px; font-size: .7rem; font-weight: 900; letter-spacing: .12em; color: var(--cyan); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 6px; }
+.sect > div { padding: 8px 10px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 9px; background: #0a1426; }
+.seg button { height: 34px; border-radius: 7px; border: 1.5px solid transparent; background: transparent; font-weight: 800; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.seg button.on { border-color: var(--blue); color: #fff; background: #183463; }
+.seg.three { grid-template-columns: repeat(3, 1fr); }
+.sq { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.cols { display: flex; flex-wrap: wrap; gap: 6px; }
+.col { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #0007; padding: 0; outline: 2px solid transparent; }
+.col.on { outline-color: #fff; outline-offset: 1px; }
+.col.rb2 { background: conic-gradient(#e5534b, #f5c242, #3fb27f, #4a8fe7, #9b6cf0, #ec6aa6, #e5534b); position: relative; overflow: hidden; }
+.col.rb2 input { position: absolute; inset: -6px; opacity: 0; cursor: pointer; }
+.dim { display: grid; grid-template-columns: 1fr 92px; align-items: center; gap: 3px 8px; margin-bottom: 5px; }
+.dim span { font-weight: 800; font-size: .9rem; }
+.num { display: flex; align-items: center; height: 30px; border-radius: 7px; border: 1px solid var(--line); background: #0a1426; padding: 0 7px; }
+.num input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink); text-align: right; font-weight: 800; outline: none; -moz-appearance: textfield; }
+.num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.num small { color: var(--muted); margin-left: 4px; }
+.num:focus-within { border-color: var(--blue); box-shadow: 0 0 0 2px #4c9bff33; }
+.dim input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--blue); margin: 0; height: 14px; }
+.pos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pos label { display: grid; gap: 2px; font-size: .72rem; font-weight: 900; color: var(--muted); }
+.pos label i { font-style: normal; } .ax-x { color: #ff6b6b !important; } .ax-y { color: #4be08f !important; } .ax-z { color: #5fa8ff !important; }
+.pos .num { height: 28px; padding: 0 6px; }
+.ptxt { color: var(--muted); font-size: .88rem; line-height: 1.45; margin: 6px 2px; }
+.pbtn { width: 100%; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 6px; }
+.pbtn:hover { border-color: var(--blue); }
+.pbtn.prim { background: var(--blue2); border-color: var(--blue); color: #fff; }
+.qrow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lockb { width: 30px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel2); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.lockb.on { background: #3a2a14; border-color: var(--gold); color: var(--gold); }
+.locknote { font-size: .8rem; color: var(--gold); font-weight: 800; margin: -2px 0 8px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset:disabled { opacity: .5; }
+/* unsur ağacı */
+.tree { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+.tree li { margin: 0; }
+.tree .tn { width: 100%; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 6px; border-radius: 7px; border: 1px solid transparent; background: transparent; font-weight: 800; text-align: left; color: var(--ink); }
+.tree .tn:hover { background: var(--panel2); }
+.tree .tn.on { border-color: var(--blue); background: #183463; }
+.tree .tn.ref { color: var(--dim); font-weight: 700; cursor: default; height: 24px; }
+.tree .tn.ref:hover { background: transparent; }
+.tree .tn.root { color: #fff; font-weight: 900; cursor: default; }
+.tree .tn.root:hover { background: transparent; }
+.tree ul { list-style: none; margin: 0 0 0 16px; padding: 0 0 0 6px; border-left: 1px dashed var(--line2); }
+.tree .ti { width: 20px; height: 18px; flex: none; }
+.tree .ln { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree small { color: var(--muted); font-weight: 700; font-size: .74rem; }
+.tree .tw { width: 14px; flex: none; color: var(--muted); font-size: .7rem; }
+.ldot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+/* özellik iletişim kutuları (dizi, ayna, hizala, ölç, baskı kontrolü) */
+.fdesc { color: var(--muted); font-size: .84rem; line-height: 1.4; margin: 0 0 8px; }
+.frow { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 6px; margin-bottom: 6px; font-weight: 800; font-size: .88rem; }
+.agrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.agrid button { height: 46px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); font-size: .68rem; font-weight: 800; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 2px; }
+.agrid button:hover { border-color: var(--blue); }
+.agrid svg { width: 20px; height: 20px; }
+.chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.chk li { display: flex; gap: 8px; align-items: flex-start; font-size: .86rem; line-height: 1.35; padding: 6px 8px; border-radius: 8px; background: #0a1426; border: 1px solid var(--line); }
+.chk li.ok { border-color: #1f6b45; }
+.chk li.warn { border-color: #8a5a12; background: #1d160a; }
+.chk li.bad { border-color: #8a2a2a; background: #1f0f12; }
+.chk i { font-style: normal; flex: none; width: 20px; text-align: center; }
+.chk b { color: #fff; }
+.mtab { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: .86rem; }
+.mtab span:nth-child(odd) { color: var(--muted); font-weight: 800; }
+.mtab span:nth-child(even) { font-weight: 900; text-align: right; }
+
+/* ── çalışma alanı ── */
+#stage { grid-row: 2 / 3; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: radial-gradient(1100px 620px at 50% 30%, #1f355c 0%, #12213d 45%, #0a1426 100%); }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#marq { position: absolute; border: 1.5px dashed var(--cyan); background: rgba(95,211,255,.08); pointer-events: none; z-index: 6; }
+/* görünüm çubuğu (heads-up) */
+#hud { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; background: rgba(13,24,44,.86); border: 1px solid var(--line2); border-radius: 10px; z-index: 9; box-shadow: 0 6px 18px #0006; backdrop-filter: blur(4px); }
+#hud .sep { width: 1px; background: var(--line2); margin: 4px 2px; }
+#hud .tl.dd::after { content: ""; position: absolute; right: 2px; bottom: 5px; border: 3px solid transparent; border-top-color: currentColor; }
+.hmenu { position: absolute; z-index: 30; min-width: 170px; padding: 4px; background: #0f1c34; border: 1px solid var(--line2); border-radius: 10px; box-shadow: 0 10px 26px #000a; }
+.hmenu button { width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; font-weight: 800; font-size: .86rem; text-align: left; }
+.hmenu button:hover, .hmenu button.on { background: #1d3561; }
+/* görünüm küpü sağ üstte, eksen üçlüsü sol altta */
+#vcw { position: absolute; right: 10px; top: 8px; z-index: 9; display: grid; gap: 4px; justify-items: end; }
+#vc { width: 100px; height: 100px; touch-action: none; cursor: grab; filter: drop-shadow(0 6px 12px #0008); }
+#vc svg { width: 100%; height: 100%; display: block; }
+#vc polygon { cursor: pointer; }
+#vc polygon:hover { fill: #2e5ea8; }
+#vc text { font-size: 9px; font-weight: 900; pointer-events: none; fill: #e9eef6; }
+#triad { position: absolute; left: 8px; bottom: 6px; width: 76px; height: 76px; pointer-events: none; z-index: 5; }
+#triad text { font-size: 11px; font-weight: 900; }
+/* onay köşesi */
+#cc { position: absolute; right: 116px; top: 10px; z-index: 9; display: flex; gap: 4px; }
+#cc button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line2); background: rgba(13,24,44,.9); display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+#cc button svg.i { width: 24px; height: 24px; stroke-width: 3; }
+#cc .ok { color: #4be08f; } #cc .no { color: #ff7d7d; }
+/* durum çubuğu */
+#status { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: var(--deep); border-top: 1px solid var(--line); font-size: .76rem; font-weight: 800; color: var(--muted); min-width: 0; }
+#status .st-sel { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#status .st-hint { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; color: var(--dim); }
+#status button { height: 20px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--line2); background: var(--panel); font-size: .74rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+#status .st-u { white-space: nowrap; }
+
+/* alt orta: adım kartı (yalnızca kendi başına açılınca) */
+#card { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: min(470px, calc(100% - 140px)); min-width: 280px; z-index: 10; background: rgba(14,26,48,.97); border: 1.5px solid var(--acc); border-radius: 12px; padding: 10px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+#card.ok { border-color: var(--ok); background: rgba(16,44,32,.97); }
+.ch { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ch .n { color: var(--acc); font-weight: 900; font-size: .76rem; letter-spacing: .08em; }
+#card.ok .ch .n { color: #63e09b; }
+.ch .lt { color: var(--muted); font-size: .74rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct { font-weight: 900; font-size: 1.08rem; margin: 3px 0 2px; }
+.cd { color: #c9d6ee; font-size: .9rem; line-height: 1.4; margin: 0 0 8px; }
+.cd b { color: #fff; } .cd .tip { display: block; color: var(--muted); margin-top: 4px; }
+.cf { display: flex; align-items: center; gap: 8px; }
+.bars { flex: 1; display: flex; gap: 3px; }
+.bars i { flex: 1; height: 4px; border-radius: 2px; background: #2a426f; }
+.bars i.d { background: var(--acc); }
+#card.ok .bars i.d { background: var(--ok); }
+.cbtn { height: 32px; padding: 0 14px; border-radius: 8px; border: 0; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; }
+.cbtn.chk2 { background: var(--panel2); border: 1px solid var(--line); }
+.cbtn.go { background: var(--ok); color: #04170c; }
+.cbtn.prev { background: transparent; border: 1px solid var(--line); width: 32px; padding: 0; justify-content: center; }
+
+/* yönlendirme: altın yanıp sönme */
+.cue { animation: cue 1.1s ease-in-out infinite; position: relative; z-index: 2; }
+@keyframes cue { 0%, 100% { box-shadow: 0 0 0 2px var(--gold), 0 0 0 0 rgba(255,197,61,0); } 50% { box-shadow: 0 0 0 3px var(--gold), 0 0 16px 6px rgba(255,197,61,.55); } }
+
+/* arkadaşlı uyarı penceresi (kendi başına) */
+#pop { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); width: min(440px, calc(100% - 40px)); display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #2a1620; border: 2px solid var(--bad); z-index: 30; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+#pop.info { background: #12284a; border-color: var(--blue); }
+#pop.good { background: #10301f; border-color: var(--ok); }
+#pop .av { width: 52px; height: 52px; border-radius: 50%; background: #fff; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#pop .av svg { width: 42px; height: 42px; }
+#pop p { margin: 2px 0 8px; line-height: 1.4; font-size: .94rem; }
+#pop p b { color: #fff; }
+#pop .pb { height: 28px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel2); font-weight: 800; }
+
+/* pencereler */
+.ov { position: absolute; inset: 0; background: rgba(3,7,14,.6); z-index: 40; display: flex; align-items: center; justify-content: center; }
+.box { width: min(480px, calc(100% - 30px)); max-height: calc(100% - 30px); overflow: auto; background: var(--panel); border: 1px solid var(--line2); border-radius: 14px; padding: 16px 18px; box-shadow: 0 20px 50px #000a; }
+.box h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: .9rem; }
+kbd { display: inline-block; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line2); border-bottom-width: 3px; background: #0a1426; font: 800 .78rem 'Nunito', sans-serif; white-space: nowrap; }
+.row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+#toast { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); padding: 8px 16px; border-radius: 9px; background: #10301f; border: 1px solid var(--ok); font-weight: 800; z-index: 45; }
+
+/* başlangıç ekranı (kendi başına) */
+#home { position: absolute; inset: 0; z-index: 50; background: radial-gradient(1200px 500px at 50% -10%, #213a66, var(--bg)); overflow: auto; }
+.hw { max-width: 1000px; margin: 0 auto; padding: 22px 22px 30px; }
+.hh { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.hh h1 { margin: 0; font-size: 2rem; font-weight: 900; letter-spacing: .02em; }
+.hh h1 b { color: var(--acc); }
+.hh p { margin: 0; color: var(--muted); font-weight: 700; }
+.hgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.hc { display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel); min-height: 84px; }
+.hc:hover:not(:disabled) { border-color: var(--blue); }
+.hc .hi { width: 52px; height: 52px; border-radius: 12px; background: #0a1426; display: flex; align-items: center; justify-content: center; flex: none; }
+.hc .hi svg { width: 40px; height: 40px; }
+.hc b { display: block; font-size: 1rem; }
+.hc small { display: block; color: var(--muted); font-weight: 700; margin-top: 3px; line-height: 1.3; font-size: .8rem; }
+.hc.prim { border-color: var(--acc); background: linear-gradient(180deg, #2a2318, var(--panel)); }
+.hc:disabled { opacity: .5; cursor: default; }
+.hs { margin: 22px 0 10px; color: var(--muted); font-size: .76rem; font-weight: 900; letter-spacing: .14em; }
+.prog { display: inline-flex; margin-top: 6px; padding: 2px 9px; border-radius: 20px; background: #22385e; font-size: .74rem; font-weight: 800; }
+.prog.ok { background: #1f4d33; color: #8af0b5; }
+.soon { display: inline-flex; margin-top: 6px; padding: 2px 9px; border-radius: 20px; background: #3a3320; color: var(--gold); font-size: .74rem; font-weight: 900; }
+
+/* dar ve alçak ekran */
+@media (max-width: 1100px) { :root { --side-w: 236px; } .stab { font-size: .76rem; gap: 4px; padding: 0 4px; } .rb { min-width: 50px; font-size: .68rem; } }
+@media (max-width: 820px) { :root { --side-w: 200px; } .rb { min-width: 44px; padding: 3px 3px; } .rb svg.i { width: 20px; height: 20px; } .rb .sha { width: 28px; height: 23px; } .crow .doc { display: none; } .stab { font-size: .7rem; gap: 3px; padding: 0 2px; } .stab svg { display: none; } #status .st-hint { display: none; } .hgrid { grid-template-columns: 1fr; } }
+@media (max-height: 560px) { :root { --cmd-h: 82px; --stat-h: 24px; } .rb svg.i, .rb .sha { flex-shrink: 0; } .rb { gap: 1px; min-width: 42px; padding: 2px 3px; font-size: .62rem; } .rb svg.i { width: 18px; height: 18px; } .rb .sha { width: 24px; height: 20px; } .rgrp > small { display: none; } #vc { width: 80px; height: 80px; } #triad { width: 60px; height: 60px; } #cc { right: 94px; } }
+@media (max-height: 470px) { .rb .rl { display: none; } }
+</style>
+</head>
+<body>
+<div id="top">
+  <button class="tb" id="b-back" title="Geri / Çıkış"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="tx">Geri</span></button>
+  <span class="logo"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="#ff8a2a"/><path d="M12 2v20M3 7l9 5 9-5" stroke="#1a0d00" stroke-width="1.6" fill="none"/></svg>CAD <b>JR</b></span>
+  <div id="title"></div>
+  <span id="saved"></span>
+  <button class="tb" id="b-save" title="Kaydet"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="tx">Kaydet</span></button>
+  <button class="tb" id="b-new" title="Yeni serbest tasarım"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="tx">Yeni</span></button>
+</div>
+<div id="app">
+  <div id="cmd"><div class="crow" id="crow"></div><div class="rib" id="ribbon"></div></div>
+  <div id="side">
+    <div class="stabs"><button class="stab" data-tab="l" id="tab-l"><svg class="i" viewBox="0 0 24 24"><path d="M6 3v18M6 7h6M6 13h6M6 19h6"/><rect x="13" y="4" width="7" height="6" rx="1.5"/><rect x="13" y="16" width="7" height="6" rx="1.5"/></svg>Unsur Ağacı <span class="badge" id="lcount">0</span></button><button class="stab on" data-tab="p" id="tab-p"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Özellikler</button></div>
+    <div id="pane"></div>
+  </div>
+  <div id="stage">
+    <canvas id="cv" tabindex="0"></canvas>
+    <div id="hud"></div>
+    <div id="vcw"><div id="vc" title="Görünüm küpü: bir yüze dokun, sürükleyerek çevir"></div></div>
+    <div id="cc" class="hidden"><button class="ok" id="cc-ok" title="Tamam"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button><button class="no" id="cc-no" title="İptal"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <svg id="triad" viewBox="0 0 76 76"></svg>
+    <div id="card" class="hidden"></div>
+  </div>
+  <div id="status"></div>
+</div>
+<div id="home" class="hidden"></div>
+
+<script src="three.min.js"></script>
+<script>/* ders verisi: sayfanın sürüm damgasıyla (tarayıcı eski kopyayı açmasın) */ document.write('<script src="cadjr-dersler.js?v=' + encodeURIComponent(new URLSearchParams(location.search).get("v") || "") + '"><\/script>');</script>
+<script>
+"use strict";
+/* ═════════ CAD JR (601 pilot): Katı / Boşluk ile parametrik 3B tasarım ═════════
+ * Bağımsız modül (3D Modelleme 101–401'e dokunmaz). three.js r128 (yerel), kendi Katı/Boşluk kesimi (BSP, csg.js yöntemi),
+ * ikili .STL (1 birim = 1 mm). Koordinatlar Z yukarı: x sağ, y arka, z yukarı; parçanın x, y'si ortası, z'si tabanı.
+ * Platformla postMessage: cj:ready → cj:init {state, avatar, open}; cj:save {state}; cj:done {l}; cj:stl {name, buf}; cj:exit. */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const near = (a, b, t = 0.5) => Math.abs(a - b) <= t + 1e-9;
+const r1 = (v) => Math.round(v * 10) / 10;
+const fmt = (v) => String(r1(v)).replace(".", ",");
+const ICO = {
+  down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
+  sel: '<path d="M5 3l14 8-6 1.5L10 19z"/>',
+  move: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+  rot: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
+  scale: '<path d="M4 20 20 4M14 4h6v6M10 20H4v-6"/>',
+  dup: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  del: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  group: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/>',
+  ungroup: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M15 3h6v6M3 15v6h6" stroke-dasharray="2 2"/>',
+  grid: '<path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  home: '<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',
+  fit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="9" y="9" width="6" height="6"/>',
+  iso: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5 12 12l8-4.5M12 12v9"/>',
+  full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  left: '<path d="M15 5l-7 7 7 7"/>',
+  hole: '<path d="M4 4h16v16H4z"/><path d="M4 12 12 4M4 20 20 4M12 20l8-8"/>',
+  solid: '<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+};
+const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24">${ICO[n]}</svg>`;
+const PAW = '<svg viewBox="0 0 48 48"><g fill="#ff7a1a"><ellipse cx="24" cy="31" rx="10" ry="8.5"/><circle cx="12" cy="19" r="4.5"/><circle cx="20" cy="12" r="4.5"/><circle cx="29" cy="12" r="4.5"/><circle cx="37" cy="19" r="4.5"/></g></svg>';
+
+/* ───────── şekiller ───────── */
+const SH = {
+  box: { n: "Kutu", c: "#f59e42", w: 20, d: 20, h: 20 },
+  cyl: { n: "Silindir", c: "#4a8fe7", w: 20, d: 20, h: 20 },
+  sph: { n: "Küre", c: "#e5534b", w: 20, d: 20, h: 20 },
+  cone: { n: "Koni", c: "#3fb27f", w: 20, d: 20, h: 20 },
+  pyr: { n: "Piramit", c: "#f5c242", w: 20, d: 20, h: 20 },
+  tor: { n: "Halka", c: "#ec6aa6", w: 20, d: 20, h: 6 },
+  wedge: { n: "Kama", c: "#22b8cf", w: 20, d: 20, h: 20 },
+  ngon: { n: "Çokgen", c: "#9b6cf0", w: 20, d: 20, h: 20, nn: 6 },
+};
+const PALETTE = ["#e5534b", "#f59e42", "#f5c242", "#3fb27f", "#22b8cf", "#4a8fe7", "#9b6cf0", "#ec6aa6", "#f2f2f2"];
+const SHAPE_ART = {
+  box: (c) => `<path d="M20 4 34 11v14L20 32 6 25V11z" fill="${c}"/><path d="M20 18 34 11M20 18 6 11M20 18v14" stroke="#0004" stroke-width="1.4" fill="none"/><path d="M6 11 20 4l14 7-14 7z" fill="#fff3"/>`,
+  cyl: (c) => `<path d="M7 9v16c0 3.3 5.8 6 13 6s13-2.7 13-6V9" fill="${c}"/><ellipse cx="20" cy="9" rx="13" ry="5.5" fill="${c}"/><ellipse cx="20" cy="9" rx="13" ry="5.5" fill="#fff4"/>`,
+  sph: (c) => `<circle cx="20" cy="17" r="14" fill="${c}"/><ellipse cx="15" cy="11" rx="5" ry="3.5" fill="#fff5"/>`,
+  cone: (c) => `<path d="M20 3 33 26c0 3-5.8 5.5-13 5.5S7 29 7 26z" fill="${c}"/><path d="M20 3 14 29" stroke="#fff4" stroke-width="3" fill="none"/>`,
+  pyr: (c) => `<path d="M20 3 35 25 22 31 5 24z" fill="${c}"/><path d="M20 3 22 31" stroke="#0004" stroke-width="1.4"/><path d="M20 3 5 24l17 7z" fill="#fff3"/>`,
+  tor: (c) => `<ellipse cx="20" cy="18" rx="15" ry="9" fill="${c}"/><ellipse cx="20" cy="16.5" rx="6" ry="3" fill="#0d182c"/><ellipse cx="20" cy="18" rx="15" ry="9" fill="none" stroke="#fff4" stroke-width="2"/>`,
+  wedge: (c) => `<path d="M6 8 6 28 34 28 20 31 6 28z" fill="${c}"/><path d="M6 8 26 4 34 24 6 28z" fill="${c}"/><path d="M6 8 26 4 34 24 6 28z" fill="#fff3"/><path d="M6 28 34 24 34 27 6 31z" fill="#0003"/>`,
+  ngon: (c) => `<path d="M8 10 14 4h12l6 6v14l-6 6H14l-6-6z" fill="${c}"/><path d="M8 10 14 4h12l6 6-6 5H14z" fill="#fff3"/><path d="M14 15v15M26 15v15" stroke="#0003" stroke-width="1.4"/>`,
+};
+
+/* ───────── geometri: birim çokgenler (x, y ∈ [−.5, .5], z ∈ [0, 1]) ───────── */
+const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: (a) => Math.hypot(a[0], a[1], a[2]), norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  lerp: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t],
+};
+function newell(ps) { const n = [0, 0, 0]; for (let i = 0; i < ps.length; i++) { const a = ps[i], b = ps[(i + 1) % ps.length]; n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]); } return n; }
+class Poly {
+  constructor(vs, col) { this.vs = vs; this.col = col; const n = newell(vs.map((v) => v.p)), l = V.len(n); this.n = l > 1e-12 ? V.mul(n, 1 / l) : [0, 0, 1]; this.w = V.dot(this.n, vs[0].p); }
+  clone() { return new Poly(this.vs.map((v) => ({ p: v.p.slice(), n: v.n.slice() })), this.col); }
+  flip() { this.vs.reverse(); for (const v of this.vs) v.n = V.mul(v.n, -1); this.n = V.mul(this.n, -1); this.w = -this.w; }
+}
+const UNIT = {};
+function unitPolys(k, sides = 6) {
+  const out = [], C = [0, 0, 0.5];
+  const add = (pts, nrm, ref = C) => {
+    const vs = pts.map((p, i) => ({ p, n: nrm ? nrm[i] : null })).filter((v, i, a) => i === 0 || V.len(V.sub(v.p, a[i - 1].p)) > 1e-9);
+    if (vs.length > 2 && V.len(V.sub(vs[0].p, vs[vs.length - 1].p)) < 1e-9) vs.pop();
+    if (vs.length < 3) return;
+    const nn = newell(vs.map((v) => v.p)); if (V.len(nn) < 1e-12) return;
+    const cen = vs.reduce((s, v) => V.add(s, v.p), [0, 0, 0]).map((x) => x / vs.length);
+    if (V.dot(nn, V.sub(cen, ref)) < 0) vs.reverse();
+    const fn = V.norm(newell(vs.map((v) => v.p)));
+    for (const v of vs) if (!v.n) v.n = fn;
+    out.push(vs);
+  };
+  const N = 48;
+  if (k === "box") {
+    const P = (x, y, z) => [x - 0.5, y - 0.5, z];
+    add([P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)]); add([P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)]);
+    add([P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)]); add([P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)]);
+    add([P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)]); add([P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)]);
+  } else if (k === "cyl" || k === "cone") {
+    const top = [], bot = [];
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      bot.push([0.5 * c0, 0.5 * s0, 0]); top.push([0.5 * c0, 0.5 * s0, 1]);
+      if (k === "cyl") add([[0.5 * c0, 0.5 * s0, 0], [0.5 * c1, 0.5 * s1, 0], [0.5 * c1, 0.5 * s1, 1], [0.5 * c0, 0.5 * s0, 1]], [[c0, s0, 0], [c1, s1, 0], [c1, s1, 0], [c0, s0, 0]]);
+      else { const am = (a0 + a1) / 2, nn = (a) => V.norm([Math.cos(a), Math.sin(a), 0.5]); add([[0.5 * c0, 0.5 * s0, 0], [0.5 * c1, 0.5 * s1, 0], [0, 0, 1]], [nn(a0), nn(a1), nn(am)]); }
+    }
+    add(bot); if (k === "cyl") add(top);
+  } else if (k === "ngon") {
+    const n = Math.max(3, Math.min(12, sides)), b = [], t = [];
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; b.push([0.5 * Math.cos(a), 0.5 * Math.sin(a), 0]); t.push([0.5 * Math.cos(a), 0.5 * Math.sin(a), 1]); }
+    add(b); add(t); for (let i = 0; i < n; i++) { const j = (i + 1) % n; add([b[i], b[j], t[j], t[i]]); }
+  } else if (k === "wedge") {
+    /* kesit XZ düzleminde: sol kenar yüksek, sağa doğru iner; Y boyunca uzar (3B çizici tkSvg ile aynı) */
+    const s = [[-0.5, 0], [0.5, 0], [-0.5, 1]], f = s.map(([x, z]) => [x, -0.5, z]), bk = s.map(([x, z]) => [x, 0.5, z]), ref = [-0.2, 0, 0.3];
+    add(f, null, ref); add(bk, null, ref); for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; add([f[i], f[j], bk[j], bk[i]], null, ref); }
+  } else if (k === "pyr") {
+    const P = [[-0.5, -0.5, 0], [0.5, -0.5, 0], [0.5, 0.5, 0], [-0.5, 0.5, 0]], A = [0, 0, 1];
+    add(P); for (let i = 0; i < 4; i++) add([P[i], P[(i + 1) % 4], A]);
+  } else if (k === "sph") {
+    const NL = 18, NO = 32, pt = (i, j) => { const t = (i / NL) * Math.PI, f = (j / NO) * Math.PI * 2; return [Math.sin(t) * Math.cos(f), Math.sin(t) * Math.sin(f), Math.cos(t)]; };
+    for (let i = 0; i < NL; i++) for (let j = 0; j < NO; j++) {
+      const q = [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)];
+      add(q.map((u) => [u[0] * 0.5, u[1] * 0.5, 0.5 + u[2] * 0.5]), q);
+    }
+  } else if (k === "tor") {
+    const R = 0.35, r = 0.15, U = 40, W = 16;
+    const pt = (i, j) => { const u = (i / U) * Math.PI * 2, v = (j / W) * Math.PI * 2; return [(R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), 0.5 + (r * Math.sin(v)) / 0.3]; };
+    const nm = (i, j) => { const u = (i / U) * Math.PI * 2, v = (j / W) * Math.PI * 2; return V.norm([Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v) * 0.3]); };
+    for (let i = 0; i < U; i++) for (let j = 0; j < W; j++) {
+      const um = ((i + 0.5) / U) * Math.PI * 2;
+      add([pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)], [nm(i, j), nm(i + 1, j), nm(i + 1, j + 1), nm(i, j + 1)], [R * Math.cos(um), R * Math.sin(um), 0.5]);
+    }
+  }
+  return out;
+}
+const hexInt = (h) => parseInt(String(h).slice(1), 16) || 0xffffff;
+/* döndürme X → Y → Z (merkez çevresinde), sonra en alt nokta z'ye oturur (3B Stüdyo / tkSvg ile aynı kural) */
+function rotV(p, rx, ry, rz) {
+  let [x, y, z] = p; const r = (d) => (d * Math.PI) / 180;
+  if (rx) { const a = r(rx), c = Math.cos(a), s = Math.sin(a); [y, z] = [y * c - z * s, y * s + z * c]; }
+  if (ry) { const a = r(ry), c = Math.cos(a), s = Math.sin(a); [x, z] = [x * c + z * s, -x * s + z * c]; }
+  if (rz) { const a = r(rz), c = Math.cos(a), s = Math.sin(a); [x, y] = [x * c - y * s, x * s + y * c]; }
+  return [x, y, z];
+}
+function leafPolys(o) {
+  const U = (UNIT[o.k + (o.k === "ngon" ? o.n || 6 : "")] ??= unitPolys(o.k, o.n || 6)), col = hexInt(o.c), rx = o.rx || 0, ry = o.ry || 0, rz = o.rz || 0;
+  const pts = U.map((vs) => vs.map((v) => ({ p: rotV([v.p[0] * o.w, v.p[1] * o.d, (v.p[2] - 0.5) * o.h], rx, ry, rz), n: V.norm(rotV([v.n[0] / o.w, v.n[1] / o.d, v.n[2] / o.h], rx, ry, rz)) })));
+  let mz = Infinity; for (const vs of pts) for (const v of vs) if (v.p[2] < mz) mz = v.p[2];
+  return pts.map((vs) => new Poly(vs.map((v) => ({ p: [v.p[0] + o.x, v.p[1] + o.y, v.p[2] - mz + o.z], n: v.n })), col));
+}
+
+/* ───────── Katı / Boşluk kesimi: BSP ağacı (csg.js yöntemi) ───────── */
+const EPS = 1e-5;
+function splitPoly(pl, p, cf, cb, f, b) {
+  let type = 0; const types = [];
+  for (const v of p.vs) { const t = V.dot(pl.n, v.p) - pl.w, ty = t < -EPS ? 2 : t > EPS ? 1 : 0; type |= ty; types.push(ty); }
+  if (type === 0) (V.dot(pl.n, p.n) > 0 ? cf : cb).push(p);
+  else if (type === 1) f.push(p);
+  else if (type === 2) b.push(p);
+  else {
+    const fs = [], bs = [], n = p.vs.length;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, ti = types[i], tj = types[j], vi = p.vs[i], vj = p.vs[j];
+      if (ti !== 2) fs.push(vi);
+      if (ti !== 1) bs.push(ti !== 2 ? { p: vi.p.slice(), n: vi.n.slice() } : vi);
+      if ((ti | tj) === 3) {
+        const t = (pl.w - V.dot(pl.n, vi.p)) / V.dot(pl.n, V.sub(vj.p, vi.p));
+        const v = { p: V.lerp(vi.p, vj.p, t), n: V.norm(V.lerp(vi.n, vj.n, t)) };
+        fs.push(v); bs.push({ p: v.p.slice(), n: v.n.slice() });
+      }
+    }
+    if (fs.length >= 3) { const q = new Poly(fs, p.col); f.push(q); }
+    if (bs.length >= 3) { const q = new Poly(bs, p.col); b.push(q); }
+  }
+}
+class Node {
+  constructor(ps) { this.pl = null; this.f = null; this.b = null; this.ps = []; if (ps) this.build(ps); }
+  invert() { for (const p of this.ps) p.flip(); if (this.pl) this.pl = { n: V.mul(this.pl.n, -1), w: -this.pl.w }; this.f?.invert(); this.b?.invert(); [this.f, this.b] = [this.b, this.f]; }
+  clip(ps) {
+    if (!this.pl) return ps.slice();
+    let f = [], b = [];
+    for (const p of ps) splitPoly(this.pl, p, f, b, f, b);
+    if (this.f) f = this.f.clip(f);
+    b = this.b ? this.b.clip(b) : [];
+    return f.concat(b);
+  }
+  clipTo(bsp) { this.ps = bsp.clip(this.ps); this.f?.clipTo(bsp); this.b?.clipTo(bsp); }
+  all() { let a = this.ps.slice(); if (this.f) a = a.concat(this.f.all()); if (this.b) a = a.concat(this.b.all()); return a; }
+  build(ps) {
+    if (!ps.length) return;
+    if (!this.pl) this.pl = { n: ps[0].n.slice(), w: ps[0].w };
+    const f = [], b = [];
+    for (const p of ps) splitPoly(this.pl, p, this.ps, this.ps, f, b);
+    if (f.length) (this.f ??= new Node()).build(f);
+    if (b.length) (this.b ??= new Node()).build(b);
+  }
+}
+const bbOf = (ps) => { const m = [Infinity, Infinity, Infinity], M = [-Infinity, -Infinity, -Infinity]; for (const p of ps) for (const v of p.vs) for (let i = 0; i < 3; i++) { if (v.p[i] < m[i]) m[i] = v.p[i]; if (v.p[i] > M[i]) M[i] = v.p[i]; } return { m, M }; };
+const bbHit = (a, b) => a.m[0] <= b.M[0] + EPS && a.M[0] >= b.m[0] - EPS && a.m[1] <= b.M[1] + EPS && a.M[1] >= b.m[1] - EPS && a.m[2] <= b.M[2] + EPS && a.M[2] >= b.m[2] - EPS;
+const cl = (ps) => ps.map((p) => p.clone());
+function csgUnion(a, b) {
+  if (!a.length) return b; if (!b.length) return a;
+  if (!bbHit(bbOf(a), bbOf(b))) return a.concat(b);
+  const A = new Node(cl(a)), B = new Node(cl(b));
+  A.clipTo(B); B.clipTo(A); B.invert(); B.clipTo(A); B.invert(); A.build(B.all()); return A.all();
+}
+function csgSub(a, b) {
+  if (!a.length || !b.length || !bbHit(bbOf(a), bbOf(b))) return a;
+  const A = new Node(cl(a)), B = new Node(cl(b));
+  A.invert(); A.clipTo(B); B.clipTo(A); B.invert(); B.clipTo(A); B.invert(); A.build(B.all()); A.invert(); return A.all();
+}
+
+/* ───────── sahne verisi ───────── */
+let S = null;          /* açık belge: { kind: "lesson"|"free", no, objs, step, done[], ev{}, fin, name } */
+let ST = { lessons: {}, free: [], last: null }; /* kalıcı durum */
+let SEL = new Set();   /* seçili üst düzey parça kimlikleri */
+let MODE = "move", SNAP = 1, GRID = true, TAB = "p";
+const SNAPS = [1, 5, 10, 0.5, 0];
+let HIST = [], FUT = [];
+const uid = () => Math.random().toString(36).slice(2, 9);
+const leavesOf = (it, out = [], top = it, holeUp = false) => { if (it.k === "grp") { for (const k of it.kids) leavesOf(k, out, top, holeUp || it.hole); } else out.push({ o: it, top, hole: holeUp || it.hole }); return out; };
+const allLeaves = () => S.objs.flatMap((it) => leavesOf(it));
+const byId = (id) => S.objs.find((o) => o.id === id);
+function anchorOf(it) { return it.k === "grp" ? anchorOf(it.kids[0]) : [it.x, it.y, it.z]; }
+function shiftIt(it, dx, dy, dz) { if (it.k === "grp") it.kids.forEach((k) => shiftIt(k, dx, dy, dz)); else { it.x += dx; it.y += dy; it.z += dz; } }
+const dc = (o) => JSON.parse(JSON.stringify(o));
+const PCACHE = new Map();
+function relPolys(it) {
+  /* parçanın çokgenleri tutturma noktasına göre (taşıyınca yeniden hesaplanmaz) */
+  const a = anchorOf(it), c = dc(it); shiftIt(c, -a[0], -a[1], -a[2]); delete c.id; delete c.name; delete c.lock;
+  const key = JSON.stringify(c);
+  let ps = PCACHE.get(key);
+  if (!ps) { ps = itemPolys(c); PCACHE.set(key, ps); if (PCACHE.size > 300) PCACHE.delete(PCACHE.keys().next().value); }
+  return { ps, a, key };
+}
+function itemPolys(it) {
+  if (it.k !== "grp") return leafPolys(it);
+  const sol = [], hol = []; let first = null;
+  for (const k of it.kids) { const ps = itemPolys(k); if (k.hole) hol.push(ps); else { sol.push(ps); first ??= firstCol(k); } }
+  let A = []; for (const ps of sol) A = csgUnion(A, ps);
+  if (hol.length) { let H = []; for (const ps of hol) H = csgUnion(H, ps); const col = first ?? 0xcccccc; for (const p of H) p.col = col; A = csgSub(A, H.map((p) => p.clone())).map((p) => { const q = p.clone(); return q; }); }
+  return A;
+}
+const firstCol = (k) => (k.k === "grp" ? (k.kids.find((x) => !x.hole) ? firstCol(k.kids.find((x) => !x.hole)) : null) : hexInt(k.c));
+function bbItem(it) { const { ps, a } = relPolys(it); const b = bbOf(ps.length ? ps : leafPolys(it.k === "grp" ? it.kids[0] : it)); if (!ps.length) return { m: [a[0], a[1], a[2]], M: [a[0], a[1], a[2]] }; return { m: V.add(b.m, a), M: V.add(b.M, a) }; }
+const colOf = (it) => (it.k === "grp" ? (firstCol(it) != null ? "#" + firstCol(it).toString(16).padStart(6, "0") : "#cccccc") : it.c);
+
+/* ───────── three.js ───────── */
+const cv = $("#cv");
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: false });
+R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.setClearColor(0x000000, 0);
+const EMBED = /[?&]embed=1/.test(location.search); if (EMBED) document.documentElement.classList.add("embed");
+const SC = new THREE.Scene();
+const CAM = new THREE.PerspectiveCamera(38, 1, 1, 5000); CAM.up.set(0, 0, 1);
+SC.add(new THREE.HemisphereLight(0xeaf2ff, 0x1a2540, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(120, -200, 260); SC.add(sun);
+const sun2 = new THREE.DirectionalLight(0x9cc4ff, 0.3); sun2.position.set(-200, 150, 120); SC.add(sun2);
+const ENV = new THREE.Group(); SC.add(ENV);
+const PLATE = 200;
+function buildEnv() {
+  ENV.clear();
+  const fill = new THREE.Mesh(new THREE.PlaneGeometry(PLATE, PLATE), new THREE.MeshBasicMaterial({ color: 0x16294c, transparent: true, opacity: 0.88 })); fill.position.z = -0.12; ENV.add(fill);
+  if (GRID) {
+    const g1 = new THREE.GridHelper(PLATE, PLATE / 5, 0x26406e, 0x26406e); g1.rotation.x = Math.PI / 2; g1.position.z = -0.06; ENV.add(g1);
+    const g2 = new THREE.GridHelper(PLATE, PLATE / 20, 0x3f63a3, 0x3f63a3); g2.rotation.x = Math.PI / 2; g2.position.z = -0.04; ENV.add(g2);
+  }
+  const h = PLATE / 2, bd = new THREE.BufferGeometry().setFromPoints([[-h, -h], [h, -h], [h, h], [-h, h], [-h, -h]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+  ENV.add(new THREE.Line(bd, new THREE.LineBasicMaterial({ color: 0x5fd3ff })));
+  /* başlangıç noktası ve eksen çizgileri: X kırmızı, Y yeşil */
+  const ax = (a, b, c) => new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.7 }));
+  ENV.add(ax([-h, 0, 0.02], [h, 0, 0.02], 0xff6b6b), ax([0, -h, 0.02], [0, h, 0.02], 0x4be08f));
+}
+const OBJ = new THREE.Group(); SC.add(OBJ);
+const MCACHE = new Map(); /* id → { key, mesh } */
+const CLIP = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const mats = {
+  solid: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.48, metalness: 0.06 }),
+  sel: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.06, emissive: 0x062a5a, emissiveIntensity: 0.8 }),
+  hole: new THREE.MeshStandardMaterial({ color: 0x9fb0c8, transparent: true, opacity: 0.32, depthWrite: false, roughness: 0.6 }),
+  holeSel: new THREE.MeshStandardMaterial({ color: 0x7cc8ff, transparent: true, opacity: 0.42, depthWrite: false, roughness: 0.6 }),
+  line: new THREE.LineBasicMaterial({ color: 0x050a14, transparent: true, opacity: 0.6 }),
+  lineHole: new THREE.LineBasicMaterial({ color: 0xd8e6fa, transparent: true, opacity: 0.8 }),
+};
+let DISP = "edges", SECT = 0; /* görüntü biçimi: edges | shaded | wire; kesit: 0 kapalı, 1 ön (Y), 2 yan (X) */
+function matsApply() {
+  const planes = SECT ? [CLIP] : [];
+  R.localClippingEnabled = !!SECT;
+  for (const m of Object.values(mats)) { m.clippingPlanes = planes; if (m.isMeshStandardMaterial) { m.side = SECT ? THREE.DoubleSide : THREE.FrontSide; m.wireframe = DISP === "wire" && !m.transparent; } m.needsUpdate = true; }
+  if (SECT && S) { const b = S.objs.length ? selBox(S.objs) : { m: [0, 0, 0], M: [0, 0, 0] }; if (SECT === 1) CLIP.set(new THREE.Vector3(0, 1, 0), -(b.m[1] + b.M[1]) / 2); else CLIP.set(new THREE.Vector3(-1, 0, 0), (b.m[0] + b.M[0]) / 2); }
+  need();
+}
+function geomOf(ps) {
+  const pos = [], nor = [], col = [], c = new THREE.Color();
+  for (const p of ps) {
+    c.setHex(p.col);
+    for (let i = 1; i < p.vs.length - 1; i++) for (const v of [p.vs[0], p.vs[i], p.vs[i + 1]]) { pos.push(...v.p); nor.push(...v.n); col.push(c.r, c.g, c.b); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  return g;
+}
+let SELBOX = null, MEAS = null;
+function sync() {
+  const live = new Set();
+  for (const it of S?.objs ?? []) {
+    live.add(it.id);
+    const { ps, a, key } = relPolys(it), sel = SEL.has(it.id), hole = !!it.hole;
+    let m = MCACHE.get(it.id);
+    if (!m || m.key !== key) {
+      if (m) { OBJ.remove(m.mesh); m.mesh.geometry.dispose(); m.edges?.geometry.dispose(); }
+      const g = geomOf(ps), mesh = new THREE.Mesh(g, mats.solid); mesh.userData.id = it.id;
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), mats.line); mesh.add(edges);
+      m = { key, mesh, edges }; MCACHE.set(it.id, m); OBJ.add(mesh);
+    }
+    m.mesh.userData.id = it.id;
+    m.mesh.position.set(a[0], a[1], a[2]);
+    m.mesh.material = hole ? (sel ? mats.holeSel : mats.hole) : sel ? mats.sel : mats.solid;
+    m.mesh.renderOrder = hole ? 2 : 0;
+    m.edges.material = hole ? mats.lineHole : mats.line;
+    m.edges.visible = DISP === "edges" || hole;
+  }
+  for (const [id, m] of MCACHE) if (!live.has(id)) { OBJ.remove(m.mesh); m.mesh.geometry.dispose(); m.edges?.geometry.dispose(); MCACHE.delete(id); }
+  if (SELBOX) { SC.remove(SELBOX); SELBOX.geometry.dispose(); SELBOX = null; }
+  if (MEAS) { SC.remove(MEAS); MEAS.traverse((o) => o.geometry?.dispose()); MEAS = null; }
+  const sel = selItems();
+  if (sel.length) {
+    const b = selBox(sel), box = new THREE.Box3(new THREE.Vector3(...b.m), new THREE.Vector3(...b.M)).expandByScalar(0.4);
+    SELBOX = new THREE.Box3Helper(box, 0x5fd3ff); SC.add(SELBOX);
+  }
+  if (FEAT?.type === "meas" && sel.length === 2) {
+    const [p, q] = sel.map((it) => { const b = bbItem(it); return new THREE.Vector3((b.m[0] + b.M[0]) / 2, (b.m[1] + b.M[1]) / 2, (b.m[2] + b.M[2]) / 2); });
+    const g = new THREE.BufferGeometry().setFromPoints([p, q]), ln = new THREE.Line(g, new THREE.LineDashedMaterial({ color: 0xffc53d, dashSize: 3, gapSize: 2, depthTest: false }));
+    ln.computeLineDistances(); ln.renderOrder = 9; MEAS = new THREE.Group(); MEAS.add(ln);
+    for (const v of [p, q]) { const s = new THREE.Mesh(new THREE.SphereGeometry(1.4, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffc53d, depthTest: false })); s.position.copy(v); s.renderOrder = 9; MEAS.add(s); }
+    SC.add(MEAS);
+  }
+  if (SECT) matsApply();
+  renderStatus(); need();
+}
+const selItems = () => (S ? S.objs.filter((o) => SEL.has(o.id)) : []);
+function selBox(items) { const m = [Infinity, Infinity, Infinity], M = [-Infinity, -Infinity, -Infinity]; for (const it of items) { const b = bbItem(it); for (let i = 0; i < 3; i++) { m[i] = Math.min(m[i], b.m[i]); M[i] = Math.max(M[i], b.M[i]); } } return { m, M }; }
+
+/* ───────── kamera ───────── */
+const CV = { az: -62, el: 30, dist: 340, t: [0, 0, 0] };
+let TW = null, DIRTY = true;
+const need = () => { DIRTY = true; };
+function camApply() {
+  const a = (CV.az * Math.PI) / 180, e = (CV.el * Math.PI) / 180;
+  CAM.position.set(CV.t[0] + CV.dist * Math.cos(e) * Math.cos(a), CV.t[1] + CV.dist * Math.cos(e) * Math.sin(a), CV.t[2] + CV.dist * Math.sin(e));
+  CAM.lookAt(CV.t[0], CV.t[1], CV.t[2]);
+  CAM.near = Math.max(0.5, CV.dist / 200); CAM.far = CV.dist * 20; CAM.updateProjectionMatrix();
+  need();
+}
+function camTo(o, ms = 450) {
+  const from = { ...CV, t: CV.t.slice() }, to = { az: o.az ?? CV.az, el: o.el ?? CV.el, dist: o.dist ?? CV.dist, t: o.t ?? CV.t };
+  let d = (((to.az - from.az) % 360) + 540) % 360 - 180; to.az = from.az + d;
+  const t0 = performance.now();
+  TW = (now) => {
+    const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    CV.az = from.az + (to.az - from.az) * e; CV.el = from.el + (to.el - from.el) * e; CV.dist = from.dist + (to.dist - from.dist) * e; CV.t = V.lerp(from.t, to.t, e);
+    camApply(); if (k >= 1) TW = null;
+  };
+}
+function fitView(items, keep) {
+  const list = items?.length ? items : S?.objs ?? [];
+  let b = list.length ? selBox(list) : { m: [-60, -60, 0], M: [60, 60, 20] };
+  const c = V.mul(V.add(b.m, b.M), 0.5), r = Math.max(15, V.len(V.sub(b.M, b.m)) / 2);
+  const fov = (CAM.fov * Math.PI) / 360, asp = Math.min(1, CAM.aspect);
+  camTo({ t: c, dist: (r / Math.sin(fov * asp)) * 1.25, ...(keep ? {} : {}) });
+}
+const VIEWS = { top: { az: -90, el: 89.5 }, bottom: { az: -90, el: -89.5 }, front: { az: -90, el: 0 }, back: { az: 90, el: 0 }, right: { az: 0, el: 0 }, left: { az: 180, el: 0 }, home: { az: -62, el: 30 }, iso: { az: -45, el: 35.26 } };
+function resize() {
+  const r = cv.getBoundingClientRect(), w = Math.max(10, r.width), h = Math.max(10, r.height);
+  R.setSize(w, h, false); CAM.aspect = w / h;
+  /* kendi başına açılınca alt-orta yönerge kartı modeli kapatmasın */
+  const card = $("#card"), ch = card && !card.classList.contains("hidden") ? card.offsetHeight + 12 : 0;
+  CAM.setViewOffset(w, h, 0, ch * 0.45, w, h);
+  camApply();
+}
+window.addEventListener("resize", resize);
+if (window.ResizeObserver) new ResizeObserver(() => resize()).observe($("#stage"));
+
+/* görünüm küpü (SVG): kameranın dönüşüyle çizilir; yüze dokun = o yöne bak, sürükle = çevir */
+const CUBE_F = [
+  { n: [0, 0, 1], l: "ÜST", v: "top", q: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
+  { n: [0, 0, -1], l: "ALT", v: "bottom", q: [[-1, -1, -1], [-1, 1, -1], [1, 1, -1], [1, -1, -1]] },
+  { n: [0, -1, 0], l: "ÖN", v: "front", q: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]] },
+  { n: [0, 1, 0], l: "ARKA", v: "back", q: [[1, 1, -1], [-1, 1, -1], [-1, 1, 1], [1, 1, 1]] },
+  { n: [1, 0, 0], l: "SAĞ", v: "right", q: [[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]] },
+  { n: [-1, 0, 0], l: "SOL", v: "left", q: [[-1, 1, -1], [-1, -1, -1], [-1, -1, 1], [-1, 1, 1]] },
+];
+let VC_LAST = "", TR_LAST = "";
+function drawCube() {
+  const m = CAM.matrixWorldInverse.elements, rot = (p) => [m[0] * p[0] + m[4] * p[1] + m[8] * p[2], m[1] * p[0] + m[5] * p[1] + m[9] * p[2], m[2] * p[0] + m[6] * p[1] + m[10] * p[2]];
+  const s = 25, P = (p) => { const v = rot(p); return [50 + v[0] * s, 50 - v[1] * s, v[2]]; };
+  const fs = CUBE_F.map((f) => { const nz = rot(f.n)[2], pts = f.q.map(P); return { f, nz, pts, z: pts.reduce((a, p) => a + p[2], 0) }; }).filter((x) => x.nz > 0.02).sort((a, b) => a.z - b.z);
+  const html = `<svg viewBox="0 0 100 100">${fs.map(({ f, nz, pts }) => {
+    const cx = pts.reduce((a, p) => a + p[0], 0) / 4, cy = pts.reduce((a, p) => a + p[1], 0) / 4, top = f.v === "top";
+    return `<polygon data-v="${f.v}" points="${pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="${top ? "#2c4f88" : f.v === "front" ? "#24436f" : "#1d375c"}" stroke="#6f9be0" stroke-width="1"/>${nz > 0.28 ? `<text x="${cx.toFixed(1)}" y="${(cy + 3.6).toFixed(1)}" text-anchor="middle" opacity="${Math.min(1, nz * 1.4).toFixed(2)}">${f.l}</text>` : ""}`;
+  }).join("")}</svg>`;
+  if (html !== VC_LAST) { $("#vc").innerHTML = html; VC_LAST = html; }
+  /* eksen üçlüsü: X kırmızı, Y yeşil, Z mavi */
+  const T = (p) => { const v = rot(p); return [38 + v[0] * 26, 38 - v[1] * 26, v[2]]; };
+  const ax = [[[1, 0, 0], "#ff6b6b", "X"], [[0, 1, 0], "#4be08f", "Y"], [[0, 0, 1], "#5fa8ff", "Z"]].map(([p, c, l]) => ({ q: T(p), c, l })).sort((a, b) => a.q[2] - b.q[2]);
+  const th = ax.map(({ q, c, l }) => `<line x1="38" y1="38" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><text x="${(38 + (q[0] - 38) * 1.22).toFixed(1)}" y="${(38 + (q[1] - 38) * 1.22 + 4).toFixed(1)}" text-anchor="middle" fill="${c}">${l}</text>`).join("") + `<circle cx="38" cy="38" r="3" fill="#e9f0fc"/>`;
+  if (th !== TR_LAST) { $("#triad").innerHTML = th; TR_LAST = th; }
+}
+function loop(now) {
+  if (TW) TW(now);
+  if (DIRTY) { DIRTY = false; R.render(SC, CAM); drawCube(); }
+  requestAnimationFrame(loop);
+}
+
+/* ───────── ek simgeler ───────── */
+Object.assign(ICO, {
+  pat: '<rect x="3" y="9" width="5" height="6" rx="1"/><rect x="10" y="9" width="5" height="6" rx="1"/><rect x="17" y="9" width="4" height="6" rx="1" stroke-dasharray="2 1.5"/>',
+  cpat: '<circle cx="12" cy="12" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="19" cy="14.5" r="2"/><circle cx="5" cy="14.5" r="2"/><path d="M12 7v3M17 13.5l-3-1M7 13.5l3-1" stroke-dasharray="1.5 1.5"/>',
+  mir: '<path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 6 4 18h5zM15 6l5 12h-5z"/>',
+  align: '<path d="M12 3v18"/><rect x="5" y="6" width="14" height="4" rx="1"/><rect x="8" y="14" width="8" height="4" rx="1"/>',
+  meas: '<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  chk2: '<path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/>',
+  sec: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M12 12v9" />',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  disp: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z" fill="currentColor" fill-opacity=".25"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+  plane: '<path d="M3 8 12 4l9 4-9 4z"/>',
+  origin: '<circle cx="12" cy="12" r="3"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
+  folder: '<path d="M3 7h6l2 2h10v10H3z"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  down2: '<path d="M12 4v11M7 10l5 5 5-5"/>',
+});
+
+/* ───────── değişiklik, geri al ───────── */
+function snap() { HIST.push(JSON.stringify(S.objs)); if (HIST.length > 120) HIST.shift(); FUT = []; }
+function undo() { if (FEAT) featCancel(); if (!HIST.length) return; FUT.push(JSON.stringify(S.objs)); S.objs = JSON.parse(HIST.pop()); SEL = new Set([...SEL].filter((id) => byId(id))); changed(); }
+function redo() { if (FEAT) featCancel(); if (!FUT.length) return; HIST.push(JSON.stringify(S.objs)); S.objs = JSON.parse(FUT.pop()); SEL = new Set([...SEL].filter((id) => byId(id))); changed(); }
+let SAVE_T = 0;
+function changed(soft) {
+  sync(); renderPanel(); renderTools();
+  if (S.kind === "lesson") evalStep(); else if (S.kind === "own") postOwn();
+  clearTimeout(SAVE_T); SAVE_T = setTimeout(persist, soft ? 900 : 400);
+}
+function nameFor(k) { const base = k === "grp" ? "Grup" : SH[k].n, used = new Set(allLeaves().map((l) => l.o.name).concat(S.objs.map((o) => o.name))); if (!used.has(base)) return base; let i = 2; while (used.has(`${base} ${i}`)) i++; return `${base} ${i}`; }
+function addShape(k, x = 0, y = 0) {
+  const d = SH[k]; if (FEAT) featCancel(); snap();
+  const s = Math.max(0.1, SNAP || 1), o = { id: uid(), k, name: nameFor(k), x: Math.round(x / s) * s, y: Math.round(y / s) * s, z: 0, w: d.w, d: d.d, h: d.h, rx: 0, ry: 0, rz: 0, c: d.c, hole: false, lock: false };
+  if (k === "ngon") o.n = d.nn;
+  S.objs.push(o); SEL = new Set([o.id]); TAB = "p"; changed();
+}
+const locked = (items) => items.some((it) => it.lock);
+function lockMsg() { say("info", "Bu parça kilitli. Değiştirmek için önce Özellikler'deki <b>kilit</b> düğmesiyle kilidi açalım."); }
+function delSel() { const it = selItems(); if (!it.length) return; if (locked(it)) return lockMsg(); snap(); S.objs = S.objs.filter((o) => !SEL.has(o.id)); SEL.clear(); changed(); }
+function reId(x) { x.id = uid(); x.lock = false; if (x.k === "grp") x.kids.forEach(reId); return x; }
+function cloneIt(o) { const c = reId(dc(o)); c.name = nameFor(o.k === "grp" ? "grp" : o.k); return c; }
+function dupSel() {
+  const it = selItems(); if (!it.length) return say("info", "Çoğaltmak için önce bir parça seçelim."); snap();
+  const ns = []; for (const o of it) { const c = cloneIt(o); shiftIt(c, 10, 10, 0); S.objs.push(c); ns.push(c.id); }
+  SEL = new Set(ns); S.ev.dup = 1; changed();
+}
+function groupSel() {
+  const it = selItems(); if (it.length < 2) return say("info", "Gruplamak için en az iki parça seçelim: boş yerde sürükleyip kutuyla seçelim ya da <b>Shift</b> tuşuna basılı tutarak ikinci parçaya dokunalım.");
+  if (locked(it)) return lockMsg(); snap();
+  const g = { id: uid(), k: "grp", name: nameFor("grp"), kids: it.map(dc), hole: false, lock: false };
+  const i = Math.min(...it.map((o) => S.objs.indexOf(o)));
+  S.objs = S.objs.filter((o) => !SEL.has(o.id)); S.objs.splice(i, 0, g); SEL = new Set([g.id]); S.ev.grouped = 1; changed();
+}
+function ungroupSel() {
+  const it = selItems().filter((o) => o.k === "grp"); if (!it.length) return say("info", "Ayırmak için önce bir grup seçelim.");
+  if (locked(it)) return lockMsg(); snap(); const ns = [];
+  for (const g of it) { const i = S.objs.indexOf(g); S.objs.splice(i, 1, ...g.kids); ns.push(...g.kids.map((k) => k.id)); }
+  SEL = new Set(ns); changed();
+}
+function moveSel(dx, dy, dz) { const it = selItems(); if (!it.length) return; if (locked(it)) return lockMsg(); snap(); for (const o of it) { shiftIt(o, dx, dy, dz); const b = bbItem(o); if (b.m[2] < 0 && dz < 0) shiftIt(o, 0, 0, -b.m[2]); } changed(true); }
+const nrm = (a) => Math.round(((((a || 0) % 360) + 360) % 360) * 100) / 100;
+
+/* boyut: tek parçada w, d, h; grupta kutu ölçüsüne göre çocuklar ölçeklenir */
+function setDim(it, ax, v) {
+  v = Math.max(0.5, Math.min(400, v));
+  if (it.k !== "grp") { it[ax] = v; return; }
+  const b = bbItem(it), i = { w: 0, d: 1, h: 2 }[ax], cur = b.M[i] - b.m[i]; if (cur < 1e-6) return;
+  const f = [1, 1, 1]; f[i] = v / cur; scaleIt(it, f, [(b.m[0] + b.M[0]) / 2, (b.m[1] + b.M[1]) / 2, b.m[2]]);
+}
+function scaleIt(it, f, c) {
+  if (it.k === "grp") { it.kids.forEach((k) => scaleIt(k, f, c)); return; }
+  it.x = c[0] + (it.x - c[0]) * f[0]; it.y = c[1] + (it.y - c[1]) * f[1]; it.z = c[2] + (it.z - c[2]) * f[2];
+  const q = ((((it.rz || 0) % 180) + 180) % 180), sw = Math.abs(q - 90) < 1;
+  if (q < 1 || q > 179 || sw) { it.w *= sw ? f[1] : f[0]; it.d *= sw ? f[0] : f[1]; } else { const g = Math.sqrt(f[0] * f[1]); it.w *= g; it.d *= g; }
+  it.h *= f[2];
+}
+function rotIt(it, deg, c) {
+  if (it.k === "grp") { it.kids.forEach((k) => rotIt(k, deg, c)); return; }
+  const a = (deg * Math.PI) / 180, dx = it.x - c[0], dy = it.y - c[1];
+  it.x = r2(c[0] + dx * Math.cos(a) - dy * Math.sin(a)); it.y = r2(c[1] + dx * Math.sin(a) + dy * Math.cos(a)); it.rz = nrm((it.rz || 0) + deg);
+}
+const r2 = (v) => Math.round(v * 100) / 100;
+/* Ayna: Sağ düzlem (x → −x) ya da Ön düzlem (y → −y). Kama ve tek kenarlı çokgen X'te aynalanınca 180° döner. */
+function mirrorIt(it, ax) {
+  if (it.k === "grp") { it.kids.forEach((k) => mirrorIt(k, ax)); return; }
+  if (ax === "x") {
+    it.x = r2(-it.x);
+    if ((it.k === "wedge" || (it.k === "ngon" && (it.n || 6) % 2)) && !nrm(it.rx) && !nrm(it.ry)) it.rz = nrm(180 - (it.rz || 0));
+    else { it.rz = nrm(-(it.rz || 0)); it.ry = nrm(-(it.ry || 0)); }
+  } else { it.y = r2(-it.y); it.rz = nrm(-(it.rz || 0)); it.rx = nrm(-(it.rx || 0)); }
+}
+function setColor(it, c) { if (it.k === "grp") it.kids.forEach((k) => { if (!k.hole) setColor(k, c); }); else it.c = c; }
+/* Hizala: seçimin kutusuna göre */
+function alignSel(how) {
+  const it = selItems(); if (it.length < 2) return say("info", "Hizalamak için en az iki parça seçelim.");
+  if (locked(it)) return lockMsg(); snap();
+  const B = selBox(it);
+  for (const o of it) {
+    const b = bbItem(o); let dx = 0, dy = 0, dz = 0;
+    if (how === "cx") dx = (B.m[0] + B.M[0]) / 2 - (b.m[0] + b.M[0]) / 2;
+    if (how === "cy") dy = (B.m[1] + B.M[1]) / 2 - (b.m[1] + b.M[1]) / 2;
+    if (how === "l") dx = B.m[0] - b.m[0]; if (how === "r") dx = B.M[0] - b.M[0];
+    if (how === "f") dy = B.m[1] - b.m[1]; if (how === "b") dy = B.M[1] - b.M[1];
+    if (how === "z") dz = B.m[2] - b.m[2];
+    shiftIt(o, r2(dx), r2(dy), r2(dz));
+  }
+  S.ev.align = 1; changed();
+}
+
+/* ───────── unsur iletişim kutuları (Özellik Yöneticisi gibi: canlı önizleme, ✓ Tamam / ✕ İptal) ───────── */
+let FEAT = null;
+const FEAT_T = { pat: ["Doğrusal Dizi", "pat"], cpat: ["Dairesel Dizi", "cpat"], mir: ["Ayna", "mir"], align: ["Hizala", "align"], meas: ["Ölç", "meas"], check: ["Baskı Kontrolü", "chk2"] };
+function featOpen(type) {
+  if (!S) return; if (FEAT) featCancel(true);
+  const it = selItems();
+  if (["pat", "cpat", "mir"].includes(type)) { if (!it.length) return say("info", `${FEAT_T[type][0]} için önce çoğaltılacak parçayı seçelim.`); if (locked(it)) return lockMsg(); }
+  const b = it.length ? selBox(it) : null;
+  const v = type === "pat" ? { n: 3, dx: b ? r1(b.M[0] - b.m[0] + 5) : 20, dy: 0, dz: 0 } : type === "cpat" ? { n: 6, cx: 0, cy: 0, ang: 360 } : type === "mir" ? { ax: "x" } : {};
+  FEAT = { type, base: JSON.stringify(S.objs), sel: [...SEL], v, made: [] };
+  if (type === "check") S.ev.check = 1;
+  TAB = "p"; featApply(); changed(true);
+}
+function featApply() {
+  if (!FEAT || !["pat", "cpat", "mir"].includes(FEAT.type)) return;
+  S.objs = JSON.parse(FEAT.base); const src = S.objs.filter((o) => FEAT.sel.includes(o.id)), v = FEAT.v, made = [];
+  for (const o of src) {
+    if (FEAT.type === "mir") { const c = cloneIt(o); mirrorIt(c, v.ax); S.objs.push(c); made.push(c.id); continue; }
+    const n = Math.max(2, Math.min(24, Math.round(v.n || 2)));
+    for (let i = 1; i < n; i++) {
+      const c = cloneIt(o);
+      if (FEAT.type === "pat") shiftIt(c, r2((v.dx || 0) * i), r2((v.dy || 0) * i), r2((v.dz || 0) * i));
+      else { const ang = Math.abs((v.ang || 360) - 360) < 1e-6 ? (360 / n) * i : ((v.ang || 360) / (n - 1)) * i; rotIt(c, ang, [v.cx || 0, v.cy || 0, 0]); }
+      S.objs.push(c); made.push(c.id);
+    }
+  }
+  FEAT.made = made; SEL = new Set(FEAT.sel);
+}
+function featOk() {
+  if (!FEAT) return; const f = FEAT;
+  if (["pat", "cpat", "mir"].includes(f.type)) { featApply(); HIST.push(f.base); FUT = []; S.ev[{ pat: "pattern", cpat: "cpattern", mir: "mirror" }[f.type]] = 1; SEL = new Set([...f.sel, ...f.made]); }
+  FEAT = null; changed();
+}
+function featCancel(quiet) {
+  if (!FEAT) return; const f = FEAT; FEAT = null;
+  if (["pat", "cpat", "mir"].includes(f.type)) { S.objs = JSON.parse(f.base); SEL = new Set(f.sel.filter((id) => byId(id))); }
+  if (!quiet) changed(true);
+}
+/* hacim (cm³): kapalı yüzeyin işaretli dört yüzlüleri */
+function volumeOf(items) {
+  let v = 0;
+  for (const it of items) { if (it.hole) continue; const { ps, a } = relPolys(it); for (const p of ps) for (let i = 1; i < p.vs.length - 1; i++) { const A = V.add(p.vs[0].p, a), B = V.add(p.vs[i].p, a), Cc = V.add(p.vs[i + 1].p, a); v += V.dot(A, V.cross(B, Cc)) / 6; } }
+  return Math.abs(v) / 1000;
+}
+/* baskı kontrolü: plakaya sığma, havada parça, ince parça, ince duvar, gruplanmamış boşluk */
+function printReport() {
+  const out = [], sol = S.objs.filter((o) => !o.hole);
+  if (!sol.length) return { out: [["warn", "Sahnede katı parça yok."]], vol: 0 };
+  const B = selBox(sol), sz = [0, 1, 2].map((i) => B.M[i] - B.m[i]);
+  out.push(sz.every((s) => s <= PLATE + 1e-6) ? ["ok", `Plakaya sığıyor: ${fmt(sz[0])} × ${fmt(sz[1])} × ${fmt(sz[2])} mm (plaka ${PLATE} × ${PLATE} × ${PLATE} mm).`] : ["bad", `Plakaya sığmıyor: ${fmt(sz[0])} × ${fmt(sz[1])} × ${fmt(sz[2])} mm. Plaka ${PLATE} mm; tasarımı küçültelim.`]);
+  const boxes = sol.map((o) => ({ o, b: bbItem(o) }));
+  const fl = boxes.filter(({ o, b }) => b.m[2] > 0.3 && !boxes.some((q) => q.o !== o && Math.abs(q.b.M[2] - b.m[2]) < 0.6 && q.b.m[0] < b.M[0] && q.b.M[0] > b.m[0] && q.b.m[1] < b.M[1] && q.b.M[1] > b.m[1]) && !boxes.some((q) => q.o !== o && q.b.m[2] < b.m[2] && q.b.M[2] > b.m[2] && q.b.m[0] < b.M[0] && q.b.M[0] > b.m[0] && q.b.m[1] < b.M[1] && q.b.M[1] > b.m[1]));
+  out.push(fl.length ? ["bad", `Havada duran parça: <b>${fl.map(({ o }) => esc(o.name)).join(", ")}</b>. Yazıcı havaya baskı yapamaz; Z'yi alttaki parçanın üstüne ya da 0'a indirelim.`] : ["ok", "Bütün parçalar plakaya ya da başka bir parçaya oturuyor."]);
+  const leaves = allLeaves().filter((l) => !l.hole), thin = leaves.filter((l) => Math.min(l.o.w, l.o.d, l.o.h) < 1);
+  out.push(thin.length ? ["warn", `Çok ince parça (1 mm'den ince): <b>${thin.map((l) => esc(l.o.name)).join(", ")}</b>. Yazıcı bunu basamayabilir.`] : ["ok", "Bütün parçalar en az 1 mm kalınlıkta."]);
+  let wall = Infinity, wname = "";
+  for (const top of S.objs.filter((o) => o.k === "grp")) {
+    const L = leavesOf(top), hs = L.filter((l) => l.hole), ss = L.filter((l) => !l.hole);
+    for (const h of hs) { const hb = bbItem(h.o); for (const s of ss) { const sb = bbItem(s.o);
+      for (const i of [0, 1]) if (hb.m[i] > sb.m[i] - 1e-6 && hb.M[i] < sb.M[i] + 1e-6 && hb.m[2] < sb.M[2] && hb.M[2] > sb.m[2]) { const j = 1 - i; if (hb.m[j] < sb.M[j] && hb.M[j] > sb.m[j]) { const w = Math.min(hb.m[i] - sb.m[i], sb.M[i] - hb.M[i]); if (w > 0.01 && w < wall) { wall = w; wname = top.name; } } }
+      if (hb.m[2] > sb.m[2] + 0.01 && hb.m[2] < sb.M[2] && hb.m[0] > sb.m[0] && hb.M[0] < sb.M[0] && hb.m[1] > sb.m[1] && hb.M[1] < sb.M[1]) { const w = hb.m[2] - sb.m[2]; if (w < wall) { wall = w; wname = top.name; } }
+    } }
+  }
+  if (wall < Infinity) out.push(wall < 1.2 ? ["warn", `İnce duvar: <b>${esc(wname)}</b> içinde duvar ${fmt(wall)} mm. En az 1,2 mm olsun.`] : ["ok", `En ince duvar ${fmt(wall)} mm: yeterli.`]);
+  const lone = S.objs.filter((o) => o.hole);
+  out.push(lone.length ? ["warn", `Gruplanmamış Boşluk: <b>${lone.map((o) => esc(o.name)).join(", ")}</b>. Boşluk ancak gruplanınca delik açar; böyle bırakırsak dosyaya girmez.`] : ["ok", "Bütün Boşluklar bir grubun içinde."]);
+  return { out, vol: volumeOf(sol) };
+}
+
+/* ───────── fare / dokunma ───────── */
+const RC = new THREE.Raycaster(), NDC = new THREE.Vector2();
+function ray(e) { const r = cv.getBoundingClientRect(); NDC.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); RC.setFromCamera(NDC, CAM); return RC; }
+function pick(e) { const h = ray(e).intersectObjects(OBJ.children, false)[0]; return h ? { id: h.object.userData.id, p: h.point } : null; }
+function planeHit(e, z) { const p = new THREE.Vector3(); return ray(e).ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -z), p) ? p : null; }
+let DRAG = null;
+cv.addEventListener("contextmenu", (e) => e.preventDefault());
+cv.addEventListener("pointerdown", (e) => {
+  if (!S) return; cv.focus(); cv.setPointerCapture(e.pointerId); closeMenu();
+  const touch = e.pointerType === "touch";
+  if (e.button === 1 || (e.button === 2 && e.shiftKey)) { DRAG = { t: "pan", x: e.clientX, y: e.clientY }; return; }
+  if (e.button === 2) { DRAG = { t: "orbit", x: e.clientX, y: e.clientY }; return; }
+  const h = pick(e);
+  if (!h) {
+    if (!e.shiftKey && !(touch && MODE === "sel") && !FEAT) { SEL.clear(); changed(true); }
+    DRAG = touch && MODE !== "sel" ? { t: "orbit", x: e.clientX, y: e.clientY } : { t: "marq", x: e.clientX, y: e.clientY, add: e.shiftKey || MODE === "sel" };
+    return;
+  }
+  if (FEAT && ["pat", "cpat", "mir"].includes(FEAT.type)) { DRAG = null; return; }
+  if (e.shiftKey || MODE === "sel" || FEAT?.type === "meas" || FEAT?.type === "align") { SEL.has(h.id) ? SEL.delete(h.id) : SEL.add(h.id); TAB = "p"; changed(true); DRAG = null; return; }
+  if (!SEL.has(h.id)) { SEL = new Set([h.id]); TAB = "p"; changed(true); }
+  const items = selItems(), b = selBox(items);
+  DRAG = { t: "obj", x: e.clientX, y: e.clientY, moved: false, z: h.p.z, p0: [h.p.x, h.p.y], start: JSON.stringify(S.objs), base: items.map((o) => dc(o)), c: [(b.m[0] + b.M[0]) / 2, (b.m[1] + b.M[1]) / 2, b.m[2]], lock: locked(items) };
+});
+cv.addEventListener("pointermove", (e) => {
+  if (!DRAG) return;
+  const dx = e.clientX - DRAG.x, dy = e.clientY - DRAG.y;
+  if (DRAG.t === "orbit") { CV.az -= dx * 0.4; CV.el = Math.max(-89.5, Math.min(89.5, CV.el + dy * 0.35)); DRAG.x = e.clientX; DRAG.y = e.clientY; camApply(); return; }
+  if (DRAG.t === "pan") {
+    const k = CV.dist / 700, a = (CV.az * Math.PI) / 180, rgt = [-Math.sin(a), Math.cos(a), 0], up = new THREE.Vector3().setFromMatrixColumn(CAM.matrixWorld, 1);
+    CV.t = V.add(CV.t, V.add(V.mul(rgt, -dx * k), V.mul([up.x, up.y, up.z], dy * k))); DRAG.x = e.clientX; DRAG.y = e.clientY; camApply(); return;
+  }
+  if (DRAG.t === "marq") {
+    const st = $("#stage").getBoundingClientRect(); let m = $("#marq"); if (!m) { m = document.createElement("div"); m.id = "marq"; $("#stage").appendChild(m); }
+    Object.assign(m.style, { left: `${Math.min(e.clientX, DRAG.x) - st.left}px`, top: `${Math.min(e.clientY, DRAG.y) - st.top}px`, width: `${Math.abs(dx)}px`, height: `${Math.abs(dy)}px` });
+    DRAG.r = [Math.min(e.clientX, DRAG.x), Math.min(e.clientY, DRAG.y), Math.max(e.clientX, DRAG.x), Math.max(e.clientY, DRAG.y)]; return;
+  }
+  if (DRAG.t === "obj") {
+    if (!DRAG.moved && Math.hypot(dx, dy) < 4) return;
+    if (DRAG.lock) { if (!DRAG.warned) { DRAG.warned = 1; lockMsg(); } return; }
+    if (!DRAG.moved) { DRAG.moved = true; HIST.push(DRAG.start); FUT = []; }
+    const items = selItems(), st = SNAP || 0;
+    items.forEach((o, i) => { const b = DRAG.base[i]; const k = S.objs.indexOf(o); S.objs[k] = dc(b); });
+    const cur = selItems();
+    if (MODE === "rot") { let ang = -dx * 0.6; ang = e.shiftKey ? Math.round(ang) : Math.round(ang / 15) * 15; cur.forEach((o) => rotIt(o, ang, DRAG.c)); DRAG.info = `${ang}°`; }
+    else if (MODE === "scale") { let f = Math.exp(-dy / 160); f = Math.max(0.1, Math.min(10, f)); cur.forEach((o) => scaleIt(o, [f, f, f], DRAG.c)); }
+    else {
+      const p = planeHit(e, DRAG.z); if (!p) return;
+      let mx = p.x - DRAG.p0[0], my = p.y - DRAG.p0[1];
+      if (st) { const b0 = selBox(cur), cx = (b0.m[0] + b0.M[0]) / 2, cy = (b0.m[1] + b0.M[1]) / 2; mx = Math.round((cx + mx) / st) * st - cx; my = Math.round((cy + my) / st) * st - cy; }
+      cur.forEach((o) => shiftIt(o, r2(mx), r2(my), 0));
+    }
+    sync(); renderPanel(true);
+  }
+});
+function endDrag() {
+  if (!DRAG) return;
+  if (DRAG.t === "marq") {
+    $("#marq")?.remove();
+    if (DRAG.r && DRAG.r[2] - DRAG.r[0] > 4) {
+      const cr = cv.getBoundingClientRect(), ns = DRAG.add ? new Set(SEL) : new Set();
+      for (const it of S.objs) { const b = bbItem(it), c = new THREE.Vector3((b.m[0] + b.M[0]) / 2, (b.m[1] + b.M[1]) / 2, (b.m[2] + b.M[2]) / 2).project(CAM); const x = cr.left + ((c.x + 1) / 2) * cr.width, y = cr.top + ((1 - c.y) / 2) * cr.height; if (x >= DRAG.r[0] && x <= DRAG.r[2] && y >= DRAG.r[1] && y <= DRAG.r[3]) ns.add(it.id); }
+      SEL = ns; if (SEL.size) TAB = "p"; changed(true);
+    }
+  }
+  if (DRAG.t === "obj" && DRAG.moved) changed();
+  DRAG = null;
+}
+cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
+cv.addEventListener("wheel", (e) => { e.preventDefault(); CV.dist = Math.max(20, Math.min(2500, CV.dist * Math.exp(e.deltaY * 0.0012))); camApply(); }, { passive: false });
+/* görünüm küpü */
+let VCD = null;
+$("#vc").addEventListener("pointerdown", (e) => { VCD = { x: e.clientX, y: e.clientY, moved: false, v: e.target.closest("polygon")?.dataset.v }; $("#vc").setPointerCapture(e.pointerId); });
+$("#vc").addEventListener("pointermove", (e) => { if (!VCD) return; const dx = e.clientX - VCD.x, dy = e.clientY - VCD.y; if (!VCD.moved && Math.hypot(dx, dy) < 4) return; VCD.moved = true; CV.az -= dx * 0.6; CV.el = Math.max(-89.5, Math.min(89.5, CV.el + dy * 0.5)); VCD.x = e.clientX; VCD.y = e.clientY; camApply(); if (S) S.ev.cube = 1; });
+$("#vc").addEventListener("pointerup", () => { if (VCD && !VCD.moved && VCD.v) { camTo(VIEWS[VCD.v]); if (S) { S.ev.cube = 1; changed(true); } } else if (VCD?.moved && S) changed(true); VCD = null; });
+
+/* klavye */
+window.addEventListener("keydown", (e) => {
+  if (!S || !$("#home").classList.contains("hidden")) return;
+  if (e.target.closest?.("input")) { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key, mod = e.ctrlKey || e.metaKey, step = (SNAP || 1) * (e.shiftKey ? 10 : 1);
+  if (mod && (k === "z" || k === "Z") && !e.shiftKey) { e.preventDefault(); undo(); }
+  else if (mod && (k === "y" || k === "Y" || ((k === "z" || k === "Z") && e.shiftKey))) { e.preventDefault(); redo(); }
+  else if (mod && (k === "d" || k === "D")) { e.preventDefault(); dupSel(); }
+  else if (mod && (k === "g" || k === "G")) { e.preventDefault(); e.shiftKey ? ungroupSel() : groupSel(); }
+  else if (k === "Enter" && FEAT) { e.preventDefault(); featOk(); }
+  else if (k === "Delete" || k === "Backspace") { e.preventDefault(); delSel(); }
+  else if (k === "Escape") { if ($(".ov")) closeOv(); else if (MENU) closeMenu(); else if (FEAT) featCancel(); else { SEL.clear(); changed(true); } }
+  else if (k === "ArrowLeft") { e.preventDefault(); moveSel(-step, 0, 0); }
+  else if (k === "ArrowRight") { e.preventDefault(); moveSel(step, 0, 0); }
+  else if (k === "ArrowUp") { e.preventDefault(); moveSel(0, step, 0); }
+  else if (k === "ArrowDown") { e.preventDefault(); moveSel(0, -step, 0); }
+  else if (k === "PageUp") { e.preventDefault(); moveSel(0, 0, step); }
+  else if (k === "PageDown") { e.preventDefault(); moveSel(0, 0, -step); }
+  else if (k === "f" || k === "F") fitView(selItems());
+  else if (k === "?") help();
+});
+
+/* ───────── komut şeridi ───────── */
+let RTAB = "feat";
+const RIB_OF = { feat: ["sh-", "t-solid", "t-hole", "t-group", "t-ungroup"], edit: ["t-sel", "t-move", "t-rot", "t-scale", "t-dup", "t-pat", "t-cpat", "t-mir", "t-align", "t-lock", "t-del"], eval: ["t-meas", "t-check", "t-sec", "t-stl2"] };
+const tabOf = (id) => Object.keys(RIB_OF).find((t) => RIB_OF[t].some((p) => id.startsWith(p)));
+function renderTools() {
+  const n = SEL.size, it = selItems(), g = it.some((o) => o.k === "grp"), hole = it.length && it.every((o) => o.hole), lk = it.length && it.every((o) => o.lock);
+  const T = (id, ico, t, dis, on) => `<button class="tl ${on ? "on" : ""}" id="${id}" title="${t}" ${dis ? "disabled" : ""}>${ic(ico)}</button>`;
+  const B = (id, ico, l, t, dis, on) => `<button class="rb ${on ? "on" : ""}" id="${id}" title="${t}" ${dis ? "disabled" : ""}>${ic(ico)}<span class="rl">${l}</span></button>`;
+  const G = (label, body) => `<div class="rgrp">${body}<small>${label}</small></div>`;
+  const doc = !S ? "" : S.kind === "lesson" ? `${S.no}.${S.pj} · ${esc(PJ().t)}` : S.kind === "own" ? `Bağımsız Proje · ${esc(S.name || "")}` : esc(S.name || "");
+  $("#crow").innerHTML = `<div class="qa">${T("t-undo", "undo", "Geri al (Ctrl+Z)", !HIST.length)}${T("t-redo", "redo", "İleri al (Ctrl+Y)", !FUT.length)}</div>`
+    + [["feat", "Unsurlar"], ["edit", "Düzenle"], ["eval", "Değerlendir"]].map(([k, l]) => `<button class="ctab ${RTAB === k ? "on" : ""}" id="ct-${k}">${l}</button>`).join("")
+    + `<span class="sp"></span><span class="doc">${doc}</span><button class="hlpb" id="t-help" title="Kısayollar">?</button><button class="stlb" id="t-stl" title="STL olarak indir">${ic("down")}STL İndir</button>`;
+  let r = "";
+  if (RTAB === "feat") {
+    r = G("ŞEKİLLER", Object.entries(SH).map(([k, d]) => `<button class="rb" id="sh-${k}" data-k="${k}" title="${d.n}: dokun ya da çalışma alanına sürükle"><svg class="sha" viewBox="0 0 40 34">${SHAPE_ART[k](d.c)}</svg><span class="rl">${d.n}</span></button>`).join(""))
+      + G("KATI / BOŞLUK", B("t-solid", "solid", "Katı", "Seçili parçayı katı yap", !n, n && !hole) + B("t-hole", "hole", "Boşluk", "Seçili parçayı boşluk yap: gruplayınca oyar", !n, hole))
+      + G("BİRLEŞTİR", B("t-group", "group", "Grupla", "Grupla (Ctrl+G): Boşluklar delik açar", n < 2) + B("t-ungroup", "ungroup", "Ayır", "Grubu ayır (Ctrl+Shift+G)", !g));
+  } else if (RTAB === "edit") {
+    r = G("SEÇ VE DÖNÜŞTÜR", B("t-sel", "sel", "Çoklu seç", "Dokunduğun parçalar seçime eklenir", 0, MODE === "sel") + B("t-move", "move", "Taşı", "Parçayı sürükleyerek taşı", 0, MODE === "move") + B("t-rot", "rot", "Döndür", "Sağa-sola sürükle: Z ekseninde 15° adımla", 0, MODE === "rot") + B("t-scale", "scale", "Ölçekle", "Yukarı-aşağı sürükle", 0, MODE === "scale"))
+      + G("ÇOĞALT", B("t-dup", "dup", "Çoğalt", "Çoğalt (Ctrl+D)", !n) + B("t-pat", "pat", "Doğrusal Dizi", "Aralıkla sıra sıra çoğalt", !n, FEAT?.type === "pat") + B("t-cpat", "cpat", "Dairesel Dizi", "Merkez çevresinde çoğalt", !n, FEAT?.type === "cpat") + B("t-mir", "mir", "Ayna", "Düzleme göre simetrik kopya", !n, FEAT?.type === "mir"))
+      + G("YERLEŞTİR", B("t-align", "align", "Hizala", "Seçili parçaları ortala ya da kenarlarını hizala", n < 2, FEAT?.type === "align") + B("t-lock", lk ? "lock" : "unlock", lk ? "Kilidi aç" : "Kilitle", "Kilitli parça taşınmaz, silinmez", !n, lk) + B("t-del", "del", "Sil", "Sil (Delete)", !n));
+  } else {
+    r = G("ÖLÇ VE KONTROL ET", B("t-meas", "meas", "Ölç", "İki parçanın arasını ölç", 0, FEAT?.type === "meas") + B("t-check", "chk2", "Baskı Kontrolü", "Plakaya sığma, havada parça, ince duvar, kütle", 0, FEAT?.type === "check") + B("t-sec", "sec", "Kesit", "Tasarımı ortadan keserek içine bak", 0, !!SECT))
+      + G("DIŞA AKTAR", B("t-stl2", "down", "STL İndir", "3B yazıcı için STL dosyası"));
+  }
+  $("#ribbon").innerHTML = r;
+  renderHud(); applyCues();
+}
+/* üstte görünüm çubuğu (heads-up) */
+let MENU = null;
+function renderHud() {
+  const T = (id, ico, t, on, dd) => `<button class="tl ${on ? "on" : ""} ${dd ? "dd" : ""}" id="${id}" title="${t}">${ic(ico)}</button>`;
+  $("#hud").innerHTML = T("c-fit", "fit", "Sığdır (F)") + T("h-sec", "sec", "Kesit görünümü", !!SECT, 1) + '<span class="sep"></span>' + T("h-view", "iso", "Görünüm yönü", 0, 1) + T("h-disp", "disp", "Görüntü biçimi", 0, 1) + '<span class="sep"></span>' + T("c-grid", "grid", "Izgarayı aç/kapat", GRID) + T("c-full", "full", "Tam ekran");
+}
+function closeMenu() { MENU?.remove(); MENU = null; }
+function openMenu(btn, items) {
+  closeMenu(); const st = $("#stage").getBoundingClientRect(), r = btn.getBoundingClientRect();
+  const d = document.createElement("div"); d.className = "hmenu"; d.innerHTML = items.map(([id, ico, l, on]) => `<button id="${id}" class="${on ? "on" : ""}">${ic(ico)}${l}</button>`).join("");
+  d.style.left = `${Math.max(4, r.left - st.left)}px`; d.style.top = `${r.bottom - st.top + 4}px`; $("#stage").appendChild(d); MENU = d;
+}
+function setSect(v) { SECT = v; if (SECT && S) S.ev.sec = 1; matsApply(); renderTools(); if (S) changed(true); }
+function renderStatus() {
+  const el = $("#status"); if (!el) return;
+  const it = selItems(); let s = "Seçili parça yok";
+  if (it.length === 1) { const o = it[0], b = bbItem(o); s = `<b>${esc(o.name)}</b> · ${o.k === "grp" ? `${leavesOf(o).length} parçalı grup` : SH[o.k].n}${o.hole ? " · Boşluk" : ""} · ${fmt(b.M[0] - b.m[0])} × ${fmt(b.M[1] - b.m[1])} × ${fmt(b.M[2] - b.m[2])} mm`; }
+  else if (it.length) s = `<b>${it.length} parça seçili</b>`;
+  const hint = FEAT ? `${FEAT_T[FEAT.type][0]}: ayarları yapıp ✓ Tamam'a basalım.` : { sel: "Çoklu seç: dokunduğun parçalar seçime eklenir.", move: "Sol tuş: seç ve taşı · Sağ tuş: çevir · Tekerlek: yakınlaş", rot: "Döndür: parçayı sağa-sola sürükle (15°).", scale: "Ölçekle: parçayı yukarı-aşağı sürükle." }[MODE];
+  el.innerHTML = `<span class="st-sel">${s}</span><span class="st-hint">${hint}</span><button id="t-snap" title="Izgara adımı">Izgara: ${SNAP ? fmt(SNAP) + " mm" : "serbest"}</button><span class="st-u">Birim: mm</span>`;
+}
+
+/* şekli şeritten çalışma alanına sürükle-bırak ya da dokun */
+let SD = null;
+$("#ribbon").addEventListener("pointerdown", (e) => { const b = e.target.closest(".rb[data-k]"); if (!b) return; SD = { k: b.dataset.k, x: e.clientX, y: e.clientY, moved: false }; });
+window.addEventListener("pointermove", (e) => { if (!SD) return; if (!SD.moved && Math.hypot(e.clientX - SD.x, e.clientY - SD.y) > 8) SD.moved = true; });
+window.addEventListener("pointerup", (e) => {
+  if (!SD) return; const s = SD; SD = null; if (!S) return;
+  if (!s.moved) { addShape(s.k); return; }
+  const r = cv.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+  const p = planeHit(e, 0); addShape(s.k, p ? p.x : 0, p ? p.y : 0);
+});
+const VIEW_ITEMS = [["v-front", "plane", "Ön"], ["v-back", "plane", "Arka"], ["v-left", "plane", "Sol"], ["v-right", "plane", "Sağ"], ["v-top", "plane", "Üst"], ["v-bottom", "plane", "Alt"], ["v-iso", "iso", "İzometrik"], ["v-home", "home", "Ana açı"]];
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) { if (MENU && !e.target.closest(".hmenu")) closeMenu(); return; }
+  const id = b.id;
+  if (MENU && !b.closest(".hmenu") && id !== "h-view" && id !== "h-disp" && id !== "h-sec") closeMenu();
+  if (id === "t-undo") undo(); else if (id === "t-redo") redo();
+  else if (id.startsWith("ct-")) { RTAB = id.slice(3); renderTools(); }
+  else if (id === "t-sel") { MODE = MODE === "sel" ? "move" : "sel"; renderTools(); renderStatus(); } else if (id === "t-move") { MODE = "move"; renderTools(); renderStatus(); }
+  else if (id === "t-rot") { MODE = "rot"; renderTools(); renderStatus(); } else if (id === "t-scale") { MODE = "scale"; renderTools(); renderStatus(); }
+  else if (id === "t-dup") dupSel(); else if (id === "t-del") delSel();
+  else if (id === "t-group" || id === "p-group") groupSel(); else if (id === "t-ungroup" || id === "p-ungroup") ungroupSel();
+  else if (id === "t-solid" || id === "t-hole") setMode(id === "t-hole");
+  else if (id === "t-lock" || id === "p-lock") { const it = selItems(); if (!it.length) return; snap(); const v = !it.every((o) => o.lock); it.forEach((o) => { o.lock = v; }); changed(); }
+  else if (id === "t-pat" || id === "t-cpat" || id === "t-mir" || id === "t-align" || id === "t-meas" || id === "t-check") { const t = id.slice(2); FEAT?.type === t ? featCancel() : featOpen(t); }
+  else if (id === "t-sec") setSect(SECT ? 0 : 1);
+  else if (id === "h-sec") { if (MENU) return closeMenu(); openMenu(b, [["s-0", "x", "Kesit kapalı", !SECT], ["s-1", "sec", "Ön düzlemden kes", SECT === 1], ["s-2", "sec", "Sağ düzlemden kes", SECT === 2]]); }
+  else if (/^s-\d$/.test(id)) { closeMenu(); setSect(Number(id[2])); }
+  else if (id === "h-view") { if (MENU) return closeMenu(); openMenu(b, VIEW_ITEMS.map((x) => [...x, 0])); }
+  else if (id.startsWith("v-")) { closeMenu(); const v = id.slice(2); camTo(v === "home" ? { ...VIEWS.home, t: [0, 0, 0], dist: 340 } : VIEWS[v]); if (S) S.ev.cube = 1; if (S) changed(true); }
+  else if (id === "h-disp") { if (MENU) return closeMenu(); openMenu(b, [["d-edges", "disp", "Kenarlı gölgeli", DISP === "edges"], ["d-shaded", "disp", "Gölgeli", DISP === "shaded"], ["d-wire", "iso", "Tel kafes", DISP === "wire"]]); }
+  else if (id.startsWith("d-")) { closeMenu(); DISP = id.slice(2); matsApply(); if (S) sync(); }
+  else if (id === "t-snap") { SNAP = SNAPS[(SNAPS.indexOf(SNAP) + 1) % SNAPS.length]; renderStatus(); }
+  else if (id === "c-home") camTo({ ...VIEWS.home, t: [0, 0, 0], dist: 340 });
+  else if (id === "c-fit") fitView();
+  else if (id === "c-grid") { GRID = !GRID; buildEnv(); renderHud(); need(); }
+  else if (id === "c-full") { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(() => say("info", "Tam ekran bu pencerede açılamadı.")); }
+  else if (b.dataset.tab) { TAB = b.dataset.tab; if (TAB === "l" && S) { S.ev.tree = 1; } renderPanel(); }
+  else if (id === "t-help" || id === "b-help") help();
+  else if (id === "b-save") { persist(); toast("Kaydedildi"); }
+  else if (id === "b-new") confirmNew();
+  else if (id === "t-stl" || id === "t-stl2") exportStl();
+  else if (id === "b-back") { persist(); showHome(); }
+  else if (b.dataset.l) openLesson(b.dataset.l);
+  else if (b.dataset.own) openOwn(Number(b.dataset.own));
+  else if (id === "h-free") openFree(null);
+  else if (id === "h-cont") resume();
+  else if (id === "h-exit") post({ type: "cj:exit" });
+  else if (id === "ov-x") closeOv();
+  else if (id === "ov-yes") { closeOv(); openFree(null); }
+  else if (id === "pop-x") $("#pop")?.remove();
+  else if (id === "k-chk") checkStep();
+  else if (id === "k-go") nextStep();
+  else if (id === "k-prev") prevStep();
+  else if (id === "k-home") showHome();
+  else if (id === "k-next") openNextProject();
+  else if (id === "p-ok" || id === "cc-ok") { if (FEAT) featOk(); else { SEL.clear(); changed(true); } }
+  else if (id === "p-cancel" || id === "cc-no") { if (FEAT) featCancel(); else { SEL.clear(); changed(true); } }
+  else if (b.dataset.al) alignSel(b.dataset.al);
+  else if (b.dataset.mir) { FEAT.v.ax = b.dataset.mir; featApply(); changed(true); }
+  else if (b.dataset.tw) { OPEN.has(b.dataset.tw) ? OPEN.delete(b.dataset.tw) : OPEN.add(b.dataset.tw); renderPanel(); }
+  else if (b.dataset.lay) layerClick(b.dataset.lay, e);
+  else if (b.dataset.mode) setMode(b.dataset.mode === "hole");
+  else if (b.dataset.col) { const it = selItems(); if (locked(it)) return lockMsg(); snap(); it.forEach((o) => setColor(o, b.dataset.col)); changed(); }
+  else if (b.dataset.r90) { const it = selItems(); if (it.length !== 1 || locked(it)) return; snap(); const o = it[0], ax = b.dataset.r90; if (o.k === "grp" || ax === "z") { const bb = bbItem(o); rotIt(o, 90, [(bb.m[0] + bb.M[0]) / 2, (bb.m[1] + bb.M[1]) / 2, 0]); } else o["r" + ax] = nrm((o["r" + ax] || 0) + 90); changed(); }
+});
+function setMode(hole) { const it = selItems(); if (!it.length) return say("info", "Önce bir parça seçelim."); if (locked(it)) return lockMsg(); snap(); it.forEach((o) => { o.hole = hole; }); changed(); }
+
+/* ───────── yan panel: Unsur Ağacı ve Özellikler ───────── */
+const OPEN = new Set();
+function layerClick(id, e) {
+  if (FEAT && ["pat", "cpat", "mir"].includes(FEAT.type)) return;
+  if (e.shiftKey || e.ctrlKey || e.metaKey || MODE === "sel" || FEAT) { SEL.has(id) ? SEL.delete(id) : SEL.add(id); }
+  else { SEL = new Set([id]); }
+  S.ev.layer = 1;
+  changed(true);
+}
+const dotHtml = (it, cls = "dot") => `<span class="${cls} ${it.hole ? "hole" : ""}" style="background:${colOf(it)}"></span>`;
+function treeItem(it, top) {
+  const isG = it.k === "grp", open = OPEN.has(it.id), sel = top && SEL.has(it.id);
+  const ico = isG ? ic("folder", "ti") : `<svg class="ti" viewBox="0 0 40 34">${SHAPE_ART[it.k](it.hole ? "#6f7c92" : it.c)}</svg>`;
+  const tag = isG ? `<small>${leavesOf(it).length} parça</small>` : it.hole ? "<small>Boşluk</small>" : "";
+  const tw = isG ? `<button class="tw" data-tw="${it.id}" aria-label="Aç/kapat">${open ? "▾" : "▸"}</button>` : `<span class="tw"></span>`;
+  const row = top ? `<div style="display:flex;align-items:center">${tw}<button class="tn ${sel ? "on" : ""}" data-lay="${it.id}">${ico}<span class="ln">${esc(it.name)}</span>${tag}${it.lock ? ic("lock") : ""}</button></div>`
+    : `<div style="display:flex;align-items:center">${tw}<span class="tn ref">${ico}<span class="ln">${esc(it.name)}</span>${tag}</span></div>`;
+  return `<li>${row}${isG && open ? `<ul>${it.kids.map((k) => treeItem(k, false)).join("")}</ul>` : ""}</li>`;
+}
+function renderPanel(live) {
+  $("#lcount").textContent = S ? S.objs.length : 0;
+  document.querySelectorAll(".stab").forEach((t) => t.classList.toggle("on", t.dataset.tab === TAB));
+  const pane = $("#pane"); if (!S) { pane.innerHTML = ""; return; }
+  $("#cc").classList.toggle("hidden", !FEAT);
+  if (FEAT) { if (live && document.activeElement?.closest?.("#pane")) return; TAB = "p"; document.querySelectorAll(".stab").forEach((t) => t.classList.toggle("on", t.dataset.tab === "p")); pane.innerHTML = featHtml(); applyCues(); return; }
+  if (TAB === "l") {
+    const root = S.kind === "lesson" ? PJ().t : S.kind === "own" ? S.name || "Bağımsız Proje" : S.name || "Tasarım";
+    pane.innerHTML = `<ul class="tree"><li><span class="tn root">${ic("folder", "ti")}<span class="ln">${esc(root)}</span></span></li>
+      <li><span class="tn ref">${ic("plane", "ti")}<span class="ln">Ön Düzlem</span></span></li><li><span class="tn ref">${ic("plane", "ti")}<span class="ln">Üst Düzlem</span></span></li><li><span class="tn ref">${ic("plane", "ti")}<span class="ln">Sağ Düzlem</span></span></li><li><span class="tn ref">${ic("origin", "ti")}<span class="ln">Başlangıç noktası</span></span></li>
+      ${S.objs.map((it) => treeItem(it, true)).join("")}</ul>${S.objs.length ? "" : `<p class="ptxt">Henüz parça yok. <b>Unsurlar</b> sekmesinden bir şekle dokunalım.</p>`}`;
+    applyCues(); return;
+  }
+  const it = selItems();
+  if (!it.length) { pane.innerHTML = `<div class="pmh">${ic("sel")}<b>Özellikler</b></div><p class="ptxt">Bir parçaya dokunalım ya da <b>Unsur Ağacı</b>'ndan seçelim. Ölçü, konum, açı, renk ve Katı / Boşluk ayarı burada açılır.</p><p class="ptxt">Sağ tuşla sürükle: çevir · Tekerlek: yakınlaş · Shift + sağ tuş: kaydır</p>`; applyCues(); return; }
+  if (live && document.activeElement?.closest?.("#pane")) { updateNums(); return; }
+  const one = it.length === 1 ? it[0] : null, lk = it.every((o) => o.lock), hole = it.every((o) => o.hole), col = colOf(it[0]);
+  let h = `<div class="pmh">${one ? dotHtml(one) : '<span class="dot" style="background:#ff8a2a"></span>'}<b>${one ? esc(one.name) : `${it.length} parça seçili`}</b><button class="lockb ${lk ? "on" : ""}" id="p-lock" title="${lk ? "Kilidi aç" : "Kilitle"}">${ic(lk ? "lock" : "unlock")}</button><button class="okx ok" id="p-ok" title="Tamam: seçimi bırak">${ic("check")}</button></div>`;
+  if (lk) h += `<p class="locknote">Kilitli: taşınamaz, silinemez, ölçüsü değişmez.</p>`;
+  h += `<fieldset ${lk ? "disabled" : ""}>`;
+  h += `<div class="sect"><p>TÜR</p><div><div class="seg" id="p-mode"><button data-mode="solid" class="${!hole ? "on" : ""}"><span class="sq" style="background:${hole ? "#888" : col}"></span>Katı</button><button data-mode="hole" class="${hole ? "on" : ""}">${ic("hole")}Boşluk</button></div></div></div>`;
+  h += `<div class="sect"><p>RENK</p><div><div class="cols" id="p-cols">${PALETTE.map((c) => `<button class="col ${!hole && col.toLowerCase() === c ? "on" : ""}" data-col="${c}" style="background:${c}" title="${c}"></button>`).join("")}<label class="col rb2" title="Başka renk"><input type="color" id="p-pick" value="${col}"></label></div></div></div>`;
+  const b = one && one.k !== "grp" ? { w: one.w, d: one.d, h: one.h } : (() => { const x = selBox(it); return { w: x.M[0] - x.m[0], d: x.M[1] - x.m[1], h: x.M[2] - x.m[2] }; })();
+  const D = (ax, l) => `<div class="dim"><span>${l}</span><div class="num"><input type="number" step="0.5" min="0.5" max="400" data-dim="${ax}" value="${r1(b[ax])}" ${!one ? "disabled" : ""}><small>mm</small></div><input type="range" min="1" max="200" step="1" data-dimr="${ax}" value="${Math.min(200, b[ax])}" ${!one ? "disabled" : ""}></div>`;
+  h += `<div class="sect"><p>ÖLÇÜLER</p><div id="p-size">${D("w", "Genişlik")}${D("d", "Derinlik")}${D("h", "Yükseklik")}${one?.k === "ngon" ? `<div class="frow">Kenar sayısı<span class="num"><input type="number" min="3" max="12" step="1" data-n="1" value="${one.n || 6}"></span></div>` : ""}</div></div>`;
+  if (one) {
+    const bb = bbItem(one), cx = one.k === "grp" ? (bb.m[0] + bb.M[0]) / 2 : one.x, cy = one.k === "grp" ? (bb.m[1] + bb.M[1]) / 2 : one.y, cz = bb.m[2];
+    const P = (ax, l, v) => `<label><i class="ax-${ax}">${l}</i><span class="num"><input type="number" step="0.5" data-pos="${ax}" value="${r1(v)}"></span></label>`;
+    h += `<div class="sect"><p>KONUM (mm)</p><div><div class="pos" id="p-pos">${P("x", "X", cx)}${P("y", "Y", cy)}${P("z", "Z", cz)}</div></div></div>`;
+    const A = (ax) => `<label><i class="ax-${ax}">${ax.toUpperCase()} açısı</i><span class="num"><input type="number" step="15" data-rot="${ax}" value="${r1(one["r" + ax] || 0)}" ${one.k === "grp" && ax !== "z" ? "disabled" : ""}><small>°</small></span></label>`;
+    h += `<div class="sect"><p>AÇI</p><div><div class="pos" id="p-rot">${A("x")}${A("y")}${A("z")}</div><div class="qrow" style="margin-top:6px"><button class="pbtn" data-r90="${one.k === "grp" ? "z" : "x"}">${ic("rot")}${one.k === "grp" ? "Z" : "X"} +90°</button><button class="pbtn" data-r90="z">${ic("rot")}Z +90°</button></div></div></div>`;
+  }
+  h += `</fieldset>`;
+  if (it.length >= 2) h += `<button class="pbtn prim" id="p-group">${ic("group")}Grupla (Ctrl+G)</button>`;
+  if (one?.k === "grp") h += `<button class="pbtn" id="p-ungroup" ${lk ? "disabled" : ""}>${ic("ungroup")}Ayır (Ctrl+Shift+G)</button>`;
+  pane.innerHTML = h; applyCues();
+}
+function featHtml() {
+  const f = FEAT, [title, ico] = FEAT_T[f.type], v = f.v, it = selItems();
+  const N = (k, l, unit, step = 1, extra = "") => `<div class="frow">${l}<span class="num"><input type="number" step="${step}" data-fv="${k}" value="${v[k]}" ${extra}>${unit ? `<small>${unit}</small>` : ""}</span></div>`;
+  let h = `<div class="pmh">${ic(ico)}<b>${title}</b><button class="okx ok" id="p-ok" title="Tamam (Enter)">${ic("check")}</button><button class="okx no" id="p-cancel" title="İptal (Esc)">${ic("x")}</button></div>`;
+  const src = `<div class="sect"><p>SEÇİLİ PARÇA</p><div><p class="fdesc">${f.sel.map((id) => esc(byId(id)?.name ?? "")).join(", ")}</p></div></div>`;
+  if (f.type === "pat") h += src + `<div class="sect"><p>DİZİ</p><div>${N("n", "Adet", "", 1, 'min="2" max="24"')}${N("dx", "Aralık X", "mm", 0.5)}${N("dy", "Aralık Y", "mm", 0.5)}${N("dz", "Aralık Z", "mm", 0.5)}<p class="fdesc">İlk parça dahil toplam adet. Aralık, iki kopyanın ortaları arasındaki uzaklıktır.</p></div></div>`;
+  else if (f.type === "cpat") h += src + `<div class="sect"><p>DAİRESEL DİZİ</p><div>${N("n", "Adet", "", 1, 'min="2" max="24"')}${N("ang", "Toplam açı", "°", 15)}${N("cx", "Merkez X", "mm", 0.5)}${N("cy", "Merkez Y", "mm", 0.5)}<p class="fdesc">360° ve 6 adet: kopyalar 360 ÷ 6 = 60° arayla dizilir.</p></div></div>`;
+  else if (f.type === "mir") h += src + `<div class="sect"><p>AYNA DÜZLEMİ</p><div><div class="seg"><button data-mir="x" class="${v.ax === "x" ? "on" : ""}">Sağ düzlem (X)</button><button data-mir="y" class="${v.ax === "y" ? "on" : ""}">Ön düzlem (Y)</button></div><p class="fdesc">Sağ düzlem: X = 3 olan parçanın kopyası X = −3'e gelir. Ön düzlem: Y işaret değiştirir.</p></div></div>`;
+  else if (f.type === "align") {
+    const A = (k, l, i) => `<button data-al="${k}" ${it.length < 2 ? "disabled" : ""}>${ic(i)}${l}</button>`;
+    h += `<div class="sect"><p>HİZALA</p><div><p class="fdesc">${it.length < 2 ? "En az iki parça seçelim (dokunarak seçime eklenir)." : `${it.length} parça seçili.`}</p><div class="agrid">${A("cx", "X ortala", "align")}${A("cy", "Y ortala", "align")}${A("z", "Alt hizası", "down2")}${A("l", "Sol kenar", "left")}${A("r", "Sağ kenar", "arrow")}${A("f", "Ön kenar", "down2")}</div></div></div>`;
+  } else if (f.type === "meas") {
+    if (it.length === 2) {
+      const [a, b] = it.map(bbItem), ca = [0, 1, 2].map((i) => (a.m[i] + a.M[i]) / 2), cb = [0, 1, 2].map((i) => (b.m[i] + b.M[i]) / 2), d = V.len(V.sub(ca, cb));
+      const gap = (i) => Math.max(0, Math.max(a.m[i], b.m[i]) - Math.min(a.M[i], b.M[i]));
+      const sz = (x, i) => x.M[i] - x.m[i];
+      h += `<div class="sect"><p>ÖLÇÜM</p><div><div class="mtab"><span>Merkezler arası</span><span>${fmt(d)} mm</span><span class="ax-x">ΔX</span><span>${fmt(Math.abs(ca[0] - cb[0]))} mm</span><span class="ax-y">ΔY</span><span>${fmt(Math.abs(ca[1] - cb[1]))} mm</span><span class="ax-z">ΔZ</span><span>${fmt(Math.abs(ca[2] - cb[2]))} mm</span><span>Boşluk X / Y / Z</span><span>${fmt(gap(0))} / ${fmt(gap(1))} / ${fmt(gap(2))}</span><span>Genişlik farkı</span><span>${fmt(Math.abs(sz(a, 0) - sz(b, 0)))} mm</span></div><p class="fdesc">Genişlik farkı, iç içe geçen parçalarda ölçü payını gösterir.</p></div></div>`;
+      if (!S.ev.meas) { S.ev.meas = 1; setTimeout(() => S && changed(true), 0); }
+    } else h += `<div class="sect"><p>ÖLÇÜM</p><div><p class="fdesc">Ölçmek istediğimiz iki parçaya sırayla dokunalım. (${it.length} / 2 seçili)</p></div></div>`;
+  } else if (f.type === "check") {
+    const R0 = printReport(), g = R0.vol * 1.24;
+    h += `<div class="sect"><p>SONUÇLAR</p><div><ul class="chk">${R0.out.map(([k, t]) => `<li class="${k}"><i>${k === "ok" ? "✓" : k === "bad" ? "✕" : "!"}</i><span>${t}</span></li>`).join("")}</ul></div></div>
+      <div class="sect"><p>HACİM VE KÜTLE (PLA)</p><div><div class="mtab"><span>Hacim</span><span>${fmt(R0.vol)} cm³</span><span>Kütle (dolu)</span><span>${fmt(g)} g</span><span>%20 doluluk</span><span>≈ ${fmt(g * 0.4)} g</span><span>Baskı süresi</span><span>≈ ${Math.max(5, Math.round(g * 0.4 * 3 + 4))} dk</span></div><p class="fdesc">PLA 1,24 g/cm³. Yazıcı içi %20 doldurunca kütle yaklaşık %40'a iner.</p></div></div>`;
+  }
+  return h;
+}
+function updateNums() {
+  const one = selItems().length === 1 ? selItems()[0] : null; if (!one) return;
+  const b = one.k !== "grp" ? one : null, bb = bbItem(one);
+  for (const inp of document.querySelectorAll("[data-dim]")) if (inp !== document.activeElement) inp.value = r1(b ? b[inp.dataset.dim] : bb.M[{ w: 0, d: 1, h: 2 }[inp.dataset.dim]] - bb.m[{ w: 0, d: 1, h: 2 }[inp.dataset.dim]]);
+  for (const inp of document.querySelectorAll("[data-dimr]")) inp.value = Math.min(200, b ? b[inp.dataset.dimr] : 0);
+  for (const inp of document.querySelectorAll("[data-pos]")) if (inp !== document.activeElement) { const ax = inp.dataset.pos; inp.value = r1(ax === "z" ? bb.m[2] : b ? b[ax] : (bb.m[ax === "x" ? 0 : 1] + bb.M[ax === "x" ? 0 : 1]) / 2); }
+  for (const inp of document.querySelectorAll("[data-rot]")) if (inp !== document.activeElement) inp.value = r1(one["r" + inp.dataset.rot] || 0);
+}
+let INP_SNAP = null;
+function numIn(e) {
+  const t = e.target, one = selItems().length === 1 ? selItems()[0] : null; if (!one) return;
+  if (one.lock) return;
+  const v = parseFloat(String(t.value).replace(",", ".")); if (!Number.isFinite(v)) return;
+  if (INP_SNAP !== t) { snap(); INP_SNAP = t; }
+  if (t.dataset.dim || t.dataset.dimr) { const ax = t.dataset.dim || t.dataset.dimr; setDim(one, ax, v); const o = document.querySelector(t.dataset.dim ? `[data-dimr="${ax}"]` : `[data-dim="${ax}"]`); if (o) o.value = t.dataset.dim ? Math.min(200, v) : v; }
+  else if (t.dataset.pos) { const bb = bbItem(one), ax = t.dataset.pos; const cur = ax === "z" ? bb.m[2] : one.k === "grp" ? (bb.m[ax === "x" ? 0 : 1] + bb.M[ax === "x" ? 0 : 1]) / 2 : one[ax]; shiftIt(one, ax === "x" ? r2(v - cur) : 0, ax === "y" ? r2(v - cur) : 0, ax === "z" ? r2(v - cur) : 0); }
+  else if (t.dataset.rot) { const ax = t.dataset.rot; if (one.k === "grp") { if (ax === "z") { const bb = bbItem(one); rotIt(one, v - (one.rz || 0), [(bb.m[0] + bb.M[0]) / 2, (bb.m[1] + bb.M[1]) / 2, 0]); one.rz = nrm(v); } } else one["r" + ax] = nrm(v); }
+  else if (t.dataset.n) { if (one.k === "ngon") one.n = Math.max(3, Math.min(12, Math.round(v))); }
+  sync(); clearTimeout(SAVE_T); SAVE_T = setTimeout(persist, 600); if (S.kind === "lesson") evalStep(); else if (S.kind === "own") postOwn();
+}
+$("#pane").addEventListener("input", (e) => {
+  if (e.target.id === "p-pick") { const it = selItems(); if (locked(it)) return; if (INP_SNAP !== e.target) { snap(); INP_SNAP = e.target; } it.forEach((o) => setColor(o, e.target.value)); sync(); if (S.kind === "lesson") evalStep(); return; }
+  if (e.target.dataset.fv && FEAT) { const v = parseFloat(String(e.target.value).replace(",", ".")); if (Number.isFinite(v)) { FEAT.v[e.target.dataset.fv] = v; featApply(); sync(); } return; }
+  if (e.target.matches("[data-dim],[data-dimr],[data-pos],[data-rot],[data-n]")) numIn(e);
+});
+$("#pane").addEventListener("change", (e) => { INP_SNAP = null; if (e.target.matches("[data-dim],[data-pos],[data-rot],[data-n],#p-pick")) changed(); });
+$("#pane").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) { e.target.blur(); if (FEAT && e.target.dataset.fv) featOk(); else changed(); } });
+
+/* ───────── dersler: 12 ders × 6 proje; adım metni, denetimi ve "Şunu değiştir" hedef modelden çıkar ───────── */
+const CJD = window.CJ_DATA, LESSONS = CJD.CJ_LESSONS;
+const LES = () => LESSONS[S.no - 1];
+const PJ = () => LES().projects[S.pj - 1];
+const CMP = () => CJD.cjCompile(PJ());
+const KN = (k) => SH[k]?.n ?? k;
+const AXN = { w: "Genişlik", d: "Derinlik", h: "Yükseklik" };
+const fmtS = (v) => (v < 0 ? "−" : "") + fmt(Math.abs(v));
+/* adım planı: her adımda o ana kadar istenenler birikir (adım kilidi bunu kullanır) */
+function plan(c) {
+  if (c._plan) return c._plan;
+  const cur = {}, grps = [], locks = [], evs = [];
+  for (const o of c.start) cur[o.id] = new Set(["add", ...(o.hole ? ["hole"] : [])]);
+  const snapReq = () => ({ fields: Object.fromEntries(Object.entries(cur).map(([k, v]) => [k, new Set(v)])), grps: grps.map((g) => g.slice()), locks: locks.slice(), evs: evs.slice() });
+  const out = [], base = snapReq();
+  for (const st of c.steps) {
+    if (st.f) for (const id of st.ids) { cur[id] ??= new Set(); cur[id].add("add"); st.f.forEach((f) => cur[id].add(f)); }
+    if (st.kind === "grp") grps.push(st.ids);
+    if (st.kind === "lock") locks.push(st.ids[0]);
+    if (st.kind === "ev") evs.push(st.ev);
+    out.push(snapReq());
+  }
+  out.base = base;
+  return (c._plan = out);
+}
+/* açı denkliği (şeklin simetrisine göre) */
+function rotEq(t, o) {
+  const k = t.k; if (k === "sph") return true;
+  const m = (a, p) => ((((a || 0) % p) + p) % p), close = (a, b, p) => { const d = Math.abs(m(a, p) - m(b, p)); return Math.min(d, p - d) < 1; };
+  const pxy = ["cone", "pyr", "wedge"].includes(k) ? 360 : 180;
+  if (!close(t.rx, o.rx, pxy) || !close(t.ry, o.ry, pxy)) {
+    /* tam ters çevirme (X 180 + Y 180 = Z 180) */
+    if (!(close(t.rx + 180, o.rx, 360) && close(t.ry + 180, o.ry, 360) && close(t.rz + 180, o.rz, k === "box" ? 180 : 360))) return false;
+    return true;
+  }
+  const tilt = m(t.rx, 180) > 1e-6 || m(t.ry, 180) > 1e-6;
+  let pz = k === "box" ? 180 : k === "pyr" ? 90 : k === "ngon" ? 360 / (t.n || 6) : k === "wedge" ? 360 : 360;
+  if (["cyl", "cone", "tor"].includes(k)) { if (!tilt) return true; pz = k === "cone" ? 360 : 180; }
+  if (tilt && k === "box") pz = 180;
+  return close(t.rz, o.rz, pz);
+}
+const DEF_C = (k) => SH[k].c.toLowerCase();
+/* bir hedef parça ile sahnedeki yaprak arasındaki farklar (boşsa uyar) */
+function diffs(t, l, fs) {
+  const o = l.o, out = [];
+  if (!t.hole && l.hole) out.push(["hole", "Bu parça <b>Katı</b> olmalı."]);
+  if (t.hole && fs.has("hole") && !l.hole) out.push(["hole", "Bu parçayı <b>Boşluk</b> yapalım."]);
+  if (fs.has("dim") || (fs.has("add") && t.k === "ngon")) { if (t.k === "ngon" && (o.n || 6) !== (t.n || 6)) out.push(["dim", `Kenar sayısı <b>${t.n || 6}</b> olsun (şu an ${o.n || 6}).`]); }
+  if (fs.has("dim")) {
+    const q = Math.abs((((o.rz || 0) - (t.rz || 0)) % 180 + 180) % 180 - 90) < 1;
+    const sw = !fs.has("rot") && q && near(o.w, t.d, 0.2) && near(o.d, t.w, 0.2) && near(o.h, t.h, 0.2);
+    if (!sw) for (const ax of ["w", "d", "h"]) if (!near(o[ax], t[ax], 0.2)) out.push(["dim", `${AXN[ax]} <b>${fmt(t[ax])}</b> mm olsun (şu an ${fmt(o[ax])}).`]);
+  }
+  if (fs.has("rot") && !rotEq(t, o)) {
+    const bad = ["x", "y", "z"].filter((a) => Math.abs(nrm(t["r" + a]) - nrm(o["r" + a])) > 1).map((a) => `${a.toUpperCase()} açısı <b>${fmt(nrm(t["r" + a]))}°</b>`);
+    out.push(["rot", `${bad.join(", ")} olsun (şu an X ${fmt(nrm(o.rx))}°, Y ${fmt(nrm(o.ry))}°, Z ${fmt(nrm(o.rz))}°).`]);
+  }
+  if (fs.has("pos")) {
+    const bad = ["x", "y", "z"].filter((a) => !near(o[a], t[a], 0.6));
+    if (bad.length) out.push(["pos", `Konum ${bad.map((a) => `${a.toUpperCase()} = <b>${fmtS(t[a])}</b>`).join(", ")} olsun (şu an ${bad.map((a) => `${a.toUpperCase()} ${fmtS(o[a])}`).join(", ")}).`]);
+  }
+  if (fs.has("col") && !t.hole && String(o.c).toLowerCase() === DEF_C(t.k)) out.push(["col", "Rengini değiştirelim: <b>RENK</b> dairelerinden birine dokunalım."]);
+  return out;
+}
+const kindOk = (t, l) => l.o.k === t.k;
+/* hedef parçaları sahnedeki yapraklara eşle (her parça bir yaprağa) */
+function assign(c, R, pref) {
+  const ids = Object.keys(R.fields), leaves = allLeaves();
+  const cand = {};
+  for (const id of ids) { const t = c.parts[id], fs = R.fields[id]; cand[id] = leaves.filter((l) => kindOk(t, l) && !diffs(t, l, fs).length); if (!cand[id].length) return null; }
+  ids.sort((a, b) => cand[a].length - cand[b].length);
+  if (pref) for (const id of ids) { const p = pref[id]; if (p) cand[id].sort((a, b) => (b.o === p.o) - (a.o === p.o)); }
+  const map = {}, used = new Set(); let budget = 20000;
+  const fin = () => R.grps.every((g) => { const tops = g.map((id) => map[id]?.top); return tops[0] && tops[0].k === "grp" && tops.every((x) => x === tops[0]); }) && R.locks.every((id) => map[id]?.top.lock);
+  const rec = (k) => {
+    if (--budget < 0) return false;
+    if (k === ids.length) return fin();
+    for (const l of cand[ids[k]]) { if (used.has(l.o)) continue; used.add(l.o); map[ids[k]] = l; if (rec(k + 1)) return true; used.delete(l.o); delete map[ids[k]]; }
+    return false;
+  };
+  return rec(0) ? map : null;
+}
+const stepOk = (i) => { const c = CMP(), R = plan(c)[i]; return R.evs.every((e) => S.ev[e]) && !!assign(c, R); };
+/* adım metni (biz dili) */
+function stepText(c, st) {
+  const P = (id) => c.parts[id], nm = (id) => esc(P(id).nm), dims = (t) => `Genişlik <b>${fmt(t.w)}</b>, Derinlik <b>${fmt(t.d)}</b>, Yükseklik <b>${fmt(t.h)}</b> mm`;
+  const posT = (t) => `X <b>${fmtS(t.x)}</b>, Y <b>${fmtS(t.y)}</b>, Z <b>${fmtS(t.z)}</b>`;
+  const rotT = (t) => ["x", "y", "z"].filter((a) => nrm(t["r" + a])).map((a) => `${a.toUpperCase()} açısı <b>${fmt(nrm(t["r" + a]))}°</b>`).join(", ");
+  const tip = st.tip ? `<span class="tip">${st.tip}</span>` : "";
+  let t = "", d = "", cue = null;
+  if (st.kind === "set") {
+    const ids = st.ids, t0 = P(ids[0]), f = st.f, many = ids.length > 1, names = ids.map(nm).join(", ");
+    const parts = [];
+    if (f.includes("add")) { parts.push(`<b>Unsurlar</b> sekmesinde <b>${KN(t0.k)}</b> düğmesine dokunalım${many ? ` (${ids.length} tane)` : ""}.`); cue = `#sh-${t0.k}`; }
+    if (f.includes("hole")) { parts.push("Özellikler'de Tür: <b>Boşluk</b>'u seçelim."); cue ??= "#p-mode"; }
+    if (f.includes("dim")) { parts.push(`Ölçüler: ${dims(t0)}${t0.k === "ngon" ? `, Kenar sayısı <b>${t0.n || 6}</b>` : ""}.`); cue ??= "#p-size"; }
+    if (f.includes("rot") && rotT(t0)) { parts.push(`Açı: ${rotT(t0)}.`); cue ??= "#p-rot"; }
+    if (f.includes("pos")) { parts.push(many ? `Konum: ${ids.map((id) => `${nm(id)} ${posT(P(id))}`).join("; ")}.` : `Konum: ${posT(t0)}.`); cue ??= "#p-pos"; }
+    if (f.includes("col")) { parts.push("Özellikler'de <b>RENK</b> dairelerinden beğendiğimiz bir renge dokunalım."); cue ??= "#p-cols"; }
+    t = f.includes("add") ? `${ids.map((id) => { const n = nm(id), k = KN(P(id).k); return n.startsWith(k) ? n : `${n} (${k})`; }).join(", ")} ekleyelim` : f.includes("pos") && f.length === 1 ? `${names}: yerine taşıyalım` : f.includes("dim") && f.length === 1 ? `${names}: ölçüsünü değiştirelim` : f.includes("col") && f.length === 1 ? `${names}: renk seçelim` : f.includes("hole") && f.length === 1 ? `${names}: Boşluk yapalım` : f.includes("rot") && f.length === 1 ? `${names}: açısını ayarlayalım` : `${names}: ayarlayalım`;
+    d = parts.join(" ");
+  } else if (st.kind === "copy") {
+    const s = P(st.src), o = P(st.ids[0]);
+    t = `${nm(st.src)}: çoğaltalım`; cue = "#t-dup";
+    d = `${nm(st.src)} seçiliyken <b>Düzenle</b> sekmesinde <b>Çoğalt</b>'a (Ctrl+D) basalım. Kopyayı ${posT(o)} konumuna taşıyalım.${rotT(o) && rotT(o) !== rotT(s) ? ` Açı: ${rotT(o)}.` : ""}`;
+  } else if (st.kind === "pat") {
+    t = `Doğrusal Dizi: ${st.n} ${nm(st.src)}`; cue = "#t-pat";
+    d = `${nm(st.src)} seçiliyken <b>Düzenle</b> sekmesinde <b>Doğrusal Dizi</b>'ye dokunalım. Adet <b>${st.n}</b>, Aralık X <b>${fmtS(st.dx)}</b>, Y <b>${fmtS(st.dy)}</b>, Z <b>${fmtS(st.dz)}</b> mm yazıp <b>✓ Tamam</b>'a basalım.`;
+  } else if (st.kind === "cpat") {
+    t = `Dairesel Dizi: ${st.n} ${nm(st.src)}`; cue = "#t-cpat";
+    d = `${nm(st.src)} seçiliyken <b>Düzenle</b> sekmesinde <b>Dairesel Dizi</b>'ye dokunalım. Adet <b>${st.n}</b>, Toplam açı <b>360°</b>, Merkez X <b>0</b>, Y <b>0</b> olsun; <b>✓ Tamam</b>'a basalım. (Kopyalar ${fmt(360 / st.n)}° arayla dizilir.)`;
+  } else if (st.kind === "mir") {
+    t = `Ayna: ${nm(st.src)}`; cue = "#t-mir";
+    d = `${nm(st.src)} seçiliyken <b>Düzenle</b> sekmesinde <b>Ayna</b>'ya dokunalım. Düzlem: <b>${st.ax === "x" ? "Sağ düzlem (X)" : "Ön düzlem (Y)"}</b>; <b>✓ Tamam</b>'a basalım.`;
+  } else if (st.kind === "grp") {
+    const hole = st.ids.some((id) => P(id).hole), all = st.ids.length === c.order.length;
+    t = all ? "Bütün parçaları gruplayalım" : `${st.ids.map(nm).join(" ve ")}: gruplayalım`; cue = "#t-group";
+    d = `${all ? "Bütün parçaları" : "Bu parçaları"} birlikte seçelim (boş yerde sürükleyip kutuyla ya da <b>Shift</b> ile dokunarak). Sonra <b>Unsurlar</b> sekmesinde <b>Grupla</b>'ya (Ctrl+G) basalım.${hole ? " Boşluklar bulundukları yeri oyar." : ""}`;
+  } else if (st.kind === "lock") {
+    t = `${nm(st.ids[0])}: kilitleyelim`; cue = "#p-lock";
+    d = `${nm(st.ids[0])} seçiliyken Özellikler'deki <b>kilit</b> düğmesine dokunalım. Kilitli parça yanlışlıkla taşınmaz, silinmez.`;
+  } else if (st.kind === "ev") {
+    const E = {
+      cube: ["Görünüm küpüyle bakalım", "Sağ üstteki <b>görünüm küpünde</b> <b>ÖN</b> ya da <b>SAĞ</b> yüzüne dokunalım; kamera o yöne dönsün.", "#vc"],
+      layer: ["Unsur Ağacı'ndan seçelim", "Soldaki <b>Unsur Ağacı</b> sekmesini açıp listede bir parçaya dokunalım.", "#tab-l"],
+      stl: ["STL olarak indirelim", "Sağ üstteki turuncu <b>STL İndir</b> düğmesine basalım. Dosya 1 birim = 1 mm ölçekte iner.", "#t-stl"],
+      check: ["Baskı kontrolü yapalım", "<b>Değerlendir</b> sekmesinde <b>Baskı Kontrolü</b>'ne dokunalım ve sonuçları okuyalım.", "#t-check"],
+      sec: ["Kesit görünümüyle içine bakalım", "<b>Değerlendir</b> sekmesinde <b>Kesit</b>'e (ya da üstteki görünüm çubuğunda kesit düğmesine) dokunalım.", "#t-sec"],
+      meas: ["İki parçayı ölçelim", "<b>Değerlendir</b> sekmesinde <b>Ölç</b>'e dokunalım, sonra ölçülecek iki parçaya sırayla dokunalım.", "#t-meas"],
+      align: ["Hizala ile sıraya koyalım", "Parçaları birlikte seçelim, <b>Düzenle</b> sekmesinde <b>Hizala</b>'ya dokunup bir hizalama seçelim.", "#t-align"],
+    }[st.ev] ?? ["Devam edelim", "", null];
+    [t, d, cue] = E;
+  }
+  return { t, d: d + tip, cue };
+}
+const EV_WHY = {
+  cube: "Kamera henüz dönmedi. Sağ üstteki küpte <b>ÖN</b> yazan yüze dokunalım.",
+  layer: "Soldaki <b>Unsur Ağacı</b> sekmesine, sonra listede bir parçaya dokunalım.",
+  stl: "Dosya henüz inmedi. Sağ üstteki turuncu <b>STL İndir</b> düğmesine basalım.",
+  check: "<b>Değerlendir</b> sekmesinde <b>Baskı Kontrolü</b>'ne dokunalım.",
+  sec: "<b>Değerlendir</b> sekmesinde <b>Kesit</b>'e dokunalım.",
+  meas: "<b>Ölç</b> açıkken iki parçaya sırayla dokunalım.",
+  align: "En az iki parça seçip <b>Düzenle → Hizala</b> ile bir hizalama seçelim.",
+};
+/* neden olmadı: önceki adımın eşlemesine göre en yakın parça ve en çok 3 fark */
+function stepWhy(i) {
+  const c = CMP(), P = plan(c), st = c.steps[i], R = P[i];
+  const miss = R.evs.find((e) => !S.ev[e]); if (st.kind === "ev" && miss) return EV_WHY[miss] ?? "";
+  const prev = assign(c, i > 0 ? P[i - 1] : P.base) ?? {};
+  const usedP = new Set(Object.values(prev).map((l) => l.o)), msgs = [];
+  if (st.f) for (const id of st.ids) {
+    const t = c.parts[id], fs = R.fields[id];
+    let l = prev[id];
+    if (!l) {
+      const cs = allLeaves().filter((x) => kindOk(t, x) && !usedP.has(x.o));
+      if (!cs.length) { msgs.push(st.kind === "set" ? `Sahnede yeni bir <b>${KN(t.k)}</b> yok. <b>Unsurlar</b> sekmesinde <b>${KN(t.k)}</b> düğmesine dokunalım.` : `${esc(t.nm)} için yeni bir <b>${KN(t.k)}</b> gerekli. ${st.kind === "copy" ? "Parçayı seçip <b>Çoğalt</b>'a basalım." : st.kind === "pat" ? "<b>Doğrusal Dizi</b> ile kopyalayalım." : st.kind === "cpat" ? "<b>Dairesel Dizi</b> ile kopyalayalım." : "<b>Ayna</b> ile kopyalayalım."}`); continue; }
+      cs.sort((a, b) => diffs(t, a, fs).length - diffs(t, b, fs).length || SEL.has(b.top.id) - SEL.has(a.top.id));
+      l = cs[0];
+    }
+    usedP.add(l.o);
+    const d = diffs(t, l, fs);
+    if (d.length) msgs.push(`<b>${esc(l.o.name)}</b>: ${d.slice(0, 3).map((x) => x[1]).join(" ")}`);
+    if (msgs.length >= 2) break;
+  }
+  if (msgs.length) return msgs.join("<br>");
+  if (st.kind === "grp") return SEL.size < 2 ? "Gruplanacak parçaları birlikte seçelim: boş yerde sürükleyip kutuyla ya da <b>Shift</b> ile dokunarak. Sonra <b>Grupla</b>." : "Parçalar seçili. Şimdi <b>Grupla</b>'ya (Ctrl+G) basalım.";
+  if (st.kind === "lock") return "Parçayı seçip Özellikler'deki <b>kilit</b> düğmesine dokunalım.";
+  if (miss) return EV_WHY[miss] ?? "";
+  return "Parçalar hazır görünüyor; daha önce yaptığımız bir parçanın yeri ya da ölçüsü değişmiş olabilir. <b>Unsur Ağacı</b>'ndan kontrol edelim.";
+}
+let STEPS_C = null;
+function stepsOf() { const c = CMP(); if (STEPS_C?.c !== c) STEPS_C = { c, list: c.steps.map((st) => stepText(c, st)) }; return STEPS_C.list; }
+function evalStep(quiet) {
+  if (!S || S.kind !== "lesson") return;
+  if (S.fin) { renderCard(); return; }
+  /* adım kilidi: önceki adımın şartı bozulduysa en erken eksik adıma dön */
+  if (S.step > 0 && !stepOk(S.step - 1)) {
+    let j = 0; while (j < S.step && stepOk(j)) j++;
+    if (j < S.step) { const was = S.step; S.step = j; if (!quiet) say("warn", `${j + 1}. adımdaki parça değişti, o yüzden <b>${j + 1}. adıma</b> döndük. ${stepWhy(j)}`); if (was !== j) persist(); }
+  }
+  renderCard();
+}
+function postState() {
+  if (!EMBED || !S || S.kind !== "lesson") return;
+  const L = stepsOf(), ok = !S.fin && stepOk(S.step);
+  post({ type: "cj:state", key: S.key, no: S.no, pj: S.pj, step: S.step, n: L.length, ok, fin: !!S.fin, done: S.done ?? [], steps: L.map((x) => ({ t: x.t, d: x.d })), why: S.fin || ok ? "" : stepWhy(S.step) });
+}
+function renderCard() {
+  if (EMBED) { postState(); applyCues(); return; }
+  const card = $("#card"), L = stepsOf(), n = L.length;
+  card.classList.remove("hidden");
+  if (S.fin) {
+    card.className = "ok done";
+    card.innerHTML = `<div class="ch"><span class="n">PROJE TAMAM</span><span class="lt">${S.no}.${S.pj} · ${esc(PJ().t)}</span></div><p class="ct">${ic("check")} Bütün adımları bitirdik!</p><p class="cd">${esc(PJ().s)}</p><div class="cf"><div class="bars">${"<i class='d'></i>".repeat(n)}</div><button class="cbtn go" id="k-next">Sonraki proje ${ic("arrow")}</button><button class="cbtn chk2" id="k-home">Başlangıç</button></div>`;
+    resize(); applyCues(); return;
+  }
+  const st = L[S.step], ok = stepOk(S.step);
+  card.className = ok ? "ok" : "";
+  card.innerHTML = `<div class="ch"><span class="n">ADIM ${S.step + 1} / ${n}</span><span class="lt">${S.no}.${S.pj} · ${esc(PJ().t)}</span></div>
+    <p class="ct">${ok ? ic("check") + " " : ""}${st.t}</p><p class="cd">${ok ? "Bu adım tamam. <b>Devam</b>'a basalım." : st.d}</p>
+    <div class="cf">${S.step > 0 ? `<button class="cbtn prev" id="k-prev" title="Önceki adıma bak">${ic("left")}</button>` : ""}<div class="bars">${L.map((_, i) => `<i class="${i < S.step || (i === S.step && ok) ? "d" : ""}"></i>`).join("")}</div>${ok ? `<button class="cbtn go" id="k-go">Devam ${ic("arrow")}</button>` : `<button class="cbtn chk2" id="k-chk">${ic("check")}Kontrol Et</button>`}</div>`;
+  if (card.dataset.h !== String(card.offsetHeight)) { card.dataset.h = card.offsetHeight; resize(); }
+  applyCues();
+}
+function checkStep() { if (stepOk(S.step)) { if (!EMBED) say("good", "Bu adım tamam. <b>Devam</b>'a basalım."); renderCard(); } else say("warn", stepWhy(S.step)); }
+function nextStep() {
+  const n = stepsOf().length; if (!stepOk(S.step)) return checkStep();
+  $("#pop")?.remove();
+  S.done = [...new Set([...(S.done ?? []), S.step])];
+  S.step++;
+  while (S.step < n && S.done.includes(S.step) && stepOk(S.step)) S.step++;
+  if (S.step >= n) { S.step = n - 1; S.fin = true; post({ type: "cj:done", l: S.key }); if (!EMBED) say("good", `<b>${esc(PJ().t)}</b> tamam!`); }
+  persist(); renderCard(); renderTools();
+}
+function prevStep() { if (S.step > 0) say("info", `${S.step}. adım: ${stepsOf()[S.step - 1].d}`); }
+function openNextProject() { if (S.pj < LES().projects.length) openLesson(`${S.no}.${S.pj + 1}`); else if (S.no < LESSONS.length) openLesson(`${S.no + 1}.1`); else showHome(); }
+/* altın yanıp sönme: yalnızca her projenin ilk 2 adımında; şeritte başka sekmedeyse önce sekme parlar; gruplama adımında iki parça seçilince Grupla */
+function applyCues() {
+  document.querySelectorAll(".cue").forEach((x) => x.classList.remove("cue"));
+  if (!S || S.kind !== "lesson" || S.fin) return;
+  const c = CMP(), st = c.steps[S.step], cue = stepsOf()[S.step]?.cue; if (stepOk(S.step)) return;
+  const lit = (sel) => { if (!sel) return; const el = $(sel); if (el) { el.classList.add("cue"); return; } const id = sel.slice(1), t = tabOf(id); if (t && t !== RTAB) $(`#ct-${t}`)?.classList.add("cue"); else if (id === "tab-l") $("#tab-l")?.classList.add("cue"); };
+  if (S.step < 2) lit(cue);
+  if (st.kind === "grp" && SEL.size >= 2) { if (RTAB === "feat") $("#t-group")?.classList.add("cue"); else $("#ct-feat")?.classList.add("cue"); $("#p-group")?.classList.add("cue"); }
+}
+
+/* ───────── Bağımsız Proje: ölçütler sahneden kendiliğinden işaretlenir ───────── */
+function ownCrit() {
+  const L = allLeaves(), sol = L.filter((l) => !l.hole);
+  const test = (k) => {
+    const [name, n] = k.split(">=");
+    if (name === "parts") return L.length >= Number(n);
+    if (name === "colors") return new Set(sol.map((l) => String(l.o.c).toLowerCase())).size >= Number(n);
+    if (k === "stack") return sol.some((l) => l.o.z > 0.5);
+    if (k === "hole") return L.some((l) => l.hole && l.top.k === "grp");
+    if (k === "group") return S.objs.some((o) => o.k === "grp");
+    if (k === "rot") return L.some((l) => nrm(l.o.rz) || nrm(l.o.rx) || nrm(l.o.ry));
+    if (k === "rxy") return L.some((l) => nrm(l.o.rx) || nrm(l.o.ry));
+    if (k === "pat") return !!(S.ev.pattern || S.ev.cpattern);
+    if (k === "mir") return !!S.ev.mirror;
+    if (k === "sym") { const off = sol.filter((l) => Math.abs(l.o.x) > 1); return off.length > 0 && off.every((l) => sol.some((q) => q.o.k === l.o.k && near(q.o.x, -l.o.x, 1) && near(q.o.y, l.o.y, 1))); }
+    if (k === "check") return !!S.ev.check;
+    if (k === "stl") return !!S.ev.stl;
+    if (k === "sec") return !!S.ev.sec;
+    return false;
+  };
+  return (LES().own?.crit ?? []).map(([k]) => test(k));
+}
+function postOwn() { if (!S || S.kind !== "own") return; const crit = ownCrit(); post({ type: "cj:own", no: S.no, crit, name: S.name || "", ok: crit.every(Boolean) }); }
+
+/* ───────── uyarı penceresi (seçilen arkadaşla), bilgi ───────── */
+let AVATAR = PAW, FRIEND = "";
+function say(kind, html) {
+  if (EMBED) { post({ type: "cj:say", kind, html }); return; }
+  $("#pop")?.remove();
+  const d = document.createElement("div"); d.id = "pop"; d.className = kind === "warn" ? "" : kind;
+  d.setAttribute("role", kind === "warn" ? "alert" : "status");
+  d.innerHTML = `<span class="av">${AVATAR}</span><div><p>${html}</p><button class="pb" id="pop-x">Tamam</button></div>`;
+  $("#stage").appendChild(d);
+  clearTimeout(say.t); say.t = setTimeout(() => d.remove(), kind === "warn" ? 12000 : 6000);
+}
+function toast(t) { $("#toast")?.remove(); const d = document.createElement("div"); d.id = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function help() {
+  ov(`<h2>Kısayollar</h2><div class="keys">
+    <span><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></span><span>Geri al / İleri al</span>
+    <span><kbd>Ctrl</kbd> + <kbd>D</kbd></span><span>Çoğalt</span>
+    <span><kbd>Ctrl</kbd> + <kbd>G</kbd></span><span>Grupla (Boşluk varsa delik açar)</span>
+    <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd></span><span>Ayır</span>
+    <span><kbd>Delete</kbd></span><span>Sil</span>
+    <span><kbd>Enter</kbd> / <kbd>Esc</kbd></span><span>Unsur kutusunda Tamam / İptal</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span><span>Izgara adımı kadar taşı; <kbd>Shift</kbd> ile 10 katı</span>
+    <span><kbd>PageUp</kbd> / <kbd>PageDown</kbd></span><span>Yukarı / aşağı taşı</span>
+    <span><kbd>F</kbd></span><span>Seçili parçaya odaklan</span>
+    <span>Sağ tuşla sürükle</span><span>Görünümü çevir</span>
+    <span><kbd>Shift</kbd> + sağ tuş</span><span>Görünümü kaydır</span>
+    <span>Tekerlek</span><span>Yakınlaş / uzaklaş</span>
+    <span><kbd>Shift</kbd> + dokun</span><span>Birden çok parça seç (tablette: Düzenle → Çoklu seç)</span>
+  </div><div class="row"><button class="tb orange" id="ov-x">Tamam</button></div>`);
+}
+function ov(html) { closeOv(); const d = document.createElement("div"); d.className = "ov"; d.innerHTML = `<div class="box" role="dialog">${html}</div>`; d.addEventListener("pointerdown", (e) => { if (e.target === d) closeOv(); }); document.body.appendChild(d); }
+function closeOv() { document.querySelectorAll(".ov").forEach((x) => x.remove()); }
+function confirmNew() { ov(`<h2>Yeni serbest tasarım</h2><p class="ptxt">Boş bir çalışma alanıyla yeni bir serbest tasarım açılsın mı? Şu anki çalışmamız kayıtlı kalır.</p><div class="row"><button class="tb" id="ov-x">Vazgeç</button><button class="tb orange" id="ov-yes">Yeni tasarım aç</button></div>`); }
+
+/* ───────── .STL (ikili, 1 birim = 1 mm) ───────── */
+/* Kesimden sonra komşu yüzlerin kenarında T-birleşimleri kalır (bir yüzün köşesi ötekinin kenarının ortasına düşer).
+   Dilimleyici "onarım" istemesin diye: köşeler 0,0001 mm'ye oturtulur, her kenarın üstüne düşen köşeler kenara eklenir ve
+   çokgen ortasından yelpaze gibi üçgenlenir (her kenar parçası tam bir üçgen kenarı olur → kapalı, su geçirmez yüzey). */
+function watertight(ps) {
+  const K = (v) => v.map((x) => Math.round(x * 1e4) / 1e4), key = (v) => v.join(",");
+  const polys = ps.map((p) => p.map(K)), uniq = new Map();
+  for (const p of polys) for (const v of p) uniq.set(key(v), v);
+  const pts = [...uniq.values()], tris = [];
+  for (const p of polys) {
+    const ring = [];
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i], b = p[(i + 1) % p.length], ab = V.sub(b, a), L2 = V.dot(ab, ab); ring.push(a);
+      if (L2 < 1e-12) continue;
+      const lo = [Math.min(a[0], b[0]) - 1e-4, Math.min(a[1], b[1]) - 1e-4, Math.min(a[2], b[2]) - 1e-4], hi = [Math.max(a[0], b[0]) + 1e-4, Math.max(a[1], b[1]) + 1e-4, Math.max(a[2], b[2]) + 1e-4];
+      const on = [];
+      for (const q of pts) {
+        if (q[0] < lo[0] || q[0] > hi[0] || q[1] < lo[1] || q[1] > hi[1] || q[2] < lo[2] || q[2] > hi[2]) continue;
+        const t = V.dot(V.sub(q, a), ab) / L2; if (t <= 1e-6 || t >= 1 - 1e-6) continue;
+        if (V.len(V.sub(q, V.add(a, V.mul(ab, t)))) < 2e-4) on.push([t, q]);
+      }
+      on.sort((x, y) => x[0] - y[0]); for (const [, q] of on) ring.push(q);
+    }
+    const r = ring.filter((v, i) => key(v) !== key(ring[(i + 1) % ring.length]));
+    if (r.length < 3) continue;
+    if (r.length === 3) { tris.push(r); continue; }
+    const c = V.mul(r.reduce((s, v) => V.add(s, v), [0, 0, 0]), 1 / r.length);
+    for (let i = 0; i < r.length; i++) tris.push([c, r[i], r[(i + 1) % r.length]]);
+  }
+  return tris.filter(([a, b, c]) => V.len(V.cross(V.sub(b, a), V.sub(c, a))) > 1e-9);
+}
+function exportStl() {
+  if (!S) return;
+  const ps = [];
+  for (const it of S.objs) { if (it.hole) continue; const { ps: p, a } = relPolys(it); for (const q of p) ps.push(q.vs.map((v) => V.add(v.p, a))); }
+  if (!ps.length) return say("warn", "İndirilecek katı parça yok. Önce bir şekil ekleyelim. (Gruplanmamış Boşluk parçaları dosyaya girmez.)");
+  const tris = watertight(ps);
+  const buf = new ArrayBuffer(84 + tris.length * 50), dv = new DataView(buf);
+  const head = "Maker Atolye CAD JR - mm"; for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
+  dv.setUint32(80, tris.length, true); let o = 84;
+  for (const [a, b, c] of tris) {
+    const n = V.norm(V.cross(V.sub(b, a), V.sub(c, a)));
+    for (const v of [n, a, b, c]) for (let i = 0; i < 3; i++) { dv.setFloat32(o, v[i], true); o += 4; }
+    dv.setUint16(o, 0, true); o += 2;
+  }
+  const name = `${(S.kind === "lesson" ? PJ().t : S.kind === "own" ? S.name || `ders-${S.no}-bagimsiz-proje` : S.name || "tasarim").toLocaleLowerCase("tr-TR").replace(/[çğıöşü]/g, (c) => "cgiosu"["çğıöşü".indexOf(c)]).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tasarim"}.stl`;
+  if (window.parent !== window) post({ type: "cj:stl", name, buf });
+  else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buf], { type: "model/stl" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+  const all = selBox(S.objs.filter((x) => !x.hole));
+  say("good", `<b>${esc(name)}</b> indirildi (${fmt(all.M[0] - all.m[0])} × ${fmt(all.M[1] - all.m[1])} × ${fmt(all.M[2] - all.m[2])} mm). 3B yazıcı programında açabiliriz.`);
+  S.ev.stl = 1; changed(true);
+}
+
+
+/* ───────── kayıt, başlangıç ekranı ───────── */
+const IN_FRAME = window.parent !== window;
+function post(m) { if (IN_FRAME) try { window.parent.postMessage(m, location.origin); } catch { /* çerçeve yok */ } }
+function persist() {
+  if (!S) return;
+  if (S.kind === "lesson") ST.lessons[S.key] = { objs: S.objs, step: S.step, done: S.done ?? [], ev: S.ev, fin: !!S.fin };
+  else if (S.kind === "own") ST.lessons[S.key] = { objs: S.objs, ev: S.ev, name: S.name || "" };
+  else { const f = ST.free.find((x) => x.id === S.id); if (f) { f.objs = S.objs; f.name = S.name; f.ts = Date.now(); } }
+  ST.last = S.kind === "free" ? `f:${S.id}` : S.key;
+  try { localStorage.setItem("cadjr-state", JSON.stringify(ST)); } catch { /* özel pencere */ }
+  post({ type: "cj:save", state: ST });
+  const t = new Date(), el = $("#saved"); if (el) el.textContent = `Kaydedildi ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
+}
+function openDoc(doc) {
+  if (FEAT) FEAT = null;
+  S = doc; SEL.clear(); HIST = []; FUT = []; MCACHE.forEach((m) => OBJ.remove(m.mesh)); MCACHE.clear(); SECT = 0; matsApply();
+  $("#home").classList.add("hidden");
+  $("#title").innerHTML = S.kind === "lesson" ? `<span class="tt">${S.no}.${S.pj} · ${esc(PJ().t)}</span>` : S.kind === "own" ? `<span class="tt">${S.no}. ders · Bağımsız Proje</span>` : `<input id="t-name" maxlength="40" value="${esc(S.name)}" aria-label="Tasarımın adı">`;
+  $("#card").classList.toggle("hidden", S.kind !== "lesson");
+  TAB = "p"; RTAB = "feat"; renderTools(); renderPanel(); sync();
+  CV.az = VIEWS.home.az; CV.el = VIEWS.home.el; CV.dist = 340; CV.t = [0, 0, 0];
+  if (S.kind === "lesson") evalStep(true); else if (S.kind === "own") postOwn();
+  resize(); if (S.objs.length) fitView(); persist();
+  if (S.kind === "lesson" && S.step === 0 && !S.done?.length && !EMBED) say("info", `<b>${esc(PJ().t)}</b>: ${esc(PJ().s)}`);
+}
+const startObj = (o) => ({ id: uid(), k: o.k, name: o.nm, x: o.x, y: o.y, z: o.z, w: o.w, d: o.d, h: o.h, rx: o.rx || 0, ry: o.ry || 0, rz: o.rz || 0, c: SH[o.k].c, hole: !!o.hole, lock: false, ...(o.k === "ngon" ? { n: o.n || 6 } : {}) });
+function openLesson(key) {
+  const [no, pj] = String(key).split(".").map(Number), L = LESSONS[no - 1], P = L?.projects[(pj || 1) - 1]; if (!P) return;
+  const k = `${no}.${pj || 1}`, r = ST.lessons[k];
+  const c = CJD.cjCompile(P), n = c.steps.length;
+  openDoc({ kind: "lesson", key: k, no, pj: pj || 1, objs: r ? dc(r.objs ?? []) : c.start.map(startObj), step: Math.min(r?.step ?? 0, n - 1), done: r?.done ?? [], ev: { ...(r?.ev ?? {}) }, fin: !!r?.fin });
+}
+function openOwn(no) {
+  if (!LESSONS[no - 1]) return; const k = `o${no}`, r = ST.lessons[k] ?? {};
+  openDoc({ kind: "own", key: k, no, objs: dc(r.objs ?? []), ev: { ...(r.ev ?? {}) }, name: r.name || "" });
+}
+function openFree(id) {
+  let f = ST.free.find((x) => x.id === id);
+  if (!f) { f = { id: uid(), name: `Serbest tasarım ${ST.free.length + 1}`, objs: [], ts: Date.now() }; ST.free.unshift(f); }
+  openDoc({ kind: "free", id: f.id, name: f.name, objs: dc(f.objs), ev: {} });
+}
+function resume() { const l = ST.last; if (!l) return; if (l.startsWith("f:")) openFree(l.slice(2)); else if (l[0] === "o") openOwn(Number(l.slice(1))); else openLesson(l); }
+document.addEventListener("input", (e) => { if (e.target.id === "t-name" && S?.kind === "free") { S.name = e.target.value.trim() || "Serbest tasarım"; clearTimeout(SAVE_T); SAVE_T = setTimeout(persist, 600); } });
+const homeArt = {
+  free: `<svg viewBox="0 0 48 48"><path d="M24 6 40 15v18L24 42 8 33V15z" fill="#ff8a2a"/><path d="M24 24 40 15M24 24 8 15M24 24v18" stroke="#1a0d00" stroke-width="1.6" fill="none"/><path d="M33 34l7 0M36.5 30.5v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+  cont: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#2fc274"/><path d="M20 16l10 8-10 8z" fill="#04170c"/></svg>`,
+  les: `<svg viewBox="0 0 48 48"><path d="M24 8 40 17v14L24 40 8 31V17z" fill="#2f7ae6"/><path d="M24 24 40 17M24 24 8 17M24 24v16" stroke="#0a1322" stroke-width="1.6" fill="none"/><path d="M8 17 24 8l16 9-16 7z" fill="#fff3"/></svg>`,
+  soon: `<svg viewBox="0 0 48 48"><path d="M24 6 40 15v18L24 42 8 33V15z" fill="#34507f"/><path d="M24 24 40 15M24 24 8 15M24 24v18" stroke="#172846" stroke-width="1.6" fill="none"/></svg>`,
+};
+function showHome() {
+  S = null; SEL.clear(); FEAT = null; $("#pop")?.remove(); closeOv();
+  const lp = (L) => { const f = L.projects.filter((_, i) => ST.lessons[`${L.no}.${i + 1}`]?.fin).length; return `<span class="prog ${f === L.projects.length ? "ok" : ""}">${f} / ${L.projects.length} proje</span>`; };
+  const last = ST.last, lastTxt = !last ? "Henüz bir çalışma yok." : last.startsWith("f:") ? ST.free.find((f) => f.id === last.slice(2))?.name ?? "Serbest tasarım" : last[0] === "o" ? `${last.slice(1)}. ders · Bağımsız Proje` : (() => { const [a, b] = last.split(".").map(Number); return `${a}.${b} · ${LESSONS[a - 1]?.projects[b - 1]?.t ?? ""}`; })();
+  $("#home").innerHTML = `<div class="hw">
+    <div class="hh"><button class="tb" id="h-exit">${ic("left")}Modülden çık</button><div><h1>CAD <b>JR</b> - 601</h1><p>Unsur ağacı, komut şeridi ve özellik yöneticisiyle 3B yazıcıya hazır tasarım</p></div></div>
+    <div class="hgrid">
+      <button class="hc prim" id="h-free"><span class="hi">${homeArt.free}</span><span><b>Yeni Serbest Tasarım</b><small>Boş çalışma alanı: şekilleri ekle, ölç, gruplayıp STL indir.</small></span></button>
+      <button class="hc" id="h-cont" ${last ? "" : "disabled"}><span class="hi">${homeArt.cont}</span><span><b>Kaldığın Yerden Devam Et</b><small>${esc(lastTxt)}</small></span></button>
+    </div>
+    <p class="hs">DERSLER (12 DERS × 6 PROJE)</p>
+    <div class="hgrid">${LESSONS.map((L) => `<button class="hc" data-l="${L.no}.1"><span class="hi">${homeArt.les}</span><span><b>${L.no}. ders · ${esc(L.title)}</b><small>${esc(L.summary)}</small>${lp(L)}</span></button>`).join("")}</div>
+    <p class="hs">YAKINDA</p>
+    <div class="hgrid">${["CAD JR - 701", "CAD JR - 801"].map((t) => `<button class="hc" disabled><span class="hi">${homeArt.soon}</span><span><b>${t}</b><span class="soon">Yakında</span></span></button>`).join("")}</div>
+  </div>`;
+  $("#home").classList.remove("hidden"); $("#card").classList.add("hidden");
+}
+
+/* ───────── başlat ───────── */
+buildEnv(); renderTools(); renderPanel(); renderStatus();
+resize(); requestAnimationFrame(loop);
+function boot(state, open) {
+  if (state && typeof state === "object") ST = { lessons: state.lessons ?? {}, free: state.free ?? [], last: state.last ?? null };
+  const m = /l=(\d+)(?:\.(\d+))?/.exec(open || ""), o = /o=(\d+)/.exec(open || ""), f = /f=([\w-]+)/.exec(open || "");
+  if (m && LESSONS[Number(m[1]) - 1]) openLesson(`${m[1]}.${m[2] || 1}`);
+  else if (o && LESSONS[Number(o[1]) - 1]) openOwn(Number(o[1]));
+  else if (f) openFree(f[1] === "new" ? null : f[1]);
+  else if (EMBED) openFree(ST.free[0]?.id ?? null); else showHome();
+}
+/* platformdan gelen komutlar (yönerge kartı, Tasarımlarım listesi, Bağımsız Proje adı) */
+function cmd(d) {
+  const c = d.c;
+  if (c === "check" && S?.kind === "lesson" && !S.fin) { const ok = stepOk(S.step); post({ type: "cj:check", ok, why: ok ? "" : stepWhy(S.step), step: S.step }); }
+  else if (c === "next" && S?.kind === "lesson" && !S.fin) { if (stepOk(S.step)) nextStep(); }
+  else if (c === "state") { postState(); postOwn(); }
+  else if (c === "stl") exportStl();
+  else if (c === "help") help();
+  else if (c === "save") { persist(); }
+  else if (c === "own-name" && S?.kind === "own") { S.name = String(d.name || "").trim().slice(0, 40); persist(); postOwn(); renderTools(); }
+  else if (c === "free-open") { persist(); openFree(d.id || null); }
+  else if (c === "free-name" && S?.kind === "free") { S.name = String(d.name || "").trim().slice(0, 40) || "Serbest tasarım"; persist(); renderTools(); }
+  else if (c === "free-del") {
+    ST.free = ST.free.filter((x) => x.id !== d.id);
+    if (S?.kind === "free" && S.id === d.id) openFree(ST.free[0]?.id ?? null); else persist();
+  }
+}
+let BOOTED = false;
+window.addEventListener("message", (e) => {
+  if (e.origin !== location.origin || e.source !== window.parent) return;
+  const d = e.data;
+  if (d?.type === "cj:init" && !BOOTED) { BOOTED = true; if (d.avatar) AVATAR = d.avatar; FRIEND = d.friend || ""; boot(d.state, location.hash); }
+  if (d?.type === "cj:open" && d.l) openLesson(d.l);
+  if (d?.type === "cj:cmd" && BOOTED) cmd(d);
+});
+if (IN_FRAME) { post({ type: "cj:ready" }); setTimeout(() => { if (!BOOTED) { BOOTED = true; let st = null; try { st = JSON.parse(localStorage.getItem("cadjr-state") || "null"); } catch { /* */ } boot(st, location.hash); } }, 1500); }
+else { BOOTED = true; let st = null; try { st = JSON.parse(localStorage.getItem("cadjr-state") || "null"); } catch { /* */ } boot(st, location.hash); }
+/* sınama kancası: solve() o adımı hedef modelden kurar */
+function solveStep() {
+  if (!S || S.kind !== "lesson" || S.fin) return false;
+  const c = CMP(), st = c.steps[S.step];
+  const findLeaf = (id) => { const R = plan(c)[S.step - 1] ?? plan(c).base; const m = assign(c, R) ?? {}; return m[id]; };
+  const put = (o, t, f) => {
+    if (f.includes("dim")) { Object.assign(o, { w: t.w, d: t.d, h: t.h }); if (t.k === "ngon") o.n = t.n || 6; }
+    if (f.includes("pos")) Object.assign(o, { x: t.x, y: t.y, z: t.z });
+    if (f.includes("rot")) Object.assign(o, { rx: t.rx, ry: t.ry, rz: t.rz });
+    if (f.includes("hole")) o.hole = !!t.hole;
+    if (f.includes("col")) o.c = PALETTE.find((c) => c !== DEF_C(t.k));
+  };
+  if (st.kind === "ev") { S.ev[st.ev] = 1; if (st.ev === "align") { const R = plan(c)[S.step + 1]; if (R) { /* hizalama sonrası konumları da kur */ } } }
+  else if (st.kind === "grp") {
+    const m = assign(c, { ...plan(c)[S.step], grps: [] }) ?? {}; const tops = new Set(st.ids.map((id) => m[id]?.top).filter(Boolean)); SEL = new Set([...tops].map((t) => t.id)); groupSel(); return true;
+  } else if (st.kind === "lock") { const l = findLeaf(st.ids[0]); if (l) l.top.lock = true; }
+  else for (const id of st.ids) {
+    const t = c.parts[id]; let l = findLeaf(id);
+    if (!l) { const d0 = SH[t.k], o = { ...startObj(t), w: d0.w, d: d0.d, h: d0.h, x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, hole: false }; S.objs.push(o); l = { o, top: o }; }
+    put(l.o, t, st.f);
+  }
+  changed(); return true;
+}
+window.CJ = { get S() { return S; }, get ST() { return ST; }, get FEAT() { return FEAT; }, SEL: () => SEL, addShape, groupSel, ungroupSel, exportStl, openLesson, openOwn, openFree, changed, LESSONS, evalStep, nextStep, stepOk, stepWhy, stepsOf, solveStep, ownCrit, featOpen, featOk, featCancel, alignSel, printReport, volumeOf, setSel: (ids) => { SEL = new Set(ids); changed(true); }, itemPolys, relPolys, camTo, VIEWS, mirrorIt };
+</script>
+</body>
+</html>
